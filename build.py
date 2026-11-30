@@ -127,20 +127,22 @@ def fbase(work_id):
 ALL = ARTISTS + [GUEST, PMU]
 BY = {a["slug"]: a for a in ALL}
 
+FAQ_GROUPS = [("umawianie", "Umawianie"), ("cena", "Cena i płatność"), ("sesja", "Sesja"), ("po-sesji", "Po sesji")]
 FAQ = [
-    ("Jak umówić się na tatuaż?", "Napisz do nas przez formularz na tej stronie. Opisz pomysł, miejsce na ciele i orientacyjny rozmiar, dołącz inspiracje. Możesz wskazać artystę albo zostawić wybór nam."),
-    ("Ile kosztuje tatuaż?", "Cenę ustalamy indywidualnie. Zależy od wielkości, stopnia skomplikowania, miejsca na ciele i czasu pracy. Prześlij szczegóły pomysłu, a odpiszemy z wyceną."),
-    ("Czy muszę wpłacić zadatek?", "Tak, rezerwacja terminu wymaga zadatku. Odliczamy go od końcowej ceny tatuażu. Szczegóły płatności dostaniesz przy rezerwacji."),
-    ("Czy mogę zmienić lub odwołać termin?", "Tak, daj nam znać z odpowiednim wyprzedzeniem. Zasady przełożenia wizyty i zadatku przekazujemy przy rezerwacji."),
-    ("Czy zrobicie tatuaż według mojego projektu?", "Tak, chętnie pracujemy z inspiracjami i pomysłami klientów. Każdy projekt konsultujemy i dopasowujemy tak, żeby dobrze wyglądał na skórze."),
-    ("Czy zobaczę projekt przed sesją?", "Tak. Omawiamy go z Tobą przed rozpoczęciem sesji. Ewentualne zmiany ustalasz bezpośrednio z tatuatorem."),
-    ("Czy robicie cover-upy?", "Tak, rozpatrujemy projekty zakrywające stare tatuaże. To, czy cover-up się uda, zależy od wyglądu, wielkości i stanu obecnego tatuażu. Prześlij nam jego zdjęcie."),
-    ("Jak przygotować się do sesji?", "Wyśpij się, zjedz pełny posiłek i pij wodę. Załóż wygodne ubranie, które odsłoni tatuowane miejsce. Przed wizytą unikaj alkoholu i innych substancji odurzających."),
-    ("Czy mogę przyjść z osobą towarzyszącą?", "Ustal to z nami wcześniej. Zależy nam na Twoim komforcie i dobrych warunkach pracy podczas sesji."),
-    ("Jak pielęgnować świeży tatuaż?", "Po sesji dostaniesz od nas szczegółowe zalecenia. Trzymaj się ich, bo od tego zależy gojenie i końcowy wygląd tatuażu."),
-    ("Czy wytatuujecie osobę poniżej 18 lat?", "Tatuujemy osoby od 16. roku życia, wyłącznie w obecności opiekuna prawnego."),
-    ("Jak mogę zapłacić?", "Kartą, gotówką, BLIK-iem albo przelewem."),
+    ("umawianie", "Jak umówić się na tatuaż?", "Napisz do nas przez formularz na stronie. Opisz pomysł, miejsce na ciele i orientacyjny rozmiar, dołącz inspiracje. Możesz wskazać artystę albo zostawić wybór nam."),
+    ("umawianie", "Czy zrobicie tatuaż według mojego projektu?", "Tak, chętnie pracujemy z inspiracjami i pomysłami klientów. Każdy projekt konsultujemy i dopasowujemy tak, żeby dobrze wyglądał na skórze."),
+    ("umawianie", "Czy zobaczę projekt przed sesją?", "Tak. Omawiamy go z Tobą przed rozpoczęciem sesji. Ewentualne zmiany ustalasz bezpośrednio z tatuatorem."),
+    ("umawianie", "Czy robicie cover-upy?", "Tak, rozpatrujemy projekty zakrywające stare tatuaże. To, czy cover-up się uda, zależy od wyglądu, wielkości i stanu obecnego tatuażu. Prześlij nam jego zdjęcie."),
+    ("umawianie", "Czy mogę zmienić lub odwołać termin?", "Tak, daj nam znać z odpowiednim wyprzedzeniem. Zasady przełożenia wizyty i zadatku przekazujemy przy rezerwacji."),
+    ("cena", "Ile kosztuje tatuaż?", "Cenę ustalamy indywidualnie. Zależy od wielkości, stopnia skomplikowania, miejsca na ciele i czasu pracy. Prześlij szczegóły pomysłu, a odpiszemy z wyceną."),
+    ("cena", "Czy muszę wpłacić zadatek?", "Tak, rezerwacja terminu wymaga zadatku. Odliczamy go od końcowej ceny tatuażu. Szczegóły płatności dostaniesz przy rezerwacji."),
+    ("cena", "Jak mogę zapłacić?", "Kartą, gotówką, BLIK-iem albo przelewem."),
+    ("sesja", "Jak przygotować się do sesji?", "Wyśpij się, zjedz pełny posiłek i pij wodę. Załóż wygodne ubranie, które odsłoni tatuowane miejsce. Przed wizytą unikaj alkoholu i innych substancji odurzających."),
+    ("sesja", "Czy mogę przyjść z osobą towarzyszącą?", "Ustal to z nami wcześniej. Zależy nam na Twoim komforcie i dobrych warunkach pracy podczas sesji."),
+    ("sesja", "Czy wytatuujecie osobę poniżej 18 lat?", "Tatuujemy osoby od 16. roku życia, wyłącznie w obecności opiekuna prawnego."),
+    ("po-sesji", "Jak pielęgnować świeży tatuaż?", "Po sesji dostaniesz od nas szczegółowe zalecenia. Trzymaj się ich, bo od tego zależy gojenie i końcowy wygląd tatuażu."),
 ]
+FAQ_HOME = ["Jak umówić się na tatuaż?", "Ile kosztuje tatuaż?", "Czy muszę wpłacić zadatek?", "Czy robicie cover-upy?"]
 
 STEPS = [
     ("Wiadomość", "Opisz pomysł w formularzu: co, gdzie na ciele, jaki rozmiar. Dołącz inspiracje."),
@@ -150,6 +152,10 @@ STEPS = [
     ("Sesja", "Przychodzisz wyspany, najedzony i w wygodnym ubraniu. Resztą zajmujemy się my."),
     ("Gojenie", "Dostajesz zalecenia pielęgnacji. Masz pytanie po kilku dniach? Napisz."),
 ]
+
+# układ mozaiki: b = 2×2, t = wysoki, w = szeroki, n = zwykły (to samo w main.js)
+PAT = ["b", "n", "t", "n", "n", "w", "n", "t", "n", "b", "n", "n", "w", "n"]
+TEASER = ["horo-sho-1", "z-lasu-1", "sliwka-2", "alex-watala-3", "kita-1", "si-dyk-1", "cadi-1", "nessie-2", "episode-47-3", "kita-3"]
 
 # ---------------------------------------------------------------- helpers
 ICON = {
@@ -165,6 +171,8 @@ ICON = {
  "left": '<path d="M15 18l-6-6 6-6"/>', "right": '<path d="M9 18l6-6-6-6"/>',
  "upload": '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
  "check": '<path d="M20 6L9 17l-5-5"/>',
+ "search": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+ "down": '<path d="M12 5v14M6 13l6 6 6-6"/>',
 }
 def icon(n, cls="i"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICON[n]}</svg>'
@@ -173,6 +181,10 @@ SUN = ('<svg class="sun" viewBox="0 0 64 64" aria-hidden="true" focusable="false
        '<g class="sun-rays">' + "".join(
            f'<path transform="rotate({a} 32 32)" d="M32 3.5l3 11h-6z"/>' for a in range(0, 360, 30)) +
        "</g></svg>")
+
+def pl(n, one, few, many):
+    if n == 1: return one
+    return few if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else many
 
 from PIL import Image as _I
 _DIM = {}
@@ -191,6 +203,8 @@ def pic(base, alt, sizes="(min-width: 820px) 40vw, 92vw", cls="", eager=False, r
             f'<img src="/img/{base}-1200.jpg" width="{W}" height="{H}" alt="{E(alt)}" {load}></picture>')
 
 def igurl(h): return f"https://www.instagram.com/{h}/"
+def works_of(slug): return [w for w in WORKS if w[1] == slug]
+WBY = {w[0]: w for w in WORKS}
 
 def head(title, desc, path, og="/img/og.jpg", extra=""):
     url = SITE + path
@@ -223,8 +237,14 @@ def head(title, desc, path, og="/img/og.jpg", extra=""):
 {extra}
 </head>"""
 
-def header(home=True):
-    p = "" if home else "/"
+MENU = [("/artysci/", "Artyści", "horo-1"), ("/galeria/", "Galeria", "zlasu-1"), ("/#studio", "Studio", "studio-curiosity"),
+        ("/#jak", "Jak to działa", "studio-session"), ("/goscie-i-pmu/", "Goście i PMU", "ep47-3"),
+        ("/faq/", "FAQ", "studio-prints"), ("/#kontakt", "Kontakt", "studio-machine")]
+
+def header(cur=""):
+    items = "".join(
+        f'<li><a href="{h}" data-menu-img="{img}"{" aria-current=page" if h == cur else ""}><span class="n">{i+1:02d}</span>{t}</a></li>'
+        for i, (h, t, img) in enumerate(MENU))
     return f"""<a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="hdr" data-hdr>
   <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
@@ -233,7 +253,7 @@ def header(home=True):
   <a class="hdr-logo" href="/" aria-label="NASZA Tattoo Shop, strona główna">
     <img src="/img/logo-nasza.svg" width="48" height="48" alt="" data-spin><span class="wordmark">nasza</span>
   </a>
-  <a class="btn btn-sm hdr-cta" href="{p}#kontakt" data-magnetic><span>Opisz pomysł</span>{icon("arrow")}</a>
+  <a class="btn btn-sm hdr-cta" href="/#kontakt" data-magnetic><span>Opisz pomysł</span>{icon("arrow")}</a>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu-in">
@@ -241,17 +261,7 @@ def header(home=True):
       <span class="eyebrow eyebrow-light">nasza / menu</span>
       <button class="menu-close" type="button" data-menu-close aria-label="Zamknij menu">{icon("x")}</button>
     </div>
-    <nav class="menu-nav" aria-label="Główna">
-      <ol>
-        <li><a href="{p}#artysci" data-menu-img="horo-1"><span class="n">01</span>Artyści</a></li>
-        <li><a href="{p}#studio" data-menu-img="studio-curiosity"><span class="n">02</span>Studio</a></li>
-        <li><a href="{p}#jak" data-menu-img="studio-session"><span class="n">03</span>Jak to działa</a></li>
-        <li><a href="{p}#inspiracje" data-menu-img="zlasu-1"><span class="n">04</span>Zainspiruj się</a></li>
-        <li><a href="{p}#goscie" data-menu-img="ep47-3"><span class="n">05</span>Goście i PMU</a></li>
-        <li><a href="{p}#faq" data-menu-img="studio-prints"><span class="n">06</span>FAQ</a></li>
-        <li><a href="{p}#kontakt" data-menu-img="studio-machine"><span class="n">07</span>Kontakt</a></li>
-      </ol>
-    </nav>
+    <nav class="menu-nav" aria-label="Główna"><ol>{items}</ol></nav>
     <figure class="menu-img" aria-hidden="true"><img src="/img/horo-1-640.webp" alt="" loading="lazy" data-menu-target></figure>
     <div class="menu-foot">
       <a href="tel:{STUDIO['phone_href']}">{icon("phone")}{STUDIO['phone']}</a>
@@ -273,7 +283,7 @@ def footer():
     <div class="ftr-cols">
       <div><h2 class="ftr-h">Studio</h2><p>{S['street']}<br>{S['postal']} {S['city']}</p><p><a class="lnk" href="{S['maps']}" rel="noopener" target="_blank">Otwórz w Mapach Google{icon("arrow-ur","i i-s")}</a></p><p class="muted-l">{S['hours']}</p></div>
       <div><h2 class="ftr-h">Kontakt</h2><p><a class="lnk" href="tel:{S['phone_href']}">{S['phone']}</a><br><a class="lnk wrap" href="mailto:{S['email']}">{S['email']}</a></p><p class="muted-l">Najszybciej odpowiadamy na wiadomości z formularza.</p></div>
-      <div><h2 class="ftr-h">Na skróty</h2><ul class="ftr-list"><li><a class="lnk" href="/#artysci">Artyści</a></li><li><a class="lnk" href="/#jak">Jak to działa</a></li><li><a class="lnk" href="/#inspiracje">Zainspiruj się</a></li><li><a class="lnk" href="/#faq">FAQ</a></li><li><a class="lnk" href="/polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
+      <div><h2 class="ftr-h">Na skróty</h2><ul class="ftr-list"><li><a class="lnk" href="/artysci/">Artyści</a></li><li><a class="lnk" href="/galeria/">Galeria</a></li><li><a class="lnk" href="/goscie-i-pmu/">Goście i PMU</a></li><li><a class="lnk" href="/faq/">FAQ</a></li><li><a class="lnk" href="/polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
     </div>
   </div>
   <p class="ftr-word" aria-hidden="true"><span>nasza</span><img src="/img/logo-nasza.svg" alt="" width="200" height="200" data-spin></p>
@@ -293,14 +303,42 @@ def lightbox():
   <button class="lb-nav lb-next" type="button" data-lb-next aria-label="Następna praca">{icon("right")}</button>
 </dialog>"""
 
-def work_card(w, show_artist=True):
+def page(body_cls, h, main, cur="", lb=True):
+    return f"""{h}
+<body class="{body_cls}">
+{header(cur)}
+<main id="tresc">
+{main}
+</main>
+{lightbox() if lb else ""}
+{footer()}
+</body>
+</html>"""
+
+def cap_of(w):
+    wid, slug, style, spot, alt = w
+    return f"{alt}. {BY[slug]['name']} · {STYLE_L[style]}"
+
+def work_card(w):
+    """Praca bez kadrowania (masonry na profilu artysty)."""
     wid, slug, style, spot, alt = w
     a = BY[slug]
-    cap = f"{a['name']} · {STYLE_L[style]}"
-    return (f'<li class="work" data-style="{style}" data-spot="{spot}" data-artist="{slug}">'
-            f'<button class="work-btn" type="button" data-lb-open data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(alt)}. {E(cap)}" data-cursor="view">'
-            f'{pic(fbase(wid), alt, sizes="(min-width: 1024px) 24vw, (min-width: 615px) 33vw, 50vw")}'
+    return (f'<li class="work"><button class="work-btn" type="button" data-lb-open data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+            f'{pic(fbase(wid), alt, sizes="(min-width: 1024px) 33vw, 50vw")}'
             f'<span class="work-cap"><b>{E(a["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
+
+def tile(w, k):
+    """Kafel mozaiki (galeria pełnej szerokości)."""
+    wid, slug, style, spot, alt = w
+    s = PAT[k % len(PAT)]
+    sz = "(min-width: 820px) 50vw, 100vw" if s in ("b", "w") else "(min-width: 820px) 25vw, 50vw"
+    return (f'<li class="tile s-{s}" data-style="{style}" data-spot="{spot}" data-artist="{slug}">'
+            f'<button class="tile-btn" type="button" data-lb-open data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+            f'{pic(fbase(wid), alt, sizes=sz)}'
+            f'<span class="tile-cap"><b>{E(BY[slug]["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
+
+def qa(q, a):
+    return f'<details class="qa"><summary><span>{q}</span><i class="qa-x" aria-hidden="true">{icon("plus")}</i></summary><div class="qa-a"><p>{a}</p></div></details>'
 
 # ---------------------------------------------------------------- index
 def index():
@@ -310,26 +348,34 @@ def index():
         f'<div class="hero-slide{" is-on" if i == 0 else ""}" data-slide>{pic(b, c, sizes="100vw", eager=(i == 0), cls="hero-pic")}</div>'
         for i, (b, c) in enumerate(zip(hero_imgs, hero_caps)))
     marquee = "".join(f'<span>{t}</span>{SUN}' for t in ["fineline", "mikrorealizm", "blackwork", "dark art", "dotwork", "rycina", "irezumi", "old school", "kolor", "cover-up", "liternictwo"])
-    pills = '<button type="button" class="pill is-on" aria-pressed="true" data-filter="all">Wszystkie style</button>' + "".join(
-        f'<button type="button" class="pill" aria-pressed="false" data-filter="{k}">{v}</button>' for k, v in STYLES)
-    rows = ""
+
+    cards = ""
     for i, a in enumerate(ARTISTS):
-        first = next((fbase(w[0]) for w in WORKS if w[1] == a["slug"]), None)
-        rows += (f'<li class="ar" data-styles="{" ".join(a["styles"])}" data-img="{first or ""}">'
-                 f'<a class="ar-a" href="/artysci/{a["slug"]}/">'
-                 f'<span class="ar-n">{i+1:02d}</span>'
-                 f'<span class="ar-thumb">{pic(first, a["name"], sizes="96px") if first else SUN}</span>'
-                 f'<span class="ar-name">{E(a["name"])}</span>'
-                 f'<span class="ar-tags">{E(a["tags"])}</span>'
-                 f'<span class="ar-go">{icon("arrow")}</span></a></li>')
-    steps = "".join(f'<li class="step reveal"><span class="step-n">{SUN}<b>{i+1}</b></span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(STEPS))
-    works = "".join(work_card(w) for w in WORKS)
-    fpills_style = '<button type="button" class="pill is-on" aria-pressed="true" data-g="style" data-v="all">Każdy styl</button>' + "".join(
-        f'<button type="button" class="pill" aria-pressed="false" data-g="style" data-v="{k}">{v}</button>' for k, v in STYLES)
-    fpills_spot = '<button type="button" class="pill is-on" aria-pressed="true" data-g="spot" data-v="all">Całe ciało</button>' + "".join(
-        f'<button type="button" class="pill" aria-pressed="false" data-g="spot" data-v="{k}">{v}</button>' for k, v in SPOTS)
-    faq = "".join(f'<details class="qa"><summary><span>{q}</span><i class="qa-x" aria-hidden="true">{icon("plus")}</i></summary><div class="qa-a"><p>{a}</p></div></details>' for q, a in FAQ)
-    opts = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + [GUEST])
+        ws = [fbase(w[0]) for w in works_of(a["slug"])]
+        if ws:
+            media = pic(ws[0], "", sizes="(min-width: 820px) 26vw, 75vw")
+            if len(ws) > 1: media += pic(ws[1], "", sizes="(min-width: 820px) 26vw, 75vw", cls="card-alt")
+        else:
+            media = f'<span class="card-sun">{SUN}</span>'
+        cards += (f'<li class="card"><a class="card-a" href="/artysci/{a["slug"]}/" data-cursor="view" data-cursor-t="Profil">'
+                  f'<span class="card-img" aria-hidden="true">{media}</span>'
+                  f'<span class="card-n">{i+1:02d}</span><span class="card-go" aria-hidden="true">{icon("arrow-ur")}</span>'
+                  f'<span class="card-txt"><span class="card-name">{E(a["name"])}</span><span class="card-tags">{E(a["tags"])}</span></span></a></li>')
+    cards += (f'<li class="card card-pick"><a class="card-a" href="#kontakt" data-pick="dobierz">'
+              f'<span class="card-sun">{SUN}</span><span class="card-txt"><span class="card-name">Nie wiesz, kogo wybrać?</span>'
+              f'<span class="card-tags">Opisz pomysł, dobierzemy osobę za Ciebie.</span></span><span class="card-go" aria-hidden="true">{icon("arrow")}</span></a></li>')
+
+    steps = "".join(
+        f'<li class="pr-step"><span class="pr-step-n">{i+1:02d}</span><div><h3>{t}</h3><p>{d}</p></div></li>'
+        for i, (t, d) in enumerate(STEPS))
+
+    teaser = "".join(tile(WBY[w], k) for k, w in enumerate(TEASER))
+    teaser += (f'<li class="tile s-n tile-more"><a href="/galeria/" class="tile-more-a"><span class="tile-more-n">{len(WORKS)}</span>'
+               f'<span>{pl(len(WORKS), "praca", "prace", "prac")} w galerii</span>{icon("arrow")}</a></li>')
+
+    faq = "".join(qa(q, a) for g, q, a in FAQ if q in FAQ_HOME)
+    opts = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + [GUEST]) + \
+           f'<option value="{PMU["slug"]}">{E(PMU["name"])} (makijaż permanentny)</option>'
     sopts = "".join(f'<option value="{k}">{v}</option>' for k, v in STYLES)
     S = STUDIO
     ld = {
@@ -340,21 +386,14 @@ def index():
         "paymentAccepted": "Karta, gotówka, BLIK, przelew",
         "parentOrganization": {"@type": "Organization", "name": S["company"], "taxID": S["nip"]},
     }
-    ldfaq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     extra = (f'<link rel="preload" as="image" type="image/webp" imagesrcset="/img/studio-flash-640.webp 640w, /img/studio-flash-1200.webp 1200w, /img/studio-flash-1920.webp 1920w" imagesizes="100vw">'
-             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-             f'<script type="application/ld+json">{json.dumps(ldfaq, ensure_ascii=False)}</script>')
+             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     h = head("Studio tatuażu Wrocław | NASZA Tattoo Shop",
              "Studio tatuażu we wrocławskiej kamienicy. Fineline, mikrorealizm, blackwork, dotwork, irezumi i old school. Opisz pomysł, a dobierzemy artystę.",
              "/", extra=extra)
-    return f"""{h}
-<body class="home">
-{header(True)}
-<main id="tresc">
-
+    main = f"""
 <section class="hero" aria-labelledby="hero-h" data-dark>
-  <div class="hero-media" aria-hidden="false">{slides}</div>
+  <div class="hero-media">{slides}</div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-in wrap-x">
     <p class="eyebrow eyebrow-light hero-eye"><span class="dot"></span>Studio tatuażu · Wrocław</p>
@@ -362,7 +401,7 @@ def index():
     <p class="hero-p">Kamienica z wysokimi sufitami i kilkunastu artystów: od cienkiej linii po irezumi. Opisz pomysł, a my dobierzemy osobę, która zrobi go najlepiej.</p>
     <div class="hero-ctas">
       <a class="btn btn-sun" href="#kontakt" data-magnetic><span>Opisz swój pomysł</span>{icon("arrow")}</a>
-      <a class="btn btn-ghost-l" href="#artysci"><span>Zobacz artystów</span></a>
+      <a class="btn btn-ghost-l" href="/artysci/"><span>Zobacz artystów</span></a>
     </div>
   </div>
   <div class="hero-meta wrap-x" aria-hidden="true">
@@ -382,81 +421,80 @@ def index():
   <div class="wrap-x">
     <p class="eyebrow reveal"><span class="dot"></span>Studio</p>
     <h2 id="studio-h" class="statement reveal-words">Tworzą nas ludzie, dla których liczy się sztuka, swoboda i druga osoba na fotelu.</h2>
-    <div class="studio-grid">
-      <figure class="studio-a reveal-img" data-parallax="-0.06">{pic("studio-curiosity", "Ściana z ramkami, porcelaną i wachlarzem nad zieloną lamperią", sizes="(min-width: 820px) 55vw, 92vw")}</figure>
-      <figure class="studio-b reveal-img" data-parallax="0.08">{pic("studio-session", "Tatuatorka przy pracy nad napisem na plecach klientki", sizes="(min-width: 820px) 28vw, 60vw")}</figure>
-      <div class="studio-txt">
-        <p class="lead reveal">Pracujemy w kamienicy z wysokimi sufitami i sztukaterią. Bez sztywnej, korporacyjnej atmosfery: przychodzisz porozmawiać o wzorze, a nie wypełnić zamówienie.</p>
-        <ul class="facts">
-          <li class="reveal"><h3>Najpierw rozmowa</h3><p>Każdy projekt zaczynamy od uważnej rozmowy o tym, co chcesz nosić na skórze.</p></li>
-          <li class="reveal"><h3>Każdy jest mile widziany</h3><p>To bezpieczna, inkluzywna przestrzeń, przyjazna także osobom LGBTQ+.</p></li>
-          <li class="reveal"><h3>Wiele estetyk pod jednym dachem</h3><p>Fineline, mikrorealizm, blackwork, japan style, old school i prace autorskie.</p></li>
-        </ul>
-      </div>
+  </div>
+  <div class="studio-grid">
+    <figure class="studio-a reveal-img" data-parallax="-0.06">{pic("studio-curiosity", "Ściana z ramkami, porcelaną i wachlarzem nad zieloną lamperią", sizes="(min-width: 820px) 60vw, 100vw")}</figure>
+    <figure class="studio-b reveal-img" data-parallax="0.08">{pic("studio-session", "Tatuatorka przy pracy nad napisem na plecach klientki", sizes="(min-width: 820px) 28vw, 60vw")}</figure>
+    <div class="studio-txt">
+      <p class="lead reveal">Pracujemy w kamienicy z wysokimi sufitami i sztukaterią. Bez sztywnej, korporacyjnej atmosfery: przychodzisz porozmawiać o wzorze, a nie wypełnić zamówienie.</p>
+      <ul class="facts">
+        <li class="reveal"><h3>Najpierw rozmowa</h3><p>Każdy projekt zaczynamy od uważnej rozmowy o tym, co chcesz nosić na skórze.</p></li>
+        <li class="reveal"><h3>Każdy jest mile widziany</h3><p>To bezpieczna, inkluzywna przestrzeń, przyjazna także osobom LGBTQ+.</p></li>
+        <li class="reveal"><h3>Wiele estetyk pod jednym dachem</h3><p>Fineline, mikrorealizm, blackwork, japan style, old school i prace autorskie.</p></li>
+      </ul>
     </div>
   </div>
   <div class="lamperia" aria-hidden="true"></div>
 </section>
 
-<section class="artists" id="artysci" aria-labelledby="artysci-h" data-dark>
-  <div class="wrap-x">
-    <div class="artists-head">
-      <p class="eyebrow eyebrow-light reveal"><span class="dot"></span>Kto co robi</p>
+<section class="crew" id="artysci" aria-labelledby="artysci-h" data-dark>
+  <div class="crew-head wrap-x">
+    <div>
+      <p class="eyebrow eyebrow-light reveal"><span class="dot"></span>Ludzie studia</p>
       <h2 id="artysci-h" class="huge reveal">Artyści</h2>
+      <p class="crew-lead reveal">Każde z nich ma własny charakter kreski. Przeciągnij, żeby przejrzeć wszystkich, i kliknij, żeby zobaczyć prace.</p>
     </div>
-    <div class="pills reveal" role="group" aria-label="Filtruj artystów po stylu">{pills}</div>
-    <div class="artists-grid">
-      <figure class="ar-preview" aria-hidden="true"><div class="ar-preview-in" data-preview>{pic(fbase("horo-sho-1"), "", sizes="34vw")}</div><figcaption data-preview-cap>Najedź na nazwisko</figcaption></figure>
-      <ol class="ar-list" data-ar-list>{rows}</ol>
+    <div class="crew-ctrl reveal">
+      <button class="circ" type="button" data-strip-prev aria-label="Poprzedni artyści">{icon("left")}</button>
+      <button class="circ" type="button" data-strip-next aria-label="Następni artyści">{icon("right")}</button>
+      <a class="btn btn-ghost-l" href="/artysci/"><span>Wszyscy artyści</span>{icon("arrow")}</a>
     </div>
-    <p class="ar-empty" data-ar-empty hidden>Nikt nie pasuje do tego filtra. Wybierz inny styl.</p>
-    <div class="ar-pick reveal">
-      <p>Nie wiesz, kogo wybrać? Opisz pomysł, a dobierzemy artystę za Ciebie.</p>
-      <a class="btn btn-sun" href="#kontakt" data-pick="dobierz" data-magnetic><span>Dobierzcie mi artystę</span>{icon("arrow")}</a>
+  </div>
+  <ul class="crew-track" data-strip aria-label="Artyści studia">{cards}</ul>
+  <div class="crew-bar" aria-hidden="true"><i data-strip-bar></i></div>
+</section>
+
+<section class="process" id="jak" aria-labelledby="jak-h" data-process>
+  <div class="pr wrap-x">
+    <div class="pr-side">
+      <p class="eyebrow reveal"><span class="dot"></span>Jak to działa</p>
+      <h2 id="jak-h" class="h2 reveal">Od wiadomości do zagojonego tatuażu.</h2>
+      <p class="muted pr-sub reveal">Cztery z sześciu kroków dzieją się, zanim usiądziesz na fotelu.</p>
+      <div class="pr-meter" aria-hidden="true" data-pr-meter>
+        <span class="pr-num"><span class="pr-num-in" data-pr-num>01</span></span>
+        <span class="pr-track"><i></i>{SUN}</span>
+        <span class="pr-of">krok <b data-pr-of>01</b> z 06</span>
+      </div>
+      <a class="btn btn-line pr-cta" href="#kontakt"><span>Zacznij od wiadomości</span>{icon("arrow")}</a>
     </div>
+    <ol class="pr-list">{steps}</ol>
   </div>
 </section>
 
-<section class="process" id="jak" aria-labelledby="jak-h">
-  <div class="wrap-x">
-    <p class="eyebrow reveal"><span class="dot"></span>Jak to działa</p>
-    <h2 id="jak-h" class="h2 reveal">Od wiadomości do zagojonego tatuażu w sześciu krokach.</h2>
-    <ol class="steps">{steps}</ol>
+<section class="gal" aria-labelledby="gal-h">
+  <div class="gal-head wrap-x">
+    <div><p class="eyebrow reveal"><span class="dot"></span>Galeria</p>
+    <h2 id="gal-h" class="h2 reveal">Prace z naszych foteli.</h2></div>
+    <a class="btn btn-line reveal" href="/galeria/"><span>Cała galeria</span>{icon("arrow")}</a>
   </div>
+  <ul class="mosaic" data-mosaic>{teaser}</ul>
 </section>
 
-<section class="inspire" id="inspiracje" aria-labelledby="insp-h">
-  <div class="wrap-x">
-    <div class="inspire-head">
-      <div><p class="eyebrow reveal"><span class="dot"></span>Zainspiruj się</p>
-      <h2 id="insp-h" class="h2 reveal">Prace naszych artystów, po stylu i miejscu na ciele.</h2></div>
-      <p class="muted reveal">Kliknij pracę, żeby ją powiększyć. Pod każdą jest nazwisko autora.</p>
-    </div>
-    <div class="filters reveal">
-      <div class="pills pills-dark" role="group" aria-label="Styl">{fpills_style}</div>
-      <div class="pills pills-dark" role="group" aria-label="Miejsce na ciele">{fpills_spot}</div>
-    </div>
-    <ul class="works" data-works>{works}</ul>
-    <p class="works-empty" data-works-empty hidden>Brak prac dla tego połączenia. Zmień filtr albo napisz do nas, na pewno coś wymyślimy.</p>
-    <div class="works-more"><button class="btn btn-line" type="button" data-more><span>Pokaż więcej prac</span>{icon("plus")}</button></div>
-  </div>
-</section>
-
-<section class="guests" id="goscie" aria-labelledby="goscie-h">
-  <div class="wrap-x">
-    <p class="eyebrow reveal"><span class="dot"></span>Goście i PMU</p>
-    <h2 id="goscie-h" class="h2 reveal">U nas pracują też goście i specjalistka od makijażu permanentnego.</h2>
-    <div class="duo">
-      <a class="duo-card reveal" href="/artysci/episode-47/" data-cursor="view">
-        <figure>{pic(fbase("episode-47-3"), "Popiersie w szkicowej kresce, praca Episode_47", sizes="(min-width: 820px) 44vw, 92vw")}</figure>
-        <div class="duo-txt"><p class="eyebrow">Guest spot</p><h3>Episode_47</h3><p>Michał Bryniarski: szkicowa, rycinowa kreska, blackwork, fantasy i duże kompozycje. Terminy: [DO UZUPEŁNIENIA: daty pobytu].</p><span class="lnk-arrow">Zobacz prace {icon("arrow")}</span></div>
-      </a>
-      <a class="duo-card reveal" href="/artysci/kinga-oj/" data-cursor="view">
-        <figure>{pic(fbase("kinga-oj-1"), "Brwi przed i po makijażu permanentnym", sizes="(min-width: 820px) 44vw, 92vw")}</figure>
-        <div class="duo-txt"><p class="eyebrow">Makijaż permanentny</p><h3>Kinga OJ</h3><p>Makijaż permanentny brwi. [DO UZUPEŁNIENIA: zakres usług PMU i krótki opis]</p><span class="lnk-arrow">Zobacz efekty {icon("arrow")}</span></div>
-      </a>
-    </div>
-  </div>
+<section class="split split-home" aria-label="Goście i makijaż permanentny">
+  <a class="split-p" href="/goscie-i-pmu/#gosc" data-cursor="view">
+    {pic(fbase("episode-47-3"), "", sizes="(min-width: 820px) 60vw, 100vw")}
+    <span class="eyebrow eyebrow-light">Guest spot</span>
+    <span class="split-name">Episode_47</span>
+    <span class="split-line">Szkicowa kreska, mocna czerń, duże kompozycje.</span>
+    <span class="lnk-arrow split-go">Goście studia {icon("arrow")}</span>
+  </a>
+  <a class="split-p split-pmu" href="/goscie-i-pmu/#pmu" data-cursor="view">
+    {pic(fbase("kinga-oj-1"), "", sizes="(min-width: 820px) 60vw, 100vw")}
+    <span class="eyebrow eyebrow-light">Makijaż permanentny</span>
+    <span class="split-name">Kinga OJ</span>
+    <span class="split-line">Makijaż permanentny brwi.</span>
+    <span class="lnk-arrow split-go">Zobacz efekty {icon("arrow")}</span>
+  </a>
 </section>
 
 <section class="faq" id="faq" aria-labelledby="faq-h">
@@ -464,7 +502,7 @@ def index():
     <div class="faq-side">
       <p class="eyebrow reveal"><span class="dot"></span>FAQ</p>
       <h2 id="faq-h" class="h2 reveal">Pytania przed pierwszą wizytą.</h2>
-      <p class="muted reveal">Nie ma tu Twojego pytania? Napisz w formularzu, odpowiemy.</p>
+      <p class="reveal"><a class="lnk-arrow lnk-big" href="/faq/">Wszystkie pytania {icon("arrow")}</a></p>
     </div>
     <div class="qas">{faq}</div>
   </div>
@@ -521,16 +559,226 @@ def index():
     </form>
   </div>
 </section>
+"""
+    return page("home", h, main, cur="/")
 
-</main>
-{lightbox()}
-{footer()}
-</body>
-</html>"""
+# ---------------------------------------------------------------- /artysci/
+def collage(a, flip):
+    ws = works_of(a["slug"])[:3]
+    if not ws:
+        ig = f'<a class="lnk" href="{igurl(a["ig"])}" target="_blank" rel="noopener">@{E(a["ig"])}</a>' if a["ig"] else "Instagramie"
+        return f'<div class="collage collage-empty">{SUN}<p>Zdjęcia prac wkrótce. Na razie zajrzyj na {ig}.</p></div>'
+    sizes = ["(min-width: 820px) 40vw, 70vw", "(min-width: 820px) 26vw, 45vw", "(min-width: 820px) 18vw, 35vw"]
+    figs = ""
+    for k, w in enumerate(ws):
+        figs += (f'<figure class="m m{k+1}" data-parallax="{[0, 0.06, -0.05][k]}"><button type="button" data-lb-open data-full="/img/{fbase(w[0])}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+                 f'{pic(fbase(w[0]), w[4], sizes=sizes[k])}</button></figure>')
+    return f'<div class="collage n{len(ws)}">{figs}</div>'
 
-# ---------------------------------------------------------------- artist pages
+def artists_page():
+    n = len(ARTISTS)
+    ix = "".join(
+        f'<li data-styles="{" ".join(a["styles"])}"><a href="#{a["slug"]}" data-img="{fbase(works_of(a["slug"])[0][0]) if works_of(a["slug"]) else ""}"><span class="n">{i+1:02d}</span>{E(a["name"])}</a></li>'
+        for i, a in enumerate(ARTISTS))
+    pills = '<button type="button" class="pill is-on" aria-pressed="true" data-filter="all">Wszystkie style</button>' + "".join(
+        f'<button type="button" class="pill" aria-pressed="false" data-filter="{k}">{v}</button>' for k, v in STYLES)
+    chs = ""
+    for i, a in enumerate(ARTISTS):
+        dark, flip = i % 2 == 1, i % 2 == 1
+        chips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in a["styles"])
+        ig = (f'<a class="lnk ch-ig" href="{igurl(a["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(a["ig"])}</a>' if a["ig"]
+              else '<span class="ch-ig">Instagram: [DO UZUPEŁNIENIA]</span>')
+        full = f'<p class="ch-full">{E(a["full"])}</p>' if a["full"] != a["name"] else ""
+        nw = len(works_of(a["slug"]))
+        chs += f"""
+<article class="ch{" is-dark" if dark else ""}{" flip" if flip else ""}" id="{a["slug"]}" data-styles="{" ".join(a["styles"])}"{" data-dark" if dark else ""} aria-labelledby="ch-{a["slug"]}">
+  <div class="ch-in">
+    <p class="ch-top"><span>{i+1:02d} / {n:02d}</span><span>{E(a["tags"])}</span></p>
+    <h2 class="ch-name" id="ch-{a["slug"]}"><a href="/artysci/{a["slug"]}/">{E(a["name"])}</a></h2>
+    <div class="ch-media">{collage(a, flip)}</div>
+    <div class="ch-txt">
+      {full}
+      <p class="ch-bio">{E(a["bio"])}</p>
+      <ul class="chips">{chips}</ul>
+      {ig}
+      <div class="ch-btns">
+        <a class="btn {"btn-sun" if dark else "btn-dark"}" href="/?artysta={a["slug"]}#kontakt" data-magnetic><span>Zapytaj o termin</span>{icon("arrow")}</a>
+        <a class="lnk-arrow" href="/artysci/{a["slug"]}/">Profil{f" i {nw} {pl(nw, 'praca', 'prace', 'prac')}" if nw else ""} {icon("arrow")}</a>
+      </div>
+    </div>
+  </div>
+</article>"""
+    h = head("Tatuatorzy we Wrocławiu: artyści NASZA Tattoo Shop",
+             "Poznaj artystów studia NASZA we Wrocławiu: fineline, mikrorealizm, blackwork, dotwork, irezumi i old school. Zobacz prace i zapytaj o termin.",
+             "/artysci/")
+    main = f"""
+<section class="cp-hero" data-dark aria-labelledby="cp-h">
+  <div class="wrap-x">
+    <p class="eyebrow eyebrow-light"><span class="dot"></span>nasza / artyści</p>
+    <h1 class="cp-h" id="cp-h">Artyści</h1>
+    <p class="cp-lead">{n} {pl(n, "osoba", "osoby", "osób")} tatuuje u nas na stałe. Każda ma inny charakter kreski, od cienkiej linii po irezumi. Wybierz kogoś z listy albo przewiń wszystkich.</p>
+    <nav class="ix" aria-label="Lista artystów"><ol>{ix}</ol></nav>
+  </div>
+  <figure class="ix-float" aria-hidden="true" data-ix-float><img alt=""></figure>
+</section>
+<div class="cp-filter"><div class="pills" role="group" aria-label="Filtruj artystów po stylu">{pills}</div></div>
+<div data-chapters>{chs}</div>
+<p class="cp-empty wrap-x" data-cp-empty hidden>Nikt nie pasuje do tego filtra. Wybierz inny styl.</p>
+<section class="cp-more">
+  <a class="cp-more-a" href="/goscie-i-pmu/" data-cursor="view">
+    <span class="eyebrow">Też u nas</span>
+    <span class="cp-more-t">Goście i makijaż permanentny {icon("arrow")}</span>
+  </a>
+</section>
+"""
+    return page("crew-page", h, main, cur="/artysci/")
+
+# ---------------------------------------------------------------- /galeria/
+def gallery_page():
+    order = {a["slug"]: i for i, a in enumerate(ALL)}
+    ws = sorted(WORKS, key=lambda w: (int(w[0].rsplit("-", 1)[1]), order[w[1]]))
+    tiles = "".join(tile(w, k) for k, w in enumerate(ws))
+    n, na = len(WORKS), len({w[1] for w in WORKS})
+    fs = '<button type="button" class="pill is-on" aria-pressed="true" data-g="style" data-v="all">Każdy styl</button>' + "".join(
+        f'<button type="button" class="pill" aria-pressed="false" data-g="style" data-v="{k}">{v}</button>' for k, v in STYLES)
+    fp = '<button type="button" class="pill is-on" aria-pressed="true" data-g="spot" data-v="all">Całe ciało</button>' + "".join(
+        f'<button type="button" class="pill" aria-pressed="false" data-g="spot" data-v="{k}">{v}</button>' for k, v in SPOTS)
+    ao = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + [GUEST] if works_of(a["slug"]))
+    h = head("Galeria tatuaży | NASZA Tattoo Shop Wrocław",
+             "Prace artystów studia NASZA: fineline, kolor, blackwork, dotwork, irezumi i old school. Filtruj po stylu, miejscu na ciele i artyście.",
+             "/galeria/")
+    main = f"""
+<div data-dark>
+<section class="g-hero" aria-labelledby="g-h">
+  <p class="eyebrow eyebrow-light"><span class="dot"></span>nasza / galeria</p>
+  <h1 class="g-h" id="g-h">Galeria</h1>
+  <p class="g-meta"><span data-g-count>{n} {pl(n, "praca", "prace", "prac")}</span> · {na} {pl(na, "osoba", "osoby", "osób")} · kliknij zdjęcie, żeby je powiększyć</p>
+</section>
+<div class="g-filters">
+  <div class="pills" role="group" aria-label="Styl">{fs}</div>
+  <div class="g-row">
+    <div class="pills" role="group" aria-label="Miejsce na ciele">{fp}</div>
+    <label class="g-sel"><span class="sr">Artysta</span><select data-g-artist><option value="all">Każdy artysta</option>{ao}</select></label>
+  </div>
+</div>
+<ul class="mosaic mosaic-full" data-gallery>{tiles}</ul>
+<p class="g-empty" data-g-empty hidden>Brak prac dla tego połączenia. Zmień filtr albo napisz do nas, na pewno coś wymyślimy.</p>
+<section class="g-cta">
+  <p class="g-cta-t">Podoba Ci się czyjaś kreska?</p>
+  <a class="btn btn-sun" href="/#kontakt" data-magnetic><span>Opisz swój pomysł</span>{icon("arrow")}</a>
+</section>
+</div>
+"""
+    return page("dark-page gallery-page", h, main, cur="/galeria/")
+
+# ---------------------------------------------------------------- /goscie-i-pmu/
+def guests_page():
+    g, p = GUEST, PMU
+    gw = "".join(work_card(w) for w in works_of(g["slug"]))
+    pw = "".join(
+        f'<li class="work"><button class="work-btn" type="button" data-lb-open data-full="/img/{fbase(i)}-1200.webp" data-cap="{E(t)}" data-cursor="view">{pic(fbase(i), t, sizes="(min-width: 820px) 45vw, 100vw")}</button></li>'
+        for i, t in PMU_WORKS)
+    gchips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in g["styles"])
+    h = head("Guest spot i makijaż permanentny | NASZA Wrocław",
+             "Artyści gościnni i makijaż permanentny brwi w studiu NASZA Tattoo Shop we Wrocławiu. Zobacz prace i zapytaj o wolny termin.",
+             "/goscie-i-pmu/")
+    main = f"""
+<section class="split split-page" aria-labelledby="gp-h" data-dark>
+  <h1 class="split-h1" id="gp-h">Goście i PMU</h1>
+  <a class="split-p" href="#gosc">
+    {pic(fbase("episode-47-3"), "", sizes="(min-width: 820px) 60vw, 100vw", eager="soft")}
+    <span class="eyebrow eyebrow-light">Guest spot</span>
+    <span class="split-name">Episode_47</span>
+    <span class="split-line">Michał Bryniarski. Szkicowa kreska, mocna czerń, duże kompozycje.</span>
+    <span class="lnk-arrow split-go">Przewiń {icon("down")}</span>
+  </a>
+  <a class="split-p split-pmu" href="#pmu">
+    {pic(fbase("kinga-oj-1"), "", sizes="(min-width: 820px) 60vw, 100vw", eager="soft")}
+    <span class="eyebrow eyebrow-light">Makijaż permanentny</span>
+    <span class="split-name">Kinga OJ</span>
+    <span class="split-line">Makijaż permanentny brwi.</span>
+    <span class="lnk-arrow split-go">Przewiń {icon("down")}</span>
+  </a>
+</section>
+
+<section class="gp gp-guest" id="gosc" aria-labelledby="gosc-h" data-dark>
+  <div class="gp-in wrap-x">
+    <div class="gp-txt">
+      <p class="eyebrow eyebrow-light"><span class="dot"></span>Guest spot</p>
+      <h2 class="gp-name" id="gosc-h">{E(g["name"])}</h2>
+      <p class="gp-full">{E(g["full"])}</p>
+      <p class="gp-dates"><b>Terminy w studiu:</b> [DO UZUPEŁNIENIA: daty pobytu]</p>
+      <p class="gp-bio">{E(g["bio"])}</p>
+      <ul class="chips">{gchips}</ul>
+      <a class="lnk lnk-l ch-ig" href="{igurl(g["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(g["ig"])}</a>
+      <div class="ch-btns">
+        <a class="btn btn-sun" href="/?artysta={g["slug"]}#kontakt" data-magnetic><span>Zapytaj o termin</span>{icon("arrow")}</a>
+        <a class="lnk-arrow" href="/artysci/{g["slug"]}/">Pełny profil {icon("arrow")}</a>
+      </div>
+    </div>
+    <ul class="works gp-works">{gw}</ul>
+  </div>
+</section>
+
+<section class="gp gp-pmu" id="pmu" aria-labelledby="pmu-h">
+  <div class="gp-in wrap-x">
+    <div class="gp-txt">
+      <p class="eyebrow"><span class="dot"></span>Makijaż permanentny</p>
+      <h2 class="gp-name" id="pmu-h">{E(p["name"])}</h2>
+      <p class="gp-bio">{E(p["bio"])}</p>
+      <p class="gp-dates"><b>Zakres usług i ceny:</b> [DO UZUPEŁNIENIA]</p>
+      <div class="ch-btns">
+        <a class="btn btn-dark" href="/?artysta={p["slug"]}#kontakt" data-magnetic><span>Zapytaj o makijaż permanentny</span>{icon("arrow")}</a>
+      </div>
+    </div>
+    <ul class="works gp-works gp-ba">{pw}</ul>
+  </div>
+</section>
+"""
+    return page("guests-page", h, main, cur="/goscie-i-pmu/")
+
+# ---------------------------------------------------------------- /faq/
+def faq_page():
+    nav = "".join(f'<li><a href="#{k}" data-fq-link="{k}">{t}<span>{sum(1 for g, *_ in FAQ if g == k)}</span></a></li>' for k, t in FAQ_GROUPS)
+    groups = ""
+    for k, t in FAQ_GROUPS:
+        items = "".join(qa(q, a) for g, q, a in FAQ if g == k)
+        groups += f'<section class="fq-group" id="{k}" aria-labelledby="fq-{k}"><h2 id="fq-{k}">{t}</h2><div class="qas">{items}</div></section>'
+    ldfaq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for g, q, a in FAQ]}
+    h = head("FAQ: pytania o tatuaż | NASZA Tattoo Shop Wrocław",
+             "Jak umówić się na tatuaż, ile kosztuje, czy trzeba wpłacić zadatek, jak przygotować się do sesji i dbać o tatuaż. Odpowiedzi studia NASZA.",
+             "/faq/", extra=f'<script type="application/ld+json">{json.dumps(ldfaq, ensure_ascii=False)}</script>')
+    main = f"""
+<section class="fq-hero wrap-x" aria-labelledby="fq-h">
+  <p class="eyebrow"><span class="dot"></span>nasza / FAQ</p>
+  <h1 class="fq-h" id="fq-h">Pytania</h1>
+  <p class="lead">Odpowiedzi na pytania o umawianie, cenę, sesję i gojenie.</p>
+  <div class="fq-search">
+    {icon("search")}
+    <label class="sr" for="fq-q">Szukaj w pytaniach</label>
+    <input id="fq-q" type="search" placeholder="Szukaj, np. zadatek" autocomplete="off" data-faq-search>
+  </div>
+</section>
+<div class="fq-grid wrap-x">
+  <nav class="fq-nav" aria-label="Kategorie pytań"><ul>{nav}</ul></nav>
+  <div class="fq-body">
+    {groups}
+    <p class="fq-empty" data-fq-empty hidden>Nic nie znaleźliśmy. Napisz do nas, odpowiemy.</p>
+  </div>
+</div>
+<section class="fq-cta" data-dark>
+  <div class="wrap-x fq-cta-in">
+    <p class="fq-cta-t">Nie ma tu Twojego pytania?</p>
+    <a class="btn btn-sun" href="/#kontakt" data-magnetic><span>Zapytaj w formularzu</span>{icon("arrow")}</a>
+  </div>
+</section>
+"""
+    return page("faq-page", h, main, cur="/faq/", lb=False)
+
+# ---------------------------------------------------------------- profil artysty
 def artist_page(a, nxt):
-    ws = [w for w in WORKS if w[1] == a["slug"]]
+    ws = works_of(a["slug"])
     if a.get("pmu"):
         ws_html = "".join(
             f'<li class="work"><button class="work-btn" type="button" data-lb-open data-full="/img/{fbase(i)}-1200.webp" data-cap="{E(t)}" data-cursor="view">{pic(fbase(i), t, sizes="(min-width: 820px) 40vw, 92vw")}</button></li>'
@@ -542,22 +790,20 @@ def artist_page(a, nxt):
     ig = (f'<a class="lnk lnk-l ap-ig" href="{igurl(a["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(a["ig"])}</a>'
           if a["ig"] else '<span class="ap-ig">Instagram: [DO UZUPEŁNIENIA]</span>')
     kind = "Guest spot" if a.get("guest") else ("Makijaż permanentny" if a.get("pmu") else "Artysta rezydent")
+    back = ("/goscie-i-pmu/", "Goście i PMU") if (a.get("guest") or a.get("pmu")) else ("/artysci/", "Artyści")
     chips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in a["styles"])
-    hero_img = pic(first, f"Praca: {a['name']}", sizes="(min-width: 820px) 45vw, 92vw", eager="soft") if first else f'<div class="ap-noimg">{SUN}<p>Portfolio wkrótce. Zobacz prace na Instagramie.</p></div>'
-    gallery = (f'<section class="ap-works wrap-x" aria-labelledby="ap-w-h"><h2 id="ap-w-h" class="h2">Prace</h2><ul class="works works-artist">{ws_html}</ul></section>'
+    hero_img = pic(first, f"Praca: {a['name']}", sizes="(min-width: 820px) 50vw, 100vw", eager="soft") if first else f'<div class="ap-noimg">{SUN}<p>Portfolio wkrótce. Zobacz prace na Instagramie.</p></div>'
+    gallery = (f'<section class="ap-works" aria-labelledby="ap-w-h"><h2 id="ap-w-h" class="h2 wrap-x">Prace</h2><ul class="works works-artist">{ws_html}</ul></section>'
                if ws_html else "")
-    q = "" if a.get("pmu") else f'?artysta={a["slug"]}'
+    q = f'?artysta={a["slug"]}'
     title = f"{a['name']}{' (' + a['full'] + ')' if a['full'] != a['name'] else ''}: tatuaż Wrocław | NASZA" if not a.get("pmu") else "Makijaż permanentny Wrocław | Kinga OJ | NASZA"
     desc = (a["bio"][:150].rsplit(" ", 1)[0] + "…") if not a["bio"].startswith("[") else f"{a['name']} w studiu NASZA Tattoo Shop we Wrocławiu."
     nfirst = next((fbase(w[0]) for w in WORKS if w[1] == nxt["slug"]), None)
     h = head(title, desc, f"/artysci/{a['slug']}/")
-    return f"""{h}
-<body class="artist-page">
-{header(False)}
-<main id="tresc">
+    main = f"""
 <section class="ap-hero" data-dark>
   <div class="ap-l">
-    <p class="eyebrow eyebrow-light"><a class="lnk lnk-l" href="/#artysci">Artyści</a> / {kind}</p>
+    <p class="eyebrow eyebrow-light"><a class="lnk lnk-l" href="{back[0]}">{back[1]}</a> / {kind}</p>
     {f'<p class="ap-full">{E(a["full"])}</p>' if a['full'] != a['name'] else ''}
     <h1 class="ap-name">{E(a['name'])}</h1>
     {ig}
@@ -574,19 +820,13 @@ def artist_page(a, nxt):
   <span class="next-name">{E(nxt['name'])} {icon("arrow")}</span>
   {('<span class="next-img" aria-hidden="true">' + pic(nfirst, "", sizes="20vw") + '</span>') if nfirst else ''}
 </a>
-</main>
-{lightbox()}
-{footer()}
-</body>
-</html>"""
+"""
+    return page("artist-page", h, main)
 
 def privacy():
     h = head("Polityka prywatności | NASZA Tattoo Shop", "Polityka prywatności strony NASZA Tattoo Shop.", "/polityka-prywatnosci/")
     S = STUDIO
-    return f"""{h}
-<body class="doc-page">
-{header(False)}
-<main id="tresc" class="doc wrap-x">
+    main = f"""<div class="doc wrap-x">
 <h1 class="h2">Polityka prywatności</h1>
 <p class="muted">[DO UZUPEŁNIENIA: treść polityki prywatności przygotowana lub zatwierdzona przez prawnika. Poniżej tylko szkielet.]</p>
 <h2>Administrator danych</h2><p>{S['company']}, {S['street']}, {S['postal']} {S['city']}, NIP {S['nip']}, KRS {S['krs']}. Kontakt: {S['email']}.</p>
@@ -594,23 +834,19 @@ def privacy():
 <h2>Cel i podstawa</h2><p>Odpowiedź na zapytanie i przygotowanie wyceny. [DO UZUPEŁNIENIA: podstawa prawna, okres przechowywania]</p>
 <h2>Pliki cookies</h2><p>Strona używa wyłącznie niezbędnych mechanizmów technicznych i nie stosuje analityki ani pikseli reklamowych. [DO UZUPEŁNIENIA, jeśli to się zmieni]</p>
 <h2>Twoje prawa</h2><p>[DO UZUPEŁNIENIA]</p>
-</main>
-{footer()}
-</body>
-</html>"""
+</div>"""
+    return page("doc-page", h, main, lb=False)
 
 def notfound():
     h = head("Nie ma takiej strony | NASZA Tattoo Shop", "Strona nie istnieje.", "/404")
-    return f"""{h}
-<body class="doc-page">
-{header(False)}
-<main id="tresc" class="doc wrap-x nf"><span class="nf-sun">{SUN}</span><h1 class="h2">Tej strony tu nie ma.</h1><p>Może adres się zmienił. Wróć na stronę główną albo zobacz artystów.</p><p><a class="btn btn-sun" href="/"><span>Strona główna</span>{icon("arrow")}</a></p></main>
-{footer()}
-</body>
-</html>"""
+    main = f'<div class="doc wrap-x nf"><span class="nf-sun">{SUN}</span><h1 class="h2">Tej strony tu nie ma.</h1><p>Może adres się zmienił. Wróć na stronę główną albo zobacz artystów.</p><p><a class="btn btn-sun" href="/"><span>Strona główna</span>{icon("arrow")}</a> <a class="btn btn-line" href="/artysci/"><span>Artyści</span></a></p></div>'
+    return page("doc-page", h, main, lb=False)
 
 # ---------------------------------------------------------------- build
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
+def write(rel, html_):
+    p = DIST / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(html_, encoding="utf-8")
+
 def build():
     if DIST.exists(): shutil.rmtree(DIST)
     shutil.copytree(SRC / "static", DIST)
@@ -620,15 +856,17 @@ def build():
     (DIST / "img").mkdir()
     for f in (SRC / "img").iterdir():
         if f.suffix in (".webp", ".jpg", ".svg", ".png"): shutil.copy(f, DIST / "img" / f.name)
-    (DIST / "index.html").write_text(index(), encoding="utf-8")
+    write("index.html", index())
+    write("artysci/index.html", artists_page())
+    write("galeria/index.html", gallery_page())
+    write("goscie-i-pmu/index.html", guests_page())
+    write("faq/index.html", faq_page())
     order = ARTISTS + [GUEST, PMU]
     for i, a in enumerate(order):
-        d = DIST / "artysci" / a["slug"]; d.mkdir(parents=True)
-        (d / "index.html").write_text(artist_page(a, order[(i + 1) % len(order)]), encoding="utf-8")
-    d = DIST / "polityka-prywatnosci"; d.mkdir()
-    (d / "index.html").write_text(privacy(), encoding="utf-8")
-    (DIST / "404.html").write_text(notfound(), encoding="utf-8")
-    urls = ["/", "/polityka-prywatnosci/"] + [f"/artysci/{a['slug']}/" for a in order]
+        write(f"artysci/{a['slug']}/index.html", artist_page(a, order[(i + 1) % len(order)]))
+    write("polityka-prywatnosci/index.html", privacy())
+    write("404.html", notfound())
+    urls = ["/", "/artysci/", "/galeria/", "/goscie-i-pmu/", "/faq/", "/polityka-prywatnosci/"] + [f"/artysci/{a['slug']}/" for a in order]
     today = datetime.date.today().isoformat()
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>\n")
@@ -636,7 +874,7 @@ def build():
     print("ok:", len(urls), "stron")
 
 def preview():
-    """Kopia dist/ ze ścieżkami względnymi (podgląd jako artefakt, bez serwera)."""
+    """Kopia dist/ ze ścieżkami względnymi (podgląd bez serwera)."""
     import re
     P = ROOT / "dist-preview"
     if P.exists(): shutil.rmtree(P)

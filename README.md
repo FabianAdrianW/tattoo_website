@@ -14,6 +14,17 @@ design-system/      MASTER.md: system designu dla strony
 brandbook/          Brand Book 1.0 (HTML + PDF), moodboard 2×A4, strategia, research, brandbook.config.json
 ```
 
+## Podstrony
+
+```
+/                  strona główna (hero, studio, pasek artystów, jak to działa, fragment galerii, goście/PMU, FAQ, formularz)
+/artysci/          wszyscy artyści, każdy w osobnym rozdziale z kolażem prac
+/artysci/<slug>/   profil artysty
+/galeria/          wszystkie prace, mozaika pełnej szerokości, filtry styl / miejsce / artysta
+/goscie-i-pmu/     guest spot (Episode_47) i makijaż permanentny (Kinga OJ)
+/faq/              pytania w kategoriach, wyszukiwarka, dane FAQPage (JSON-LD)
+```
+
 ## Budowanie
 ```
 python3 build.py            # -> dist/

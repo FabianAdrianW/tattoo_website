@@ -10,14 +10,13 @@ const $$ = (s, c = d) => [...c.querySelectorAll(s)];
 
 /* ---------- header: tło po przewinięciu, kolor nad ciemnymi sekcjami, chowanie przy przewijaniu w dół */
 const hdr = $("[data-hdr]");
-const darkSecs = $$("[data-dark]");
 let lastY = scrollY, ticking = false;
 const spinners = $$("[data-spin]");
 function onScroll() {
   const y = scrollY;
   hdr.classList.toggle("is-scrolled", y > 60);
   const probe = hdr.offsetHeight / 2;
-  const onDark = darkSecs.some(s => { const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
+  const onDark = $$("[data-dark]").some(s => { if (s.hidden) return false; const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
   hdr.classList.toggle("on-dark", onDark);
   const menuOpen = $("#menu")?.classList.contains("is-open");
   hdr.classList.toggle("is-hidden", !menuOpen && y > 500 && y > lastY + 4);
@@ -93,11 +92,11 @@ $$(".reveal-words").forEach(el => {
   el.textContent = "";
   words.forEach((w, k) => { const sp = d.createElement("span"); sp.className = "w"; sp.setAttribute("aria-hidden", "true"); sp.style.setProperty("--wi", k); sp.textContent = w; el.append(sp, " "); });
 });
-$$(".steps .reveal").forEach((el, k) => el.style.setProperty("--d", `${(k % 3) * 80}ms`));
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
 }), { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
 $$(".reveal, .reveal-img, .reveal-words").forEach(el => io.observe(el));
+$$(".tile").forEach((el, k) => { el.style.setProperty("--d", `${(k % 4) * 70}ms`); io.observe(el); });
 
 /* ---------- delikatna paralaksa zdjęć studia */
 const par = $$("[data-parallax]");
@@ -109,55 +108,170 @@ if (par.length && !reduce && innerWidth > 820) {
   addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true }); upd();
 }
 
-/* ---------- artyści: filtr + podgląd */
-const list = $("[data-ar-list]");
-if (list) {
-  const rows = $$(".ar", list), empty = $("[data-ar-empty]");
-  $$(".artists [data-filter]").forEach(b => b.addEventListener("click", () => {
-    $$(".artists [data-filter]").forEach(x => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b); });
-    const f = b.dataset.filter; let n = 0;
-    rows.forEach(r => { const ok = f === "all" || r.dataset.styles.split(" ").includes(f); r.hidden = !ok; if (ok) n++; });
-    empty.hidden = n > 0;
-  }));
-  const prev = $("[data-preview]"), pcap = $("[data-preview-cap]");
-  if (prev) {
-    let cur = "";
-    const show = row => {
-      const img = row.dataset.img; if (!img || img === cur) return; cur = img;
-      const p = d.createElement("picture"); p.className = "incoming";
-      p.innerHTML = `<source type="image/webp" srcset="${B}img/${img}-640.webp 640w, ${B}img/${img}-1200.webp 1200w" sizes="34vw"><img src="${B}img/${img}-1200.jpg" alt="">`;
-      prev.appendChild(p);
-      const im = p.querySelector("img");
-      const go = () => requestAnimationFrame(() => p.classList.add("in"));
-      im.complete ? go() : (im.onload = go);
-      setTimeout(() => { while (prev.children.length > 2) prev.firstElementChild.remove(); }, 900);
-      pcap.textContent = row.querySelector(".ar-name").textContent + " · " + row.querySelector(".ar-tags").textContent;
-    };
-    rows.forEach(r => { r.addEventListener("mouseenter", () => show(r)); r.addEventListener("focusin", () => show(r)); });
+const pl = (n, one, few, many) => n === 1 ? one : (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? few : many);
+
+/* ---------- artyści: pasek kart (przeciąganie, strzałki, postęp) */
+$$("[data-strip]").forEach(track => {
+  const sec = track.closest("section");
+  const prevB = $("[data-strip-prev]", sec), nextB = $("[data-strip-next]", sec), bar = $("[data-strip-bar]", sec);
+  const step = () => { const li = track.querySelector("li"); return li ? li.offsetWidth * 2 : 400; };
+  const upd = () => {
+    const max = track.scrollWidth - track.clientWidth, p = max > 0 ? track.scrollLeft / max : 1;
+    if (bar) bar.style.setProperty("--p", Math.max(0.08, p).toFixed(3));
+    if (prevB) prevB.disabled = track.scrollLeft < 4;
+    if (nextB) nextB.disabled = track.scrollLeft > max - 4;
+  };
+  track.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
+  addEventListener("resize", upd); upd();
+  prevB?.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
+  nextB?.addEventListener("click", () => track.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));
+  if (fine) {
+    let down = false, moved = false, sx = 0, sl = 0;
+    track.addEventListener("pointerdown", e => { if (e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
+    addEventListener("pointermove", e => {
+      if (!down) return; const dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add("is-drag"); }
+      if (moved) track.scrollLeft = sl - dx;
+    });
+    addEventListener("pointerup", () => { if (!down) return; down = false; requestAnimationFrame(() => track.classList.remove("is-drag")); });
+    track.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    track.addEventListener("dragstart", e => e.preventDefault());
   }
-}
+});
 $$("[data-pick]").forEach(a => a.addEventListener("click", () => { const s = $("#f-artist"); if (s) s.value = "dobierz"; }));
 
-/* ---------- inspiracje: filtry + "pokaż więcej" */
-const works = $("[data-works]");
-if (works) {
-  const items = $$(".work", works), more = $("[data-more]"), empty = $("[data-works-empty]");
-  const state = { style: "all", spot: "all" };
-  let limit = 12;
-  const apply = () => {
-    const ok = items.filter(w => (state.style === "all" || w.dataset.style === state.style) && (state.spot === "all" || w.dataset.spot === state.spot));
-    items.forEach(w => w.hidden = true);
-    ok.slice(0, limit).forEach(w => w.hidden = false);
-    more.parentElement.hidden = ok.length <= limit;
-    empty.hidden = ok.length > 0;
+/* ---------- jak to działa: licznik kroków przyklejony z boku */
+const pr = $("[data-process]");
+if (pr) {
+  const steps = $$(".pr-step", pr), num = $("[data-pr-num]", pr), of = $("[data-pr-of]", pr), meter = $("[data-pr-meter]", pr), list = $(".pr-list", pr);
+  let cur = -1;
+  const fmt = k => String(k + 1).padStart(2, "0");
+  const setNum = k => {
+    if (k === cur) return;
+    const dir = k > cur ? 1 : -1, first = cur < 0; cur = k;
+    if (of) of.textContent = fmt(k);
+    if (!num) return;
+    if (first || reduce || !num.animate) { num.textContent = fmt(k); return; }
+    num.getAnimations().forEach(a => a.cancel());
+    num.animate([{ transform: "none", opacity: 1 }, { transform: `translateY(${-dir * 70}%)`, opacity: 0 }], { duration: 200, easing: "cubic-bezier(.65,0,.35,1)" })
+      .onfinish = () => {
+        num.textContent = fmt(cur);
+        num.animate([{ transform: `translateY(${dir * 70}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.2,.7,.2,1)" });
+      };
   };
-  $$(".inspire [data-g]").forEach(b => b.addEventListener("click", () => {
+  const upd = () => {
+    const mid = innerHeight * 0.55; let k = 0;
+    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) k = i; });
+    steps.forEach((s, i) => s.classList.toggle("is-on", i === k));
+    setNum(k);
+    const r = list.getBoundingClientRect();
+    meter?.style.setProperty("--p", Math.min(1, Math.max(0, (mid - r.top) / r.height)).toFixed(3));
+  };
+  addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true }); upd();
+}
+
+/* ---------- mozaika: układ kafli zgodny z build.py (PAT) */
+const PAT = ["b", "n", "t", "n", "n", "w", "n", "t", "n", "b", "n", "n", "w", "n"];
+const layout = grid => {
+  let k = 0;
+  $$(".tile", grid).forEach(t => {
+    if (t.classList.contains("tile-more")) return;
+    t.classList.remove("s-b", "s-t", "s-w", "s-n");
+    if (!t.hidden) t.classList.add("s-" + PAT[k++ % PAT.length]);
+  });
+};
+
+/* ---------- galeria: filtry styl / miejsce / artysta */
+const gal = $("[data-gallery]");
+if (gal) {
+  const tiles = $$(".tile", gal), empty = $("[data-g-empty]"), count = $("[data-g-count]"), sel = $("[data-g-artist]");
+  const st = { style: "all", spot: "all", artist: "all" };
+  const apply = () => {
+    gal.classList.add("is-swap");
+    setTimeout(() => {
+      let n = 0;
+      tiles.forEach(t => {
+        const ok = (st.style === "all" || t.dataset.style === st.style) && (st.spot === "all" || t.dataset.spot === st.spot) && (st.artist === "all" || t.dataset.artist === st.artist);
+        t.hidden = !ok; if (ok) { n++; t.classList.add("in"); }
+      });
+      layout(gal); empty.hidden = n > 0;
+      if (count) count.textContent = `${n} ${pl(n, "praca", "prace", "prac")}`;
+      requestAnimationFrame(() => requestAnimationFrame(() => gal.classList.remove("is-swap")));
+    }, reduce ? 0 : 220);
+  };
+  $$("[data-g]").forEach(b => b.addEventListener("click", () => {
     const g = b.dataset.g;
-    $$(`.inspire [data-g="${g}"]`).forEach(x => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b); });
-    state[g] = b.dataset.v; limit = 12; apply();
+    $$(`[data-g="${g}"]`).forEach(x => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b); });
+    st[g] = b.dataset.v; apply();
   }));
-  more.addEventListener("click", () => { limit += 12; apply(); });
-  apply();
+  const qa = new URLSearchParams(location.search).get("artysta");
+  if (sel) {
+    if (qa && sel.querySelector(`option[value="${CSS.escape(qa)}"]`)) { sel.value = qa; st.artist = qa; apply(); }
+    sel.addEventListener("change", () => { st.artist = sel.value; apply(); });
+  }
+}
+
+/* ---------- /artysci/: filtr rozdziałów, rytm jasny/ciemny, podgląd przy liście nazwisk */
+const chWrap = $("[data-chapters]");
+if (chWrap) {
+  const chs = $$(".ch", chWrap), ixs = $$(".ix li"), empty = $("[data-cp-empty]");
+  const rhythm = () => {
+    let k = 0;
+    chs.forEach(c => {
+      if (c.hidden) return;
+      const dark = k % 2 === 1;
+      c.classList.toggle("is-dark", dark); c.classList.toggle("flip", dark);
+      dark ? c.setAttribute("data-dark", "") : c.removeAttribute("data-dark");
+      const btn = $(".ch-btns .btn", c); if (btn) { btn.classList.toggle("btn-sun", dark); btn.classList.toggle("btn-dark", !dark); }
+      k++;
+    });
+  };
+  $$(".cp-filter [data-filter]").forEach(b => b.addEventListener("click", () => {
+    $$(".cp-filter [data-filter]").forEach(x => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b); });
+    const f = b.dataset.filter, has = el => f === "all" || el.dataset.styles.split(" ").includes(f);
+    let n = 0;
+    chs.forEach(c => { const ok = has(c); c.hidden = !ok; if (ok) n++; });
+    ixs.forEach(li => li.classList.toggle("is-off", !has(li)));
+    empty.hidden = n > 0; rhythm();
+    const first = chs.find(c => !c.hidden);
+    if (first && first.getBoundingClientRect().top < 0) first.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    onScroll();
+  }));
+  const fl = $("[data-ix-float]");
+  if (fl && fine && !reduce) {
+    const im = $("img", fl); let x = 0, y = 0, cx = 0, cy = 0, run = false;
+    const loop = () => { cx += (x - cx) * 0.16; cy += (y - cy) * 0.16; fl.style.translate = `${cx}px ${cy}px`; if (run) requestAnimationFrame(loop); };
+    $$(".ix a").forEach(a => {
+      a.addEventListener("mouseenter", e => {
+        const s = a.dataset.img; if (!s) return;
+        im.src = `${B}img/${s}-640.webp`;
+        if (!run) { cx = x = e.clientX; cy = y = e.clientY; run = true; loop(); }
+        fl.classList.add("on");
+      });
+      a.addEventListener("mouseleave", () => { fl.classList.remove("on"); setTimeout(() => { if (!fl.classList.contains("on")) run = false; }, 400); });
+    });
+    addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; }, { passive: true });
+  }
+}
+
+/* ---------- /faq/: wyszukiwarka i podświetlenie kategorii */
+const fq = $("[data-faq-search]");
+if (fq) {
+  const items = $$(".fq-group .qa"), groups = $$(".fq-group"), empty = $("[data-fq-empty]");
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+  items.forEach(q => q._t = norm(q.textContent));
+  fq.addEventListener("input", () => {
+    const v = norm(fq.value.trim()); let n = 0;
+    items.forEach(q => { const ok = !v || q._t.includes(v); q.hidden = !ok; if (ok) n++; });
+    groups.forEach(g => g.hidden = !$$(".qa", g).some(q => !q.hidden));
+    empty.hidden = n > 0;
+  });
+  const links = $$("[data-fq-link]");
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle("is-on", l.dataset.fqLink === e.target.id));
+  }), { rootMargin: "-30% 0px -60% 0px" });
+  groups.forEach(g => spy.observe(g));
+  links[0]?.classList.add("is-on");
 }
 
 /* ---------- lightbox */
@@ -208,6 +322,7 @@ if (fine && !reduce) {
   d.addEventListener("pointerover", e => {
     const v = e.target.closest("[data-cursor=view]"); const l = !v && e.target.closest("a, button, summary, label, select");
     c.classList.toggle("is-view", !!v); c.classList.toggle("is-link", !!l);
+    if (v) c.firstElementChild.textContent = v.dataset.cursorT || "Zobacz";
   });
   d.addEventListener("pointerleave", () => { c.classList.remove("is-view", "is-link"); });
   $$("[data-magnetic]").forEach(b => {
