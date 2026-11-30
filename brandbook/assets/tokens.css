@@ -1,0 +1,27 @@
+/* NASZA Tattoo Shop · tokeny marki v1 */
+:root{
+  --lamperia:#245A28;   /* akcent główny: zieleń z logo i lamperii */
+  --slonce:#F1B7C1;     /* akcent drugi: róż słońca z logo */
+  --wapno:#F4EFE6;      /* papier: ściana kamienicy */
+  --tusz:#16211A;       /* tekst */
+  --kurz:#5F5B50;       /* tekst pomocniczy */
+  --bialy:#FFFFFF;
+  --noc:#0E1711;        /* ciemne powierzchnie, galeria */
+  --line:#DDD5C6;       /* linie 1px na papierze */
+  --line-dark:rgba(244,239,230,.16);
+  --slonce-soft:#F8DCE1;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:3px;
+  --radius-pill:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --dur-1:180ms; --dur-2:320ms; --dur-3:600ms;
+  --fs-display:clamp(2.75rem,1.6rem + 5vw,6.5rem);
+  --fs-h1:clamp(2.25rem,1.5rem + 3vw,4.25rem);
+  --fs-h2:clamp(1.75rem,1.3rem + 1.8vw,2.75rem);
+  --fs-h3:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --fs-body:1.0625rem;
+  --fs-small:.9375rem;
+  --fs-label:.75rem;
+  --tracking-label:.14em;
+}

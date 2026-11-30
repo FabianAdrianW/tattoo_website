@@ -1,0 +1,20 @@
+name = "nasza-tattoo-shop"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+run_worker_first = ["/api/*"]
+
+# Wysyłka maila przez Cloudflare Email Routing.
+# Wymaga: domena w Cloudflare z włączonym Email Routing i zweryfikowanym adresem docelowym (MAIL_TO).
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "naszakosmiczna@gmail.com"
+
+[vars]
+MAIL_TO = "naszakosmiczna@gmail.com"
+MAIL_FROM = "formularz@naszatattooshop.pl"   # [DO UZUPEŁNIENIA] adres w domenie podpiętej do Cloudflare

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NASZA Tattoo Shop · Moodboard v1</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d2c4;font-family:var(--font-body);color:var(--tusz);-webkit-font-smoothing:antialiased}
+.nasza-moodboard{--mb-gap:clamp(8px,1vw,12px);--mb-pad:clamp(20px,4vw,44px);display:flex;flex-direction:column;align-items:center;gap:32px;padding:32px 12px}
+.sheet{width:min(210mm,100%);min-height:297mm;background:var(--wapno);padding:var(--mb-pad);display:flex;flex-direction:column;gap:clamp(14px,2vw,20px);position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(22,33,26,.18)}
+.sheet::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10mm;background:var(--lamperia)}
+.overline{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-label);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--kurz);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:10px}
+.head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.logo{width:clamp(72px,12vw,104px);height:auto}
+h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.4rem,1.4rem + 4vw,4.1rem);line-height:.95;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+h1 em{font-style:italic;color:var(--lamperia)}
+.thesis{border-left:3px solid var(--lamperia);padding-left:14px;font-size:1rem;line-height:1.5;max-width:52ch}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(70px,10vw,96px);gap:var(--mb-gap)}
+.tile{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--noc)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(14,23,17,.82));color:var(--wapno);display:flex;flex-direction:column;gap:2px}
+.tile figcaption b{font-size:.62rem;letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:700;color:var(--slonce)}
+.tile figcaption span{font-family:var(--font-display);font-style:italic;font-size:.9rem;line-height:1.15}
+.t-main{grid-column:span 7;grid-row:span 3}
+.t-side{grid-column:span 5;grid-row:span 3}
+.t-side-stack{grid-column:span 5;grid-row:span 3;display:grid;grid-template-rows:1fr 1fr;gap:var(--mb-gap)}
+.t-q{grid-column:span 3;grid-row:span 2}
+.method{background:var(--tusz);color:var(--wapno);border-radius:var(--radius);padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.82rem}
+.method b{font-size:.62rem;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--slonce);margin-right:6px}
+.method i{font-style:normal;color:var(--slonce);opacity:.7}
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--mb-gap)}
+.sw{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);font-size:.68rem;background:var(--bialy)}
+.sw div{height:44px}
+.sw p{padding:6px 8px;line-height:1.3}
+.sw p b{display:block;font-size:.72rem}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:.62rem;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--wapno);position:relative;z-index:1;padding-top:6px}
+.foot-wrap{margin-top:auto;height:6mm}
+.foot{position:absolute;left:var(--mb-pad);right:var(--mb-pad);bottom:3.3mm}
+h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.7rem,1.2rem + 2vw,2.5rem);line-height:1;letter-spacing:-.015em;font-variation-settings:"SOFT" 100,"WONK" 1}
+.persp{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--mb-gap)}
+.persp figure{display:flex;flex-direction:column;gap:6px}
+.persp .ph{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden}
+.persp img{width:100%;height:100%;object-fit:cover;display:block}
+.persp b{font-size:.62rem;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--lamperia)}
+.persp span{font-size:.78rem;line-height:1.35;color:var(--kurz)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
+.label{font-size:.62rem;letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:700;color:var(--kurz);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lamperia);box-shadow:0 0 0 3px var(--slonce-soft)}
+.icons{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.icons figure{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:.64rem;line-height:1.2;color:var(--kurz)}
+.icons svg{width:34px;height:34px;stroke:var(--lamperia);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.icons figure b{color:var(--tusz);font-size:.68rem}
+.type .disp{font-family:var(--font-display);font-size:2.6rem;line-height:1;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:500}
+.type .body{font-size:.86rem;line-height:1.55;margin-top:8px;max-width:44ch}
+.type .meta{font-size:.68rem;color:var(--kurz);margin-top:8px}
+.rule{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.82rem;margin-top:10px}
+.rule span{background:var(--bialy);border:1px solid var(--line);border-radius:var(--radius-pill);padding:4px 10px}
+.rule i{font-style:normal;color:var(--lamperia)}
+.motif{display:flex;gap:14px;align-items:center;background:var(--bialy);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.motif svg{width:64px;height:64px;flex:none}
+.motif p{font-size:.8rem;line-height:1.45}
+.note{font-size:.7rem;color:var(--kurz);line-height:1.4}
+@media (max-width:720px){
+  .sheet{min-height:auto;padding-bottom:calc(var(--mb-pad) + 10mm)}
+  .head{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .t-main{grid-column:span 2;grid-row:span 2}
+  .t-side,.t-side-stack{grid-column:span 2;grid-row:span 2}
+  .t-q{grid-column:span 1;grid-row:span 1}
+  .palette{grid-template-columns:repeat(3,1fr)}
+  .persp{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .icons{grid-template-columns:repeat(4,1fr)}
+  .foot{flex-direction:column;gap:2px;bottom:3mm}
+  .sheet::after{height:16mm}
+  .sheet{padding-bottom:calc(var(--mb-pad) + 16mm)}
+}
+@page{size:A4;margin:0}
+@media print{
+  body{background:none}
+  .nasza-moodboard{padding:0;gap:0}
+  .sheet{width:210mm;height:297mm;min-height:0;box-shadow:none;page-break-after:always;break-after:page}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mosaic{grid-auto-rows:27mm}
+  .persp .ph{aspect-ratio:4/5.4}
+  .sheet{gap:6mm}
+}
+</style>
+</head>
+<body>
+<main class="nasza-moodboard">
+
+<!-- ARKUSZ 1 -->
+<section class="sheet" aria-label="Arkusz 1: pełne spektrum">
+  <div class="overline"><span>NASZA / Tattoo Shop / Studio tatuażu, Wrocław</span><span>Brand book 1.0 / Moodboard</span></div>
+  <div class="head">
+    <div>
+      <h1>Twój wzór.<br><em>Nasze miejsce.</em></h1>
+    </div>
+    <img class="logo" src="assets/images/logo-nasza.svg" alt="Logo NASZA: słońce z twarzą">
+  </div>
+  <p class="thesis">Kamienica na Starym Mieście, kilkunastu artystów od mikrorealizmu po irezumi i jeden sposób przyjmowania ludzi: swobodnie, uważnie, bez pozy. Słońce z logo jest ciepłem, przy którym siada się razem.</p>
+
+  <div class="mosaic">
+    <figure class="tile t-main"><img src="assets/images/studio-flash-wall.jpg" alt="Ściana z flashami w stylu japońskim"><figcaption><b>Wnętrze</b><span>Ściana flashy, która jest też portfolio</span></figcaption></figure>
+    <div class="t-side-stack">
+      <figure class="tile"><img src="assets/images/studio-curiosity-wall.jpg" alt="Półki z ramkami, porcelaną i wachlarzem nad zieloną lamperią" style="object-position:40% 40%"><figcaption><b>Kamienica</b><span>Biała ściana, zielona lamperia</span></figcaption></figure>
+      <figure class="tile"><img src="assets/images/studio-machine.jpg" alt="Maszynka w dłoni w czarnej rękawiczce"><figcaption><b>Rzemiosło</b><span>Ręka, która wie, co robi</span></figcaption></figure>
+    </div>
+    <figure class="tile t-q"><img src="assets/images/work-cadi-lily.jpg" alt="Lilia w mikrorealizmie, praca Cadi" style="object-position:50% 45%"><figcaption><b>Cadi</b><span>Mikrorealizm</span></figcaption></figure>
+    <figure class="tile t-q"><img src="assets/images/work-zlasu-meadow.jpg" alt="Kolorowe polne kwiaty, praca Z Lasu"><figcaption><b>Z Lasu</b><span>Kolor i natura</span></figcaption></figure>
+    <figure class="tile t-q"><img src="assets/images/work-horo-sleeve.jpg" alt="Rękaw irezumi ze smokiem, praca Horo Sho" style="object-position:40% 40%"><figcaption><b>Horo Sho</b><span>Irezumi</span></figcaption></figure>
+    <figure class="tile t-q"><img src="assets/images/work-kita-skull.jpg" alt="Czaszka kota w dotworku, praca Kity" style="object-position:55% 50%"><figcaption><b>Kita</b><span>Dark art, dotwork</span></figcaption></figure>
+  </div>
+
+  <div class="method" aria-label="Metoda"><b>Metoda</b>Wiadomość <i>→</i> dobór artysty <i>→</i> konsultacja i projekt <i>→</i> zadatek i termin <i>→</i> sesja <i>→</i> gojenie i kontakt</div>
+
+  <div class="palette">
+    <div class="sw"><div style="background:var(--lamperia)"></div><p><b>Lamperia</b>#245A28 · akcent</p></div>
+    <div class="sw"><div style="background:var(--slonce)"></div><p><b>Słońce</b>#F1B7C1 · akcent 2</p></div>
+    <div class="sw"><div style="background:var(--wapno)"></div><p><b>Wapno</b>#F4EFE6 · papier</p></div>
+    <div class="sw"><div style="background:var(--tusz)"></div><p><b>Tusz</b>#16211A · tekst</p></div>
+    <div class="sw"><div style="background:var(--kurz)"></div><p><b>Kurz</b>#5F5B50 · pomocniczy</p></div>
+    <div class="sw"><div style="background:var(--bialy)"></div><p><b>Biel</b>#FFFFFF · karty</p></div>
+  </div>
+  <div class="foot-wrap"></div>
+  <div class="foot"><span>NASZA · system marki · projekt do oceny właścicielskiej</span><span>1 / 2</span></div>
+</section>
+
+<!-- ARKUSZ 2 -->
+<section class="sheet" aria-label="Arkusz 2: fundament">
+  <div class="overline"><span>NASZA / Fundament</span><span>Brand book 1.0 / Moodboard</span></div>
+  <h2>Jeden standard. Pięć punktów oceny.</h2>
+  <div class="persp">
+    <figure><div class="ph"><img src="assets/images/studio-session.jpg" alt="Tatuatorka przy pracy nad napisem na plecach klientki" style="object-position:50% 30%"></div><b>Pierwszy raz</b><span>Czy mnie tu dobrze przyjmą? Proces po ludzku, bez żargonu.</span></figure>
+    <figure><div class="ph"><img src="assets/images/work-horo-sleeve.jpg" alt="Gotowy rękaw irezumi"></div><b>Duża forma</b><span>Kto poprowadzi rękaw przez kilka sesji? Konsultacja, plan.</span></figure>
+    <figure><div class="ph"><img src="assets/images/work-sliwka-horse.jpg" alt="Koń trojański w mikrorealizmie, praca Śliwki"></div><b>Kolekcjoner/ka</b><span>Kto robi mikrorealizm na poziomie? Filtr stylu, nazwisko, IG.</span></figure>
+    <figure><div class="ph"><img src="assets/images/studio-artist-horo.jpg" alt="Artysta przygotowuje stanowisko na tle flashy" style="object-position:50% 35%"></div><b>Bezpieczna przestrzeń</b><span>Czy będę tu sobą? Inkluzywność zapisana w zasadach, nie w dekorze.</span></figure>
+  </div>
+  <p class="note">Piąty punkt oceny: właściciele i artyści. Każda praca na stronie ma podpis autora.</p>
+
+  <div>
+    <div class="label">Słownik symboli</div>
+    <div class="icons">
+      <figure><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></svg><b>Słońce</b>gościnność</figure>
+      <figure><svg viewBox="0 0 32 32"><path d="M5 7h22v14H14l-6 5v-5H5z"/><path d="M10 13h12M10 17h7"/></svg><b>Dymek</b>rozmowa</figure>
+      <figure><svg viewBox="0 0 32 32"><path d="M7 25l2-6L21 7l4 4-12 12z"/><path d="M18 10l4 4"/></svg><b>Ołówek</b>projekt</figure>
+      <figure><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6"/><circle cx="16" cy="20" r="2"/></svg><b>Kalendarz</b>termin</figure>
+      <figure><svg viewBox="0 0 32 32"><path d="M8 24c4-2 6-6 8-10s4-7 8-8"/><circle cx="8" cy="24" r="1.5"/><path d="M22 4l4 4"/></svg><b>Linia</b>sesja</figure>
+      <figure><svg viewBox="0 0 32 32"><path d="M16 4c5 7 8 11 8 15a8 8 0 01-16 0c0-4 3-8 8-15z"/><path d="M12 20a4 4 0 004 4"/></svg><b>Kropla</b>gojenie</figure>
+      <figure><svg viewBox="0 0 32 32"><path d="M16 27S5 20 5 12a5.5 5.5 0 0111-2 5.5 5.5 0 0111 2c0 8-11 15-11 15z"/></svg><b>Serce</b>bezpieczeństwo</figure>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="type">
+      <div class="label">Typografia</div>
+      <div class="disp">Aa Żółć <em style="color:var(--lamperia)">gęślą</em></div>
+      <p class="meta">Fraunces · SOFT 100, WONK 1 · nagłówki · OFL 1.1</p>
+      <p class="body">Hanken Grotesk do tekstu i interfejsu. Napisz, co chcesz zrobić, gdzie na ciele i w jakim rozmiarze. Dobierzemy artystę i odpiszemy z propozycją terminu.</p>
+      <p class="meta">Hanken Grotesk · 400 / 600 · tekst · OFL 1.1</p>
+    </div>
+    <div>
+      <div class="label">Reguła języka</div>
+      <div class="rule"><span>Pytanie klienta</span><i>→</i><span>konkretna odpowiedź</span><i>→</i><span>co dalej</span></div>
+      <div class="label" style="margin-top:16px">Motyw z logo</div>
+      <div class="motif">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="#F1B7C1"/><g fill="#245A28"><path d="M32 4l3 12h-6z"/><path d="M32 60l-3-12h6z"/><path d="M4 32l12-3v6z"/><path d="M60 32l-12 3v-6z"/><path d="M12 12l10 6-4 4z"/><path d="M52 52l-10-6 4-4z"/><path d="M52 12l-6 10-4-4z"/><path d="M12 52l6-10 4 4z"/></g><g fill="#245A28"><circle cx="22" cy="8" r="1.6"/><circle cx="56" cy="22" r="1.6"/><circle cx="42" cy="56" r="1.6"/><circle cx="8" cy="42" r="1.6"/></g></svg>
+        <p>Cięte promienie i kropki ze słońca wracają w etykietach, hoverach, separatorach sekcji i loaderze. Nowe ozdoby budujemy tylko z nich.</p>
+      </div>
+    </div>
+  </div>
+  <p class="note">Zdjęcia: archiwum studia NASZA i portfolio artystów (Drive „STRONA NASZA”). Prace podpisane nazwiskiem autora; publikacja na stronie za zgodą artystów.</p>
+  <div class="foot-wrap"></div>
+  <div class="foot"><span>NASZA · system marki · projekt do oceny właścicielskiej</span><span>2 / 2</span></div>
+</section>
+</main>
+</body>
+</html>

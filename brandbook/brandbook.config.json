@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "date": "2026-11-30",
+  "brand": {
+    "name": "NASZA Tattoo Shop",
+    "short": "nasza",
+    "descriptor": "Studio tatuażu w kamienicy na wrocławskim Starym Mieście",
+    "promise": "Twój wzór. Nasze miejsce.",
+    "essence": "Ciepłe miejsce dla poważnej sztuki."
+  },
+  "contact": {
+    "phone": "728 359 567",
+    "email": "naszakosmiczna@gmail.com",
+    "studio_address": "DO POTWIERDZENIA (katalogi: ul. Piotra Skargi 22/3, Wrocław)",
+    "company": "CADI TATTOO sp. z o.o., ul. Tęczowa 3/3, 53-601 Wrocław",
+    "nip": "8971950814", "regon": "541168456", "krs": "0001161633", "bdo": "000003923",
+    "hours": "DO POTWIERDZENIA (TatScout: pn–pt 10–17)",
+    "domain": "naszatattooshop.pl",
+    "area": "Wrocław, Stare Miasto",
+    "payments": ["karta", "gotówka", "BLIK", "przelew"]
+  },
+  "tokens": {
+    "color": {
+      "accent": "#245A28", "accent2": "#F1B7C1", "paper": "#F4EFE6", "ink": "#16211A",
+      "muted": "#5F5B50", "white": "#FFFFFF", "night": "#0E1711", "line": "#DDD5C6",
+      "surface": "#FFFFFF", "accent2_soft": "#F8DCE1"
+    },
+    "font": {
+      "display": "Fraunces (SIL OFL 1.1), axes SOFT 100, WONK 1, wght 300-600",
+      "body": "Hanken Grotesk (SIL OFL 1.1), wght 400-700"
+    },
+    "radius": "3px", "radius_pill": "999px", "grid": 12, "max_width": "1280px",
+    "ease": "cubic-bezier(.2,.7,.2,1)", "duration": {"fast": "180ms", "base": "320ms", "slow": "600ms"}
+  },
+  "voice": {
+    "address": "Ty",
+    "yes": ["ciepły", "konkretny", "swobodny"],
+    "no": ["korporacyjny", "mroczno-agresywny", "przesłodzony"],
+    "banned": ["profesjonalizm (bez dowodu)", "pasja", "najwyższa jakość", "unikatowy", "salon", "emoji w nagłówkach", "wykrzykniki w CTA"],
+    "rule": "Pytanie klienta → konkretna odpowiedź → co dalej"
+  },
+  "archetype": {
+    "primary": "Twórca",
+    "supporting": "Towarzysz",
+    "shadow_avoid": "dystans artysty i nijakość: artyści przy pracy, prosty język, konkretny styl przy każdym nazwisku"
+  },
+  "soul": {
+    "brand_line": "Wychodzisz z tatuażem, który jest naprawdę Twój, zrobionym w miejscu, w którym od początku czułeś się u siebie.",
+    "metaphor": "słońce",
+    "motif": "cięte promienie i kropki ze słońca w logo",
+    "prop": "zieleń lamperii lub róż słońca w kadrze",
+    "photo_world": "biała ściana nad zieloną lamperią, ciepłe światło lamp, prace w dziennym świetle, podpis artysty",
+    "section_schema": "eyebrow > h2 > lead > cta"
+  },
+  "contexts": [
+    {"id": "first", "label": "PIERWSZY RAZ", "meaning": "proces po ludzku, bez żargonu", "image": "assets/images/studio-session.jpg"},
+    {"id": "large", "label": "DUŻA FORMA", "meaning": "rękawy i plecy prowadzone przez kilka sesji", "image": "assets/images/work-horo-sleeve.jpg"},
+    {"id": "collector", "label": "KOLEJNY WZÓR", "meaning": "konkretny artysta i styl", "image": "assets/images/work-sliwka-horse.jpg"},
+    {"id": "coverup", "label": "COVER-UP", "meaning": "ocena po zdjęciu obecnego tatuażu", "image": ""},
+    {"id": "memory", "label": "PAMIĄTKA", "meaning": "wzór z osobistą historią", "image": "assets/images/work-nessie-mandala.jpg"},
+    {"id": "pmu", "label": "PMU", "meaning": "makijaż permanentny, osobna ścieżka", "image": ""},
+    {"id": "gift", "label": "PREZENT", "meaning": "voucher (do potwierdzenia)", "image": ""}
+  ],
+  "method": ["Wiadomość", "Dobór artysty", "Konsultacja i projekt", "Zadatek i termin", "Sesja", "Gojenie i kontakt"],
+  "styles": ["Fineline i mikrorealizm", "Black & grey", "Kolor i natura", "Blackwork i dark art", "Dotwork i rycina", "Japońskie i irezumi", "Old school / traditional", "Liternictwo"],
+  "artists": [
+    {"name": "Klaudia Kindrat", "alias": "Cadi", "ig": "cadi_tattoo", "styles": ["fineline", "mikrorealizm", "black & grey", "freehand", "botanika", "zwierzęta"], "image": "assets/images/work-cadi-lily.jpg"},
+    {"name": "Martyna Śliwka", "alias": "Śliwka", "ig": "sliwka.tattoo", "styles": ["mikrorealizm", "fineline", "black & grey"], "image": "assets/images/work-sliwka-horse.jpg"},
+    {"name": "Adam", "alias": "Z Lasu", "ig": "z_lasu_tattoo", "styles": ["mikrorealizm", "ilustracja", "kolor", "natura"], "image": "assets/images/work-zlasu-meadow.jpg"},
+    {"name": "USMY", "alias": "USMY", "ig": "usmyvuitton", "styles": ["traditional", "old school", "japońskie", "duże formy"], "image": ""},
+    {"name": "Nessie", "alias": "Nessie", "ig": "nessie.ttts", "styles": ["old school", "blackwork", "organiczne", "duże formy"], "image": "assets/images/work-nessie-mandala.jpg"},
+    {"name": "Alex Watala", "alias": "Alex Watala", "ig": "alexwatala89", "styles": ["blackwork", "dark art", "surrealizm", "gothic"], "image": "assets/images/work-alex-butterfly.jpg"},
+    {"name": "Horo Sho", "alias": "Horo Sho", "ig": "horo.sho1", "styles": ["irezumi", "japońskie", "duże formy"], "image": "assets/images/work-horo-sleeve.jpg"},
+    {"name": "Kita", "alias": "Kita", "ig": "_kitattoo_", "styles": ["dark art", "rycina", "dotwork", "mitologia"], "image": "assets/images/work-kita-skull.jpg"},
+    {"name": "Dawid Sidyk", "alias": "Si_dyk", "ig": "si_dyk", "styles": ["mikrorealizm", "dotwork", "portrety", "liternictwo"], "image": "assets/images/work-sidyk-deer.jpg"},
+    {"name": "Marchewa", "alias": "Marchewa", "ig": "", "styles": [], "image": "", "todo": "opis i IG"},
+    {"name": "Kinga OJ", "alias": "Kinga OJ", "ig": "", "styles": ["PMU"], "image": "", "todo": "opis i IG", "service": "pmu"},
+    {"name": "Michał Bryniarski", "alias": "Episode_47", "ig": "__episode47", "styles": ["ilustracja", "szkic", "blackwork", "fantasy / dark"], "image": "", "guest": true}
+  ],
+  "messages": {
+    "hero": "Twój wzór. Nasze miejsce.",
+    "hero_sub": "Studio tatuażu w kamienicy na wrocławskim Starym Mieście. Kilkunastu artystów, od mikrorealizmu po irezumi.",
+    "short": "NASZA Tattoo Shop to studio tatuażu w kamienicy na wrocławskim Starym Mieście, gdzie kilkunastu artystów robi wszystko od mikrorealizmu po irezumi.",
+    "cta": "Opisz swój pomysł",
+    "cta_secondary": "Zobacz artystów"
+  },
+  "motion": {
+    "nav_scroll": "transparent → paper 92% + blur 12px after 80px, height 88→64px, 320ms",
+    "nav_active": "3 rays grow from center under link, 180ms",
+    "artist_hover": "crossfade to 2nd work + scale 1.03, name bar slides up, sun dot rotates 12deg, 320ms",
+    "button_hover": "bg accent, arrow +4px, magnetic max 6px, 180ms",
+    "section_reveal": "circle mask from bottom (sunrise) + text up 16px, 600ms, stagger 60ms",
+    "cursor": "accent2 dot follows (desktop, pointer:fine), grows to 'Zobacz' circle over work images",
+    "reduced_motion": "opacity only 120ms, video paused on poster"
+  },
+  "open_questions": ["adres studia", "godziny otwarcia", "opisy Marchewy i Kingi OJ", "zdjęcia prac USMY", "handle IG studia", "vouchery", "właścicielka jako postać na stronie", "kwota/zasady zadatku", "zgody artystów i klientów na publikację zdjęć"]
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NASZA Tattoo Shop · Brand Book 1.0</title>
+<link rel="icon" href="assets/images/logo-nasza.svg">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--wapno);color:var(--tusz);font-family:var(--font-body);font-size:var(--fs-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lamperia);outline-offset:3px;border-radius:2px}
+.cover{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;background:var(--wapno);border-bottom:14px solid var(--lamperia)}
+.cover-l{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+.over{display:flex;justify-content:space-between;gap:16px;font-size:var(--fs-label);letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:700;color:var(--kurz);border-bottom:1px solid var(--line);padding-bottom:12px}
+.cover h1{font-family:var(--font-display);font-weight:500;font-size:var(--fs-display);line-height:.92;letter-spacing:-.025em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+.cover h1 em{color:var(--lamperia)}
+.cover .sub{max-width:46ch;border-left:3px solid var(--lamperia);padding-left:16px;font-size:1.0625rem}
+.cover .meta{display:flex;gap:24px;flex-wrap:wrap;font-size:var(--fs-small);color:var(--kurz)}
+.cover-r{position:relative;overflow:hidden;background:var(--noc)}
+.cover-r img.bg{width:100%;height:100%;object-fit:cover;opacity:.92}
+.cover-r img.mark{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,40px);width:clamp(96px,14vw,168px);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wrap{display:grid;grid-template-columns:300px 1fr;max-width:1440px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100svh;overflow:auto;padding:32px 20px 40px 28px;border-right:1px solid var(--line);font-size:.875rem}
+nav.toc .brand{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-family:var(--font-display);font-size:1.35rem;font-variation-settings:"SOFT" 100,"WONK" 1}
+nav.toc .brand img{width:36px}
+nav.toc ul{list-style:none}
+nav.toc .tp{font-size:var(--fs-label);letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:700;color:var(--kurz);margin:18px 0 6px}
+nav.toc a{display:flex;gap:10px;text-decoration:none;padding:5px 8px;border-radius:var(--radius);transition:background var(--dur-1) var(--ease),color var(--dur-1)}
+nav.toc a span{font-variant-numeric:tabular-nums;color:var(--kurz);min-width:20px}
+nav.toc a:hover{background:var(--bialy)}
+nav.toc a.on{background:var(--lamperia);color:var(--wapno)}
+nav.toc a.on span{color:var(--slonce)}
+main{min-width:0}
+.chap{padding:clamp(48px,7vw,104px) clamp(20px,5vw,72px);border-bottom:1px solid var(--line);position:relative}
+.chap header{max-width:880px;margin-bottom:32px}
+.num{display:flex;align-items:center;gap:12px;font-size:var(--fs-label);letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:700;color:var(--kurz)}
+.num span{display:inline-grid;place-items:center;min-width:40px;height:40px;border-radius:50%;background:var(--lamperia);color:var(--slonce);font-size:.8rem;letter-spacing:0;position:relative}
+.num span::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--lamperia) 0 4deg,transparent 4deg 45deg,var(--lamperia) 45deg 49deg,transparent 49deg 90deg,var(--lamperia) 90deg 94deg,transparent 94deg 135deg,var(--lamperia) 135deg 139deg,transparent 139deg 180deg,var(--lamperia) 180deg 184deg,transparent 184deg 225deg,var(--lamperia) 225deg 229deg,transparent 229deg 270deg,var(--lamperia) 270deg 274deg,transparent 274deg 315deg,var(--lamperia) 315deg 319deg,transparent 319deg);-webkit-mask:radial-gradient(circle,transparent 21px,#000 22px);mask:radial-gradient(circle,transparent 21px,#000 22px);transition:transform var(--dur-3) var(--ease)}
+.chap:hover .num span::after{transform:rotate(22deg)}
+.chap h2{font-family:var(--font-display);font-weight:500;font-size:var(--fs-h1);line-height:1;letter-spacing:-.02em;margin:18px 0 14px;font-variation-settings:"SOFT" 100,"WONK" 1}
+.lead{font-size:1.2rem;line-height:1.5;max-width:62ch;color:var(--tusz)}
+.body{max-width:1040px;display:flex;flex-direction:column;gap:22px}
+.body p{max-width:72ch}
+.body h3{font-family:var(--font-display);font-weight:500;font-size:var(--fs-h3);margin-top:8px}
+.muted{color:var(--kurz)}
+.kick{font-size:var(--fs-label);letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:700;color:var(--lamperia);margin-bottom:6px}
+.big{font-family:var(--font-display);font-size:clamp(2rem,1.4rem + 2.5vw,3.25rem);line-height:1;font-variation-settings:"SOFT" 100,"WONK" 1;margin-bottom:18px}
+.big em{color:var(--lamperia)}
+.hero-line{background:var(--bialy);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,36px);border-left:4px solid var(--lamperia)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--bialy)}
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+th{text-align:left;font-size:var(--fs-label);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--kurz);font-weight:700;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--wapno)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background var(--dur-1)}
+tbody tr:hover{background:#FBF8F2}
+.cols2,.cols3{display:grid;gap:14px}
+.cols2{grid-template-columns:1fr 1fr}.cols3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--bialy);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),border-color var(--dur-2)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,33,26,.08);border-color:var(--lamperia)}
+.card.yes{border-top:4px solid var(--lamperia)}.card.no{border-top:4px solid var(--slonce)}
+.list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.list li{padding-left:22px;position:relative;max-width:78ch}
+.list li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--lamperia);box-shadow:0 0 0 3px var(--slonce-soft)}
+.steps{counter-reset:s;list-style:none;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:5px 0 0 50px;min-height:34px;max-width:80ch}
+.steps li::before{position:absolute;left:0;top:0;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--lamperia);color:var(--lamperia);font-family:var(--font-display);font-size:1rem}
+.check{list-style:none;display:flex;flex-direction:column;gap:8px}
+.check li{padding-left:30px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border-radius:var(--radius);border:1.5px solid var(--lamperia)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.values div{background:var(--lamperia);color:var(--wapno);border-radius:var(--radius);padding:18px}
+.values b{display:block;font-family:var(--font-display);font-size:1.6rem;font-weight:500}
+.values span{color:var(--slonce);font-size:.9rem}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{background:var(--bialy);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.85rem;display:flex;flex-direction:column;padding-bottom:12px}
+.sw .chip{height:88px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.sw b,.sw code,.sw span{padding:0 12px}
+.sw code{font-size:.8rem;color:var(--kurz)}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lg{border-radius:var(--radius);border:1px solid var(--line);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px}
+.lg img{width:62%;transition:transform var(--dur-3) var(--ease)}
+.lg:hover img{transform:rotate(-8deg) scale(1.04)}
+.lg figcaption{font-size:.75rem;color:var(--kurz);background:var(--bialy);padding:2px 8px;border-radius:var(--radius-pill)}
+.typo{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:var(--bialy)}
+.ts{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:baseline;padding:16px 18px;border-bottom:1px solid var(--line)}
+.ts:last-child{border-bottom:0}
+.tl{font-size:var(--fs-label);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--kurz);font-weight:700}
+.gal3,.gal4{display:grid;gap:12px}
+.gal3{grid-template-columns:repeat(3,1fr)}.gal4{grid-template-columns:repeat(4,1fr)}
+.ph{position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:4/5;background:var(--noc)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur-3) var(--ease)}
+.ph:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(14,23,17,.85));color:var(--wapno);font-family:var(--font-display);font-style:italic;font-size:.95rem}
+.copy{background:var(--bialy);border:1px solid var(--line);border-radius:var(--radius)}
+.copy-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:var(--fs-label);letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:700;color:var(--kurz)}
+.copy p{padding:14px;max-width:none}
+.cp{font:inherit;font-size:.72rem;border:1px solid var(--lamperia);color:var(--lamperia);background:transparent;border-radius:var(--radius-pill);padding:4px 12px;cursor:pointer;transition:background var(--dur-1),color var(--dur-1)}
+.cp:hover{background:var(--lamperia);color:var(--wapno)}
+pre{background:var(--noc);color:var(--wapno);padding:18px;border-radius:var(--radius);overflow:auto;font-size:.85rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+footer.end{background:var(--lamperia);color:var(--wapno);padding:48px clamp(20px,5vw,72px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:var(--fs-small)}
+footer.end b{font-family:var(--font-display);font-size:1.6rem;font-weight:500;color:var(--slonce)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:1024px){.wrap{grid-template-columns:1fr}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}nav.toc ul{columns:2}}
+@media (max-width:720px){.cover{grid-template-columns:1fr}.cover-r{height:56svh}.cols2,.cols3,.values{grid-template-columns:1fr}.logos,.gal4{grid-template-columns:1fr 1fr}.gal3{grid-template-columns:1fr}nav.toc ul{columns:1}.ts{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@page{size:A4;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10.5pt}
+  .wrap{display:block}
+  nav.toc{position:static;height:auto;border:0;page-break-after:always;break-after:page;padding:16mm}
+  nav.toc ul{columns:2;font-size:9.5pt}
+  .cover{min-height:auto;height:297mm;border-bottom-width:10mm;page-break-after:always;break-after:page}
+  .cover-r img.mark{animation:none}
+  .chap{padding:16mm 16mm 12mm;border:0;page-break-before:always;break-before:page}
+  html,body{background:var(--wapno)}
+  .chap h2{font-size:30pt}
+  .reveal{opacity:1;transform:none}
+  .cp{display:none}
+  .ph,.card,.sw,.lg,tr,.copy,.steps li{break-inside:avoid}
+  .gal4{grid-template-columns:repeat(4,1fr)}
+  footer.end{break-before:avoid}
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="cover-l">
+    <div class="over"><span>NASZA / Tattoo Shop / Wrocław</span><span>Brand Book 1.0</span></div>
+    <div>
+      <h1>Twój wzór.<br><em>Nasze miejsce.</em></h1>
+    </div>
+    <p class="sub">System marki studia tatuażu NASZA: strategia, archetyp, język, logo, kolory, kroje, zdjęcia, interfejs i kontrakt dla strony. 32 rozdziałów.</p>
+    <div class="meta"><span>Wersja 1.0 · 30.11.2026</span><span>Projekt do oceny właścicielskiej</span><span><a href="moodboard.html">Moodboard 2 × A4</a></span></div>
+  </div>
+  <div class="cover-r">
+    <img class="bg" src="assets/images/studio-flash-wall.jpg" alt="Ściana z flashami japońskimi w studiu NASZA">
+    <img class="mark" src="assets/images/logo-nasza.svg" alt="">
+  </div>
+</header>
+<div class="wrap">
+  <nav class="toc" aria-label="Spis treści">
+    <div class="brand"><img src="assets/images/logo-nasza.svg" alt="">nasza</div>
+    <ul><li class="tp">Strategia</li><li><a href="#r01"><span>01</span>Ciepłe miejsce dla poważnej sztuki</a></li><li><a href="#r02"><span>02</span>Twórca, który przyjmuje jak u siebie</a></li><li><a href="#r03"><span>03</span>Zespół: kto stoi za NASZA</a></li><li><a href="#r04"><span>04</span>Wrocław: czerń, prestiż i jedno wolne miejsce</a></li><li><a href="#r05"><span>05</span>Jak się tu pracuje</a></li><li><a href="#r06"><span>06</span>Co można tu zrobić</a></li><li><a href="#r07"><span>07</span>Obietnica w sześciu krokach</a></li><li class="tp">Komunikacja</li><li><a href="#r08"><span>08</span>Opowieść marki</a></li><li><a href="#r09"><span>09</span>Jak mówimy</a></li><li><a href="#r10"><span>10</span>Kamienica, słońce, ściana flashy</a></li><li class="tp">System wizualny</li><li><a href="#r11"><span>11</span>Słońce z twarzą</a></li><li><a href="#r12"><span>12</span>Zieleń, róż i papier</a></li><li><a href="#r13"><span>13</span>Fraunces i Hanken Grotesk</a></li><li><a href="#r14"><span>14</span>Siatka, rytm, lamperia</a></li><li><a href="#r15"><span>15</span>Zdjęcia: kamienica i skóra</a></li><li><a href="#r16"><span>16</span>Papier, który zostaje w kieszeni</a></li><li><a href="#r17"><span>17</span>Strona: wizytówka, która zbiera zapisy</a></li><li><a href="#r18"><span>18</span>Instagram jako przedłużenie ściany</a></li><li><a href="#r19"><span>19</span>Animacje: dopracowane i ciche</a></li><li class="tp">Reputacja i marketing</li><li><a href="#r20"><span>20</span>4,9 to kapitał</a></li><li><a href="#r21"><span>21</span>Jak odpowiadamy</a></li><li><a href="#r22"><span>22</span>Gdzie żyje „nasze miejsce”</a></li><li><a href="#r23"><span>23</span>Uruchomienie</a></li><li><a href="#r24"><span>24</span>Kopiuj i wklej</a></li><li class="tp">Wynik i organizacja</li><li><a href="#r25"><span>25</span>Jak marka zamienia się w zapis</a></li><li><a href="#r26"><span>26</span>Co klient widzi, czuje i robi</a></li><li><a href="#r27"><span>27</span>Cele na pierwsze pół roku</a></li><li><a href="#r28"><span>28</span>Kto pilnuje marki</a></li><li><a href="#r29"><span>29</span>Lista kontrolna przed publikacją</a></li><li><a href="#r30"><span>30</span>Gdzie co leży</a></li><li><a href="#r31"><span>31</span>Kontrakt dla strony</a></li><li><a href="#r32"><span>32</span>Skąd co wiemy</a></li></ul>
+  </nav>
+  <main><section class="chap" id="r01"><header><p class="num"><span>01</span>STRATEGIA / FUNDAMENT</p><h2>Ciepłe miejsce dla poważnej sztuki</h2><p class="lead">NASZA to studio tatuażu w kamienicy na wrocławskim Starym Mieście. Kilkunastu artystów o różnych estetykach pracuje tu według jednego standardu rozmowy i jakości.</p></header><div class="body">
+<div class="hero-line"><p class="kick">Hasło</p><p class="big">Twój wzór. <em>Nasze miejsce.</em></p>
+<p class="kick">Zdanie marki</p><p>Wychodzisz z tatuażem, który jest naprawdę Twój, zrobionym w miejscu, w którym od początku czułeś się u siebie.</p></div>
+<p>Nazwa mówi to wprost: „nasza” znaczy wspólna. Logo pokazuje słońce z twarzą, czyli ciepło, przy którym siada się razem. Strategia wyciąga z tych dwóch rzeczy wszystkie decyzje: ton, kolory, zdjęcia i to, jak strona prowadzi klienta do zapisu.</p>
+<div class="tw"><table><thead><tr><th>Poziom i definicja</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Cel istnienia: żeby tatuaż robiło się tam, gdzie sztuka jest na serio, a człowiek czuje się swobodnie.</td><td>Każda strona i post pokazuje prace i ludzi. Usługa nigdy nie występuje sama.</td></tr><tr><td>Misja: dobrać każdej osobie artystę i projekt, które do niej pasują, i spokojnie przeprowadzić ją przez proces.</td><td>Formularz z opcją „Dobierzcie mi artystę”. Proces opisany w sześciu krokach.</td></tr><tr><td>Wizja: kamienica, do której przychodzi się po tatuaż i wraca dla ludzi.</td><td>Sekcje o studiu, guest spotach i wydarzeniach. Zdjęcia wnętrza na równi z pracami.</td></tr><tr><td>Obietnica: Twój wzór. Nasze miejsce.</td><td>Hero strony, stopka, voucher, wizytówka, podpis e-mail.</td></tr><tr><td>Rola marki: gospodarz wielu artystów pod jednym dachem.</td><td>Wspólne zasady (zadatek, konsultacja, pielęgnacja) podane raz, przy wszystkich artystach.</td></tr></tbody></table></div></div></section><section class="chap" id="r02"><header><p class="num"><span>02</span>STRATEGIA / ARCHETYP I DUSZA</p><h2>Twórca, który przyjmuje jak u siebie</h2><p class="lead">Archetyp główny to Twórca, wspierający to Towarzysz. Z tej pary wynikają ton, zdjęcia, kolor i ruch na stronie.</p></header><div class="body">
+<div class="cols2">
+<div class="card"><p class="kick">Główny: Twórca</p><p>Źródło (S): „liczy się przede wszystkim sztuka”, prace autorskie i freehand, ściany pełne flashy, rycin i grafik. Obietnica: dopracowana rzecz na lata.</p><p class="muted">Cień: perfekcjonizm i dystans artysty. Unikamy go, pokazując artystów przy pracy i opisując proces prostym językiem.</p></div>
+<div class="card"><p class="kick">Wspierający: Towarzysz</p><p>Źródło (S): nazwa „nasza”, „brak sztywnej, korporacyjnej atmosfery”, przestrzeń przyjazna osobom LGBTQ+, „świetna energia podczas sesji”.</p><p class="muted">Cień: nijakość. Unikamy go wyrazistym portfolio i konkretnym stylem przy każdym nazwisku.</p></div>
+</div>
+<p>Konkurencja we Wrocławiu stoi głównie na Buntowniku (czerń, agresywne nazwy) i na Władcy (prestiż, wyższa półka). Ciepły Twórca to wolne miejsce na mapie (B, zob. rozdział 04).</p>
+<h3>Dusza marki</h3>
+<ul class="list">
+<li><b>Metafora:</b> słońce. Ciepło, światło na pracy, krąg ludzi wokół.</li>
+<li><b>Świat zdjęć:</b> realne wnętrze kamienicy, biała ściana nad zieloną lamperią, ciepłe światło lamp, prace w dziennym świetle.</li>
+<li><b>Stały element w kadrze:</b> zieleń lamperii albo róż słońca (butelka, poduszka, ramka). Na zdjęciach prac: kadr bez obcych logotypów.</li>
+<li><b>Motyw graficzny:</b> cięte promienie i kropki ze słońca. Wracają w etykietach, hoverach, separatorach sekcji i loaderze.</li>
+<li><b>Schemat sekcji:</b> etykieta z kropką → nagłówek szeryfem → krótki tekst → jedno wezwanie do działania. Na całej stronie forma „Ty”.</li>
+<li><b>Test duszy:</b> zasłoń logo na trzech zrzutach strony. Zieleń z różem, szeryf Fraunces i zdjęcia z kamienicy mają wystarczyć, żeby poznać NASZA.</li>
+</ul>
+<div class="tw"><table><thead><tr><th>Archetyp → obszar</th><th>Konsekwencja</th></tr></thead><tbody><tr><td>Ton: konkretny, ciepły, bez żargonu</td><td>Teksty krótkie, w drugiej osobie, z odpowiedzią na pytanie klienta w pierwszym zdaniu.</td></tr><tr><td>Zdjęcia: prawdziwe wnętrze i prawdziwe prace</td><td>Zero stocku. Każda praca podpisana nazwiskiem artysty.</td></tr><tr><td>Kolor: zieleń i róż z logo na papierze</td><td>Tło Wapno, akcent Lamperia, wyróżnienia Słońce. Czerń tylko jako Tusz w tekście i Noc w galerii.</td></tr><tr><td>Typografia: szeryf z charakterem</td><td>Fraunces z osiami SOFT i WONK nawiązuje do ręcznie ciętych liter logo.</td></tr><tr><td>Ruch: spokojny, ciepły</td><td>Wschody (reveal od dołu), obrót promieni o kilka stopni. Bez szarpania i bez parallaxy na całe tło.</td></tr><tr><td>Słowa zakazane</td><td>„profesjonalizm” bez dowodu, „pasja”, „najwyższa jakość”, „salon”, „unikatowy”.</td></tr></tbody></table></div></div></section><section class="chap" id="r03"><header><p class="num"><span>03</span>STRATEGIA / LUDZIE</p><h2>Zespół: kto stoi za NASZA</h2><p class="lead">Studio prowadzi spółka CADI TATTOO sp. z o.o. Marka jest wspólna, ale klient wybiera konkretną osobę, więc artyści są na stronie z imienia lub pseudonimu.</p></header><div class="body">
+<div class="tw"><table><thead><tr><th>Artysta</th><th>Instagram</th><th>Style</th></tr></thead><tbody>
+<tr><td>Klaudia Kindrat (Cadi)</td><td>@cadi_tattoo</td><td>fineline, mikrorealizm black &amp; grey, freehand, botanika i zwierzęta</td></tr>
+<tr><td>Martyna Śliwka</td><td>@sliwka.tattoo</td><td>mikrorealizm, cienka linia, black &amp; grey</td></tr>
+<tr><td>Adam (Z Lasu)</td><td>@z_lasu_tattoo</td><td>mikrorealizm ilustracyjny, kolor, natura</td></tr>
+<tr><td>USMY</td><td>@usmyvuitton</td><td>traditional / old school, motywy japońskie, rękawy i plecy</td></tr>
+<tr><td>Nessie</td><td>@nessie.ttts</td><td>old school i blackwork, motywy organiczne i graficzne, duże formy</td></tr>
+<tr><td>Alex Watala</td><td>@alexwatala89</td><td>blackwork, dark art, surrealistyczne portrety, gothic</td></tr>
+<tr><td>Horo Sho</td><td>@horo.sho1</td><td>irezumi, duże kompozycje japońskie</td></tr>
+<tr><td>Kita</td><td>@_kitattoo_</td><td>dark art, rycina, dotwork, mitologia</td></tr>
+<tr><td>Dawid Sidyk</td><td>@si_dyk</td><td>mikrorealizm, dotwork, portrety, liternictwo</td></tr>
+<tr><td>Marchewa</td><td>brak w materiałach</td><td>do uzupełnienia (folder w artystach i w PMU)</td></tr>
+<tr><td>Kinga OJ (PMU)</td><td>brak w materiałach</td><td>makijaż permanentny, opis do uzupełnienia</td></tr>
+<tr><td>Michał Bryniarski (Episode_47), guest spot</td><td>@__episode47</td><td>ilustracja i szkic, blackwork, fantasy / dark, duże kompozycje</td></tr>
+</tbody></table></div>
+<p class="muted">Hipoteza H: właścicielką jest Klaudia „Cadi” Kindrat (nazwa spółki). Do potwierdzenia, czy ma być przedstawiona jako założycielka.</p>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Każdy artysta ma kartę: zdjęcie pracy, imię, 2–3 style, IG</td><td>Komponent ArtistCard; filtr po stylu na stronie.</td></tr><tr><td>Opisy w jednym schemacie i jednej długości</td><td>60–80 słów: co robi, z czego czerpie, na co stawia. Lista stylów osobno.</td></tr><tr><td>Guest spot oddzielony od rezydentów</td><td>Sekcja „Goście” z datami pobytu.</td></tr><tr><td>PMU jako osobna usługa</td><td>Podstrona PMU z własnym formularzem i FAQ.</td></tr></tbody></table></div></div></section><section class="chap" id="r04"><header><p class="num"><span>04</span>STRATEGIA / MIEJSCE NA RYNKU</p><h2>Wrocław: czerń, prestiż i jedno wolne miejsce</h2><p class="lead">Desk research objął 17 marek. Większość mówi językiem buntu albo prestiżu. NASZA może zająć pozycję ciepłego studia z mocnym portfolio i dużą rozpiętością stylów.</p></header><div class="body">
+<div class="tw"><table><thead><tr><th>Marka</th><th>Pozycja publiczna</th><th>Archetyp (D)</th><th>Funkcja do przeniesienia</th></tr></thead><tbody>
+<tr><td>Czarne Złoto</td><td>autorskie projekty, wyższa półka</td><td>Twórca / Władca</td><td>portfolio jako główny argument</td></tr>
+<tr><td>Voice of Ink</td><td>duże studio, realizm, kolor</td><td>Bohater</td><td>podział na artystów i style</td></tr>
+<tr><td>Redberry</td><td>jasne wnętrze, rośliny, fineline</td><td>Niewinny / Opiekun</td><td>odczarowanie „mrocznego salonu”</td></tr>
+<tr><td>Clean Fun</td><td>old school, tradycja</td><td>Władca</td><td>jasna deklaracja stylu</td></tr>
+<tr><td>Dziarczyńcy</td><td>rodzinna atmosfera</td><td>Towarzysz</td><td>ciepło zespołu</td></tr>
+<tr><td>Bez Litości</td><td>5,0 przy 463 opiniach</td><td>Buntownik</td><td>opinie jako dowód</td></tr>
+<tr><td>RightStuff</td><td>ornamental, handpoke, zapisy przez social</td><td>Twórca</td><td>zapis przez IG i e-mail</td></tr>
+<tr><td>Amber Tattoo</td><td>475 prac w portfolio</td><td>Władca / Mędrzec</td><td>filtrowane portfolio</td></tr>
+<tr><td>Kos Tattoo</td><td>oznaczone jako LGBTQ friendly</td><td>Towarzysz</td><td>jawna deklaracja inkluzywności</td></tr>
+<tr><td>Lunatyk (Warszawa, referencja klienta)</td><td>wideo w hero, inspiracje po stylu i miejscu</td><td>Mag</td><td>„Zainspiruj się”, vouchery</td></tr>
+</tbody></table></div>
+<p>Pełna lista z Omerta, 71 INK, BRUT, Nów, Szelma, Lewa Ręka, Stoneheads i Breslau TattRoom: plik 02_research.md.</p>
+<p><b>Co mówią o NASZA katalogi (B):</b> 4,9 przy 164 opiniach (TatScout), 5. miejsce w zestawieniu RankingPRO 2026 z etykietą „Profesjonalizm i cover-upy” i uwagą, że telefonicznie bywa trudno się dodzwonić. Strona przenosi więc pierwszy kontakt do formularza.</p>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Wyróżnik 1: rozpiętość stylów w jednym miejscu</td><td>Filtr stylów na stronie głównej, nie dopiero w zakładce.</td></tr><tr><td>Wyróżnik 2: kamienica z charakterem</td><td>Zdjęcia wnętrza w hero i w sekcji „Studio”.</td></tr><tr><td>Wyróżnik 3: bezpieczna przestrzeń dla każdego</td><td>Zasada zapisana w sekcji „Studio” i w stopce, bez tęczowego dekoru.</td></tr><tr><td>Słabość publiczna: telefon</td><td>Główne CTA prowadzi do formularza; telefon jako drugi kanał z informacją o godzinach.</td></tr></tbody></table></div></div></section><section class="chap" id="r05"><header><p class="num"><span>05</span>STRATEGIA / KULTURA</p><h2>Jak się tu pracuje</h2><p class="lead">Wartości są krótkie, bo mają działać przy kasie, w DM-ie i przy fotelu.</p></header><div class="body">
+<div class="values">
+<div><b>sztuka</b><span>na serio</span></div><div><b>swoboda</b><span>bez pozy</span></div><div><b>ludzie</b><span>wszyscy</span></div>
+<div><b>rozmowa</b><span>uważna</span></div><div><b>detal</b><span>do końca</span></div><div><b>gościnność</b><span>jak u siebie</span></div>
+</div>
+<p>Zasada bezpieczeństwa (S): przestrzeń jest inkluzywna i przyjazna osobom LGBTQ+. Na stronie piszemy o tym zwykłym zdaniem w sekcji o studiu i w regulaminie. Nie robimy z tego kampanii ani dekoracji.</p>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Rozmowa przed wzorem</td><td>Konsultacja jest częścią procesu, nie dodatkiem.</td></tr><tr><td>Swoboda w sesji</td><td>Osoba towarzysząca po wcześniejszym ustaleniu (FAQ).</td></tr><tr><td>Wszyscy są mile widziani</td><td>Formularz bez pól o płci; pole „Jak mamy się do Ciebie zwracać?” opcjonalne.</td></tr><tr><td>Detal do końca</td><td>Instrukcja pielęgnacji po sesji i kontakt po zagojeniu.</td></tr></tbody></table></div></div></section><section class="chap" id="r06"><header><p class="num"><span>06</span>STRATEGIA / OFERTA</p><h2>Co można tu zrobić</h2><p class="lead">Oferta jest prosta. Trudność dla klienta leży w wyborze artysty, więc oferta jest pogrupowana po stylach i formach.</p></header><div class="body">
+<div class="cols3">
+<div class="card"><p class="kick">Tatuaż autorski</p><p>Projekt od artysty lub na podstawie inspiracji klienta. Wycena indywidualna.</p></div>
+<div class="card"><p class="kick">Duże formy</p><p>Rękawy, plecy, nogawki, klatka. Konsultacja i plan kilku sesji (Horo Sho, USMY, Nessie, Episode_47).</p></div>
+<div class="card"><p class="kick">Cover-up</p><p>Ocena po zdjęciu obecnego tatuażu (S, FAQ).</p></div>
+<div class="card"><p class="kick">PMU</p><p>Makijaż permanentny, osobna ścieżka zapisu (Kinga OJ).</p></div>
+<div class="card"><p class="kick">Guest spot</p><p>Artyści gościnni w wybranych terminach.</p></div>
+<div class="card"><p class="kick">Voucher</p><p>H: do potwierdzenia, czy studio sprzedaje vouchery.</p></div>
+</div>
+<h3>Mapa stylów na stronie</h3>
+<p>Fineline i mikrorealizm · Black &amp; grey · Kolor i natura · Blackwork i dark art · Dotwork i rycina · Japońskie i irezumi · Old school / traditional · Liternictwo.</p>
+<p><b>Zasady (S, FAQ):</b> cena ustalana indywidualnie, zadatek przy rezerwacji odliczany od ceny, tatuaż od 16 lat w obecności opiekuna prawnego, płatność kartą, gotówką, BLIK-iem lub przelewem.</p>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Brak cennika</td><td>Na stronie: „od czego zależy cena” + formularz wyceny.</td></tr><tr><td>Zadatek</td><td>Opisany w procesie (krok 4) i w FAQ, bez kwot do decyzji właścicieli.</td></tr><tr><td>Wiek</td><td>Informacja w FAQ i w formularzu (checkbox „mam ukończone 18 lat / przyjdę z opiekunem”).</td></tr></tbody></table></div></div></section><section class="chap" id="r07"><header><p class="num"><span>07</span>STRATEGIA / OBSŁUGA</p><h2>Obietnica w sześciu krokach</h2><p class="lead">Obietnica „nasze miejsce” sprawdza się albo nie w kontakcie: jak szybko ktoś odpisze, czy wyjaśni zadatek, czy zapyta o samopoczucie przed sesją.</p></header><div class="body">
+<ol class="steps">
+<li><b>Wiadomość.</b> Formularz: pomysł, miejsce na ciele, rozmiar, inspiracje, artysta albo „dobierzcie mi”.</li>
+<li><b>Dobór artysty.</b> Studio wskazuje osobę i odpisuje z pierwszą wyceną lub pytaniami.</li>
+<li><b>Konsultacja i projekt.</b> Rozmowa o wzorze i dopasowaniu do ciała. Zmiany ustalane z artystą.</li>
+<li><b>Zadatek i termin.</b> Zadatek odliczany od ceny. Zasady przełożenia przekazane przy rezerwacji.</li>
+<li><b>Sesja.</b> Wskazówki: sen, posiłek, woda, wygodne ubranie, bez alkoholu.</li>
+<li><b>Gojenie i kontakt.</b> Instrukcja pielęgnacji na kartce i w e-mailu, pytanie o efekt po kilku tygodniach.</li>
+</ol>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Odpowiedź na formularz</td><td>Cel D: do 2 dni roboczych; autoodpowiedź z tym terminem.</td></tr><tr><td>Jeden ton w e-mailu i DM</td><td>Szablony w rozdziale 24.</td></tr><tr><td>Gojenie</td><td>Karta pielęgnacji w brandingu (rozdział 16).</td></tr></tbody></table></div></div></section><section class="chap" id="r08"><header><p class="num"><span>08</span>KOMUNIKACJA / OPOWIEŚĆ</p><h2>Opowieść marki</h2><p class="lead">Wersje do skopiowania w trzech długościach.</p></header><div class="body"><div class="copy"><div class="copy-h"><span>1 zdanie</span><button type="button" class="cp" aria-label="Kopiuj: 1 zdanie">Kopiuj</button></div><p>NASZA Tattoo Shop to studio tatuażu w kamienicy na wrocławskim Starym Mieście, gdzie kilkunastu artystów robi wszystko od mikrorealizmu po irezumi.</p></div><div class="copy"><div class="copy-h"><span>3 zdania</span><button type="button" class="cp" aria-label="Kopiuj: 3 zdania">Kopiuj</button></div><p>NASZA Tattoo Shop to studio tatuażu we wrocławskiej kamienicy z wysokimi sufitami i sztukaterią. Pracuje tu zespół artystów o bardzo różnych stylach: fineline, mikrorealizm, blackwork, japan style, old school i prace autorskie. Napisz, co chcesz zrobić, a dobierzemy osobę i przeprowadzimy Cię przez cały proces.</p></div><div class="copy"><div class="copy-h"><span>5 zdań</span><button type="button" class="cp" aria-label="Kopiuj: 5 zdań">Kopiuj</button></div><p>NASZA Tattoo Shop tworzą ludzie, dla których liczy się sztuka, swoboda i dobra atmosfera. Studio mieści się w kamienicy na Starym Mieście, z białymi ścianami, zieloną lamperią i półkami pełnymi rzeczy, które artyści przynieśli z podróży i z pracowni. W jednym miejscu spotykają się mikrorealizm, cienka linia, odważny blackwork, irezumi, old school i projekty graficzne. Każdy wzór zaczyna się od rozmowy, a przestrzeń jest bezpieczna dla każdego, także dla osób LGBTQ+. Przychodzisz po tatuaż, który jest naprawdę Twój.</p></div><div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Opowieść w każdym kanale ta sama</td><td>Bio IG, Google, strona i voucher używają tych wersji bez przeróbek.</td></tr></tbody></table></div></div></section><section class="chap" id="r09"><header><p class="num"><span>09</span>KOMUNIKACJA / TONE OF VOICE</p><h2>Jak mówimy</h2><p class="lead">Ciepło, konkretnie, swobodnie. Forma „Ty”. Odpowiedź w pierwszym zdaniu, szczegóły potem.</p></header><div class="body">
+<div class="cols3">
+<div class="card yes"><p class="kick">TAK</p><p>ciepły · konkretny · swobodny</p></div>
+<div class="card no"><p class="kick">NIE</p><p>korporacyjny · mroczno-agresywny · przesłodzony</p></div>
+<div class="card"><p class="kick">Reguła</p><p>Pytanie klienta → konkretna odpowiedź → co dalej</p></div>
+</div>
+<div class="tw"><table><thead><tr><th>Zamiast</th><th>Piszemy</th></tr></thead><tbody><tr><td>Profesjonalne studio z wieloletnim doświadczeniem</td><td>10 artystów, każdy z własnym stylem, w jednej kamienicy na Starym Mieście</td></tr><tr><td>Zapraszamy do kontaktu!</td><td>Napisz, co chcesz zrobić. Dobierzemy artystę.</td></tr><tr><td>Oferujemy tatuaże w każdym stylu</td><td>Od mikrorealizmu po irezumi: zobacz, kto co robi</td></tr><tr><td>Salon tatuażu</td><td>Studio</td></tr><tr><td>Nasza pasja to Twój tatuaż</td><td>Rozmawiamy, zanim cokolwiek narysujemy</td></tr></tbody></table></div><p><b>Słowa zakazane:</b> profesjonalizm (bez dowodu), pasja, najwyższa jakość, unikatowy, salon, emoji w nagłówkach, wykrzykniki w CTA.</p></div></section><section class="chap" id="r10"><header><p class="num"><span>10</span>KOMUNIKACJA / KIERUNEK KREATYWNY</p><h2>Kamienica, słońce, ściana flashy</h2><p class="lead">Kierunek łączy trzy rzeczy, które już istnieją: logo, wnętrze i prace artystów. Nie dokładamy obcej estetyki.</p></header><div class="body"><div class="gal3"><figure class="ph "><img src="assets/images/studio-curiosity-wall.jpg" alt="Ściana kuriozów nad lamperią" loading="lazy" style="object-position:40% 40%"><figcaption>Ściana kuriozów nad lamperią</figcaption></figure><figure class="ph "><img src="assets/images/studio-flash-wall.jpg" alt="Flashe japońskie: portfolio na ścianie" loading="lazy" style="object-position:50% 50%"><figcaption>Flashe japońskie: portfolio na ścianie</figcaption></figure><figure class="ph "><img src="assets/images/studio-prints.jpg" alt="Grafiki i ryciny: druk jako materiał" loading="lazy" style="object-position:50% 50%"><figcaption>Grafiki i ryciny: druk jako materiał</figcaption></figure></div><p>Strona ma wyglądać jak spokojna galeria w tej kamienicy: dużo papieru (Wapno), zielony pas lamperii, prace w dużym formacie z podpisem. Ciemne sekcje (Noc) tylko dla galerii prac, żeby tusz i kolor mocniej świeciły.</p><div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Układ „lamperia”</td><td>Sekcje jasne z zielonym pasem u dołu; przejście do ciemnej galerii przez pas Lamperii.</td></tr><tr><td>Prace jak w galerii</td><td>Duże kadry, podpis: artysta, styl, miejsce na ciele.</td></tr><tr><td>Dekor z logo</td><td>Promienie i kropki; żadnych czaszek ani płomieni jako ozdobników.</td></tr></tbody></table></div></div></section><section class="chap" id="r11"><header><p class="num"><span>11</span>SYSTEM / LOGOTYP</p><h2>Słońce z twarzą</h2><p class="lead">Logo istnieje i zostaje bez zmian: słońce z twarzą w ręcznie ciętej kresce, napis „nasza” po łuku. Brand book porządkuje wersje i zasady użycia.</p></header><div class="body">
+<div class="logos">
+<figure class="lg" style="background:var(--wapno)"><img src="assets/images/logo-nasza.svg" alt="Logo podstawowe"><figcaption>Podstawowe · na Wapnie</figcaption></figure>
+<figure class="lg" style="background:var(--noc)"><img src="assets/images/logo-nasza.svg" alt="Logo na ciemnym"><figcaption>Na Nocy</figcaption></figure>
+<figure class="lg" style="background:var(--lamperia)"><img src="assets/images/logo-inverse.svg" alt="Logo odwrócone"><figcaption>Odwrócone · na Lamperii</figcaption></figure>
+<figure class="lg" style="background:var(--bialy)"><img src="assets/images/logo-mono-tusz.svg" alt="Logo monochromatyczne"><figcaption>Monochrom · Tusz</figcaption></figure>
+</div>
+<p><b>Pole ochronne:</b> szerokość jednego promienia słońca (ok. 1/8 średnicy) z każdej strony. <b>Minimalny rozmiar:</b> 32 px na ekranie (favicon: samo słońce bez napisu), 15 mm w druku.</p>
+<p><b>Wordmark tekstowy</b> w nawigacji: „nasza” w Fraunces SOFT 100 WONK 1, małymi literami, obok znaku. Nazwa w tekście: NASZA Tattoo Shop.</p>
+<p class="muted">Pliki źródłowe w Drive: SVG, PNG, PNG bez tła, PDF do druku, .af (Affinity). Wersje kolorystyczne w assets/images.</p>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Nie zmieniamy kształtu ani kolorów logo podstawowego</td><td>Warianty tylko z tej strony.</td></tr><tr><td>Nie kładziemy logo na zdjęciach z drobnym wzorem</td><td>Na zdjęciach: wersja na pasie Lamperii albo w nawigacji.</td></tr><tr><td>Favicon</td><td>Samo słońce, 32 i 180 px, tło Lamperia.</td></tr></tbody></table></div></div></section><section class="chap" id="r12"><header><p class="num"><span>12</span>SYSTEM / PALETA I KONTRAST</p><h2>Zieleń, róż i papier</h2><p class="lead">Paleta pochodzi z pliku SVG logo (#245A28, #F1B7C1) i ze ściany studia. Wszystkie pary tekst/tło spełniają WCAG AA.</p></header><div class="body"><div class="pal"><div class="sw"><div class="chip" style="background:#245A28"></div><b>Lamperia</b><code>#245A28</code><span>akcent główny</span><span class="muted">zieleń logo i lamperii: dom, kamienica</span></div><div class="sw"><div class="chip" style="background:#F1B7C1"></div><b>Słońce</b><code>#F1B7C1</code><span>akcent drugi</span><span class="muted">róż słońca: ciepło, czułość</span></div><div class="sw"><div class="chip" style="background:#F4EFE6"></div><b>Wapno</b><code>#F4EFE6</code><span>papier, tło</span><span class="muted">ściana kamienicy, papier rysunku</span></div><div class="sw"><div class="chip" style="background:#16211A"></div><b>Tusz</b><code>#16211A</code><span>tekst</span><span class="muted">tusz z nutą zieleni</span></div><div class="sw"><div class="chip" style="background:#5F5B50"></div><b>Kurz</b><code>#5F5B50</code><span>tekst pomocniczy</span><span class="muted">ciepła szarość</span></div><div class="sw"><div class="chip" style="background:#FFFFFF"></div><b>Biel</b><code>#FFFFFF</code><span>karty, formularze</span><span class="muted">czystość, sterylność</span></div><div class="sw"><div class="chip" style="background:#0E1711"></div><b>Noc</b><code>#0E1711</code><span>ciemne tło galerii</span><span class="muted">noc pod słońcem</span></div></div><div class="tw"><table><thead><tr><th>Para</th><th>Kontrast</th><th>Wynik</th></tr></thead><tbody><tr><td>Tusz na Wapnie</td><td>14,48 : 1</td><td>AA, AAA</td></tr><tr><td>Lamperia na Wapnie</td><td>7,14 : 1</td><td>AA, AAA</td></tr><tr><td>Kurz na Wapnie</td><td>5,92 : 1</td><td>AA</td></tr><tr><td>Wapno na Lamperii</td><td>7,14 : 1</td><td>AA, AAA</td></tr><tr><td>Słońce na Lamperii</td><td>4,78 : 1</td><td>AA</td></tr><tr><td>Słońce na Tuszu</td><td>9,70 : 1</td><td>AA, AAA</td></tr><tr><td>Wapno na Nocy</td><td>15,95 : 1</td><td>AA, AAA</td></tr><tr><td>Biel na Lamperii</td><td>8,18 : 1</td><td>AA, AAA</td></tr><tr><td>Kurz na Bieli</td><td>6,78 : 1</td><td>AA</td></tr></tbody></table></div><p><b>Proporcje:</b> Wapno 60%, Tusz 15%, Lamperia 15%, Noc 5%, Słońce do 5%. Róż nigdy jako tło dużych sekcji i nigdy jako kolor tekstu na Wapnie (1,5 : 1).</p></div></section><section class="chap" id="r13"><header><p class="num"><span>13</span>SYSTEM / KROJE</p><h2>Fraunces i Hanken Grotesk</h2><p class="lead">Szeryf z miękkimi, lekko „krzywymi” literami odpowiada ręcznie ciętej kresce logo. Grotesk trzyma porządek w tekście i interfejsie.</p></header><div class="body">
+<div class="typo">
+<div class="ts"><span class="tl">Display</span><span style="font-family:var(--font-display);font-size:var(--fs-display);line-height:.95;font-variation-settings:'SOFT' 100,'WONK' 1;font-weight:500">Twój wzór.</span></div>
+<div class="ts"><span class="tl">H1</span><span style="font-family:var(--font-display);font-size:var(--fs-h1);line-height:1;font-weight:500">Nasze miejsce</span></div>
+<div class="ts"><span class="tl">H2</span><span style="font-family:var(--font-display);font-size:var(--fs-h2);line-height:1.05;font-weight:500">Kto co robi</span></div>
+<div class="ts"><span class="tl">H3</span><span style="font-family:var(--font-display);font-size:var(--fs-h3);font-style:italic">Mikrorealizm i cienka linia</span></div>
+<div class="ts"><span class="tl">Body</span><span style="font-size:var(--fs-body);line-height:1.6;max-width:60ch">Napisz, co chcesz zrobić, gdzie na ciele i w jakim rozmiarze. Dobierzemy artystę i odpiszemy z propozycją terminu.</span></div>
+<div class="ts"><span class="tl">Label</span><span style="font-size:var(--fs-label);letter-spacing:var(--tracking-label);text-transform:uppercase;font-weight:700">Artyści / Fineline</span></div>
+</div>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Fraunces: nagłówki, cytaty, podpisy prac (italic)</td><td>Licencja SIL OFL 1.1 (Undercase Type). Osie: opsz, wght 300–600, SOFT 100, WONK 1.</td></tr><tr><td>Hanken Grotesk: tekst, UI, etykiety</td><td>Licencja SIL OFL 1.1. Wagi 400, 500, 600, 700.</td></tr><tr><td>Polskie znaki</td><td>Oba kroje mają latin-ext; ładujemy podzbiory latin i latin-ext.</td></tr><tr><td>Etykiety</td><td>Uppercase, tracking 0,14 em, 12 px, waga 700.</td></tr></tbody></table></div></div></section><section class="chap" id="r14"><header><p class="num"><span>14</span>SYSTEM / GRAMATYKA KOMPOZYCJI</p><h2>Siatka, rytm, lamperia</h2><p class="lead">Jedna siatka 12 kolumn, jeden promień narożnika i jeden schemat sekcji.</p></header><div class="body">
+<ul class="list">
+<li>Siatka: 12 kolumn, max szerokość treści 1280 px, margines boczny clamp(20px, 5vw, 72px).</li>
+<li>Rytm pionowy: sekcje 96–160 px na desktopie, 64–96 px na telefonie.</li>
+<li>Promień: 3 px dla kart i zdjęć, pigułka (999 px) tylko dla przycisków i filtrów.</li>
+<li>Linie: 1 px w kolorze <code>--line</code> na papierze, <code>--line-dark</code> na Nocy.</li>
+<li>Pas lamperii: 10–16 px zieleni na dole sekcji jasnych przed sekcją ciemną; w druku 10 mm.</li>
+<li>Schemat sekcji: etykieta z kropką → H2 → lead (max 60 znaków w wierszu) → jedno CTA.</li>
+<li>Zdjęcia prac: 4:5 w siatkach, 3:2 dla wnętrza, 9:16 dla wideo na telefonie.</li>
+</ul>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Jedno CTA na sekcję</td><td>Drugie działanie tylko jako link tekstowy.</td></tr><tr><td>Asymetria</td><td>Zdjęcie 7 kolumn + tekst 5 kolumn, naprzemiennie w kolejnych sekcjach.</td></tr></tbody></table></div></div></section><section class="chap" id="r15"><header><p class="num"><span>15</span>SYSTEM / ART DIRECTION</p><h2>Zdjęcia: kamienica i skóra</h2><p class="lead">Wszystkie zdjęcia są prawdziwe: archiwum studia i portfolio artystów. Nie generujemy wizerunków ludzi i nie używamy stocku.</p></header><div class="body"><div class="gal4"><figure class="ph "><img src="assets/images/studio-session.jpg" alt="Sesja: artystka przy pracy" loading="lazy" style="object-position:50% 30%"><figcaption>Sesja: artystka przy pracy</figcaption></figure><figure class="ph "><img src="assets/images/work-zlasu-meadow.jpg" alt="Z Lasu · kolor i natura" loading="lazy" style="object-position:50% 50%"><figcaption>Z Lasu · kolor i natura</figcaption></figure><figure class="ph "><img src="assets/images/work-sliwka-horse.jpg" alt="Śliwka · mikrorealizm" loading="lazy" style="object-position:50% 50%"><figcaption>Śliwka · mikrorealizm</figcaption></figure><figure class="ph "><img src="assets/images/work-alex-butterfly.jpg" alt="Alex Watala · surrealizm" loading="lazy" style="object-position:50% 50%"><figcaption>Alex Watala · surrealizm</figcaption></figure></div><div class="tw"><table><thead><tr><th>Kadr</th><th>Zadanie</th><th>Sygnał (influence)</th><th>Test (impact)</th></tr></thead><tbody><tr><td>Sesja (wnętrze, ludzie przy pracy)</td><td>Pokazać atmosferę i bezpieczeństwo</td><td>ciepło, swoboda</td><td>Odbiorca wie, jak wygląda wizyta</td></tr><tr><td>Praca na skórze (4:5)</td><td>Dowód umiejętności artysty</td><td>precyzja, styl</td><td>Odbiorca rozpoznaje styl i autora</td></tr><tr><td>Wnętrze (3:2)</td><td>Wyróżnik kamienicy</td><td>charakter, gościnność</td><td>Odbiorca chce tu przyjść</td></tr><tr><td>Detal (maszynka, tusze, flash)</td><td>Rzemiosło</td><td>dbałość</td><td>Odbiorca ufa procesowi</td></tr></tbody></table></div><p><b>Gramatyka:</b> ciepłe światło lamp albo dzienne z okna, biała ściana i zielona lamperia w tle, skóra w naturalnym kolorze bez filtrów, praca wyostrzona i w całości w kadrze, bez obcych logotypów i bez tekstu. Na zdjęciach z klientami: zgoda na publikację.</p><p><b>Do dorobienia (sesja 1 dzień):</b> portret każdego artysty przy stanowisku na tle lamperii, 3 ujęcia wejścia do kamienicy, 6 detali (tusze, flash, rośliny), krótkie pionowe wideo 6–10 s do hero.</p></div></section><section class="chap" id="r16"><header><p class="num"><span>16</span>SYSTEM / DRUK</p><h2>Papier, który zostaje w kieszeni</h2><p class="lead">Druk jest mały, ale klient zabiera go do domu: wizytówka, karta pielęgnacji, voucher, naklejka.</p></header><div class="body">
+<div class="cols3">
+<div class="card"><p class="kick">Wizytówka 85×55</p><p>Awers: słońce na Lamperii. Rewers: Wapno, nazwa, adres, IG, QR do formularza. Papier niepowlekany 350 g.</p></div>
+<div class="card"><p class="kick">Karta pielęgnacji A6</p><p>Instrukcja gojenia, numer i e-mail, imię artysty do wpisania ręcznie. Fraunces w tytule, Hanken w treści.</p></div>
+<div class="card"><p class="kick">Voucher DL</p><p>Koperta w kolorze Słońce, karta Wapno, tłoczenie lub złocenie słońca (H: jeśli vouchery będą w ofercie).</p></div>
+<div class="card"><p class="kick">Naklejka Ø 50</p><p>Logo podstawowe, do pakowania folii i na laptopy klientów.</p></div>
+<div class="card"><p class="kick">Szyld w bramie</p><p>Emaliowana tabliczka lub szyba: słońce + „NASZA tattoo shop · piętro, nr lokalu”.</p></div>
+<div class="card"><p class="kick">Druk w studiu</p><p>Regulamin i zasady bezpieczeństwa w ramce, w tym samym układzie co strona.</p></div>
+</div>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Kolory druku</td><td>Odpowiedniki Pantone i CMYK dla Lamperii i Słońca dobieramy na wzorniku przed pierwszym drukiem (H). Proof obowiązkowy.</td></tr><tr><td>Pliki</td><td>PDF do druku z Drive + spady 3 mm.</td></tr></tbody></table></div></div></section><section class="chap" id="r17"><header><p class="num"><span>17</span>SYSTEM / ŚRODOWISKO CYFROWE</p><h2>Strona: wizytówka, która zbiera zapisy</h2><p class="lead">Strona ma dwa zadania: pokazać artystów tak, żeby klient wybrał, i zebrać zapytanie w formularzu.</p></header><div class="body">
+<h3>Mapa strony</h3>
+<ol class="steps">
+<li><b>Hero.</b> Pętla wideo z kamienicy (plik „NASZA TATTOO SHOP COLOR.MP4”), hasło, CTA „Opisz swój pomysł”, drugi link „Zobacz artystów”.</li>
+<li><b>Artyści.</b> Siatka kart z filtrem stylu. Hover: druga praca, imię i style wjeżdżają od dołu.</li>
+<li><b>Studio.</b> Kamienica, zasady, bezpieczna przestrzeń. Zdjęcia wnętrza.</li>
+<li><b>Jak to działa.</b> Sześć kroków procesu.</li>
+<li><b>Zainspiruj się.</b> Galeria po stylu i po miejscu na ciele (wzorzec z Lunatyka).</li>
+<li><b>Goście i PMU.</b> Guest spot z datami, osobna ścieżka PMU.</li>
+<li><b>FAQ.</b> Akordeon z treścią z Drive.</li>
+<li><b>Formularz.</b> Pomysł, miejsce, rozmiar, zdjęcia inspiracji, artysta lub „dobierzcie mi”, kontakt, wiek.</li>
+<li><b>Stopka.</b> Adres studia, mapa, godziny, IG, dane spółki.</li>
+</ol>
+<p><b>SEO lokalne:</b> „studio tatuażu Wrocław”, „tatuaż Stare Miasto Wrocław”, „mikrorealizm Wrocław”, „irezumi Wrocław”, „cover-up Wrocław”. Dane strukturalne TattooParlor, Person dla artystów, FAQPage.</p>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Główna konwersja: formularz</td><td>CTA w nawigacji, w hero, przy każdym artyście i w stopce.</td></tr><tr><td>Wydajność</td><td>LCP < 2,5 s: plakat wideo jako obraz, wideo leniwie, zdjęcia AVIF/WebP.</td></tr><tr><td>Dostępność</td><td>WCAG 2.2 AA, focus widoczny (obrys Słońce 2 px), prefers-reduced-motion.</td></tr></tbody></table></div></div></section><section class="chap" id="r18"><header><p class="num"><span>18</span>SYSTEM / SOCIAL MEDIA</p><h2>Instagram jako przedłużenie ściany</h2><p class="lead">Każdy artysta ma własne konto. Konto studia zbiera to w jedną opowieść o miejscu.</p></header><div class="body">
+<ul class="list">
+<li>Siatka konta studia: na przemian praca artysty (4:5) i kadr z kamienicy. Co 9 postów karta tekstowa na Wapnie (zasady, terminy, guest spot).</li>
+<li>Podpis pracy: „[styl] · [miejsce na ciele] · @artysta”. Bez hasztagowej ściany: maks. 5 tagów (#tatuazwroclaw, #wroclawtattoo, styl).</li>
+<li>Relacje: wyróżnione „Artyści”, „Jak to działa”, „FAQ”, „Gojenie”, „Goście”.</li>
+<li>Bio: „Studio tatuażu w kamienicy na Starym Mieście · fineline → irezumi · zapisy przez formularz ↓”.</li>
+</ul>
+<div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Jeden szablon okładki relacji</td><td>Słońce w kole na Lamperii, podpis Hanken uppercase.</td></tr><tr><td>Repost prac artystów</td><td>Zawsze z oznaczeniem autora w pierwszej linii.</td></tr></tbody></table></div></div></section><section class="chap" id="r19"><header><p class="num"><span>19</span>SYSTEM / INTERFEJS I RUCH</p><h2>Animacje: dopracowane i ciche</h2><p class="lead">Klient prosił o dużo efektów przy zachowaniu porządku. Wszystkie ruchy wynikają z jednego obrazu: słońce wschodzi i świeci na pracę.</p></header><div class="body"><div class="tw"><table><thead><tr><th>Element</th><th>Zachowanie</th><th>Czas</th></tr></thead><tbody><tr><td>Nawigacja przy przewijaniu</td><td>Przezroczysta nad hero; po 80 px tło Wapno 92% z blur 12 px, cień 1 px linii, wysokość z 88 na 64 px</td><td>320 ms, --ease</td></tr><tr><td>Aktywny link w menu</td><td>Pod linkiem trzy krótkie promienie rosną od środka</td><td>180 ms</td></tr><tr><td>Hover karty artysty</td><td>Zdjęcie przechodzi na drugą pracę (crossfade + skala 1,03), pasek z imieniem i stylami wjeżdża od dołu, kropka-słońce obraca się o 12°</td><td>320 ms</td></tr><tr><td>Hover przycisku</td><td>Tło Lamperia, strzałka przesuwa się o 4 px, lekki efekt magnesu (maks. 6 px)</td><td>180 ms</td></tr><tr><td>Wejście sekcji</td><td>„Wschód”: zdjęcie odsłania się maską koła od dołu, tekst unosi się o 16 px z opacity</td><td>600 ms, stagger 60 ms</td></tr><tr><td>Filtr stylów</td><td>Pigułki; wybrana dostaje tło Lamperia; karty przestawiają się animacją FLIP</td><td>320 ms</td></tr><tr><td>Kursor (desktop)</td><td>Mała kropka Słońce podąża za kursorem; nad zdjęciem pracy rośnie do koła z napisem „Zobacz”</td><td>120 ms lerp</td></tr><tr><td>Loader / przejście stron</td><td>Słońce z logo obraca się raz o 45° i znika</td><td>600 ms</td></tr><tr><td>FAQ</td><td>Akordeon, znak plus obraca się w x, wysokość animowana</td><td>320 ms</td></tr><tr><td>Reduced motion</td><td>Wszystko powyżej zastąpione zmianą opacity 120 ms; wideo zatrzymane na plakacie</td><td>system</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Żadnej parallaxy całego tła ani scroll-jackingu</td><td>Ruch tylko w elementach, które klient dotyka lub które właśnie wchodzą.</td></tr><tr><td>Stany</td><td>default, hover, focus-visible, active, disabled dla każdego komponentu interaktywnego.</td></tr></tbody></table></div></div></section><section class="chap" id="r20"><header><p class="num"><span>20</span>REPUTACJA / OPINIE</p><h2>4,9 to kapitał</h2><p class="lead">Według TatScout NASZA ma 4,9 przy 164 opiniach. Strona i social pokazują to spokojnie, z cytatami za zgodą autorów.</p></header><div class="body"><p>Na stronie: pasek „4,9 · ponad 160 opinii w Google” z linkiem do profilu, 3–5 cytatów krótszych niż 25 słów, z imieniem i stylem tatuażu. Liczby aktualizujemy co kwartał (H: sprawdzić aktualny stan w Google przed publikacją).</p><div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Nie publikujemy opinii bez zgody</td><td>Cytaty zbieramy przez krótką prośbę po zagojeniu.</td></tr><tr><td>Liczby z datą</td><td>Pod paskiem: „stan na [miesiąc rok]”.</td></tr></tbody></table></div></div></section><section class="chap" id="r21"><header><p class="num"><span>21</span>REPUTACJA / STANDARD ODPOWIEDZI</p><h2>Jak odpowiadamy</h2><p class="lead">Na każdą opinię odpowiadamy w ciągu 3 dni, imiennie, w tonie marki.</p></header><div class="body"><div class="copy"><div class="copy-h"><span>Odpowiedź na opinię pozytywną</span><button type="button" class="cp" aria-label="Kopiuj: Odpowiedź na opinię pozytywną">Kopiuj</button></div><p>Dzięki, [imię]! Przekażemy [artyście]. Pokaż się, jak się zagoi, chętnie zobaczymy efekt.</p></div><div class="copy"><div class="copy-h"><span>Odpowiedź na opinię krytyczną</span><button type="button" class="cp" aria-label="Kopiuj: Odpowiedź na opinię krytyczną">Kopiuj</button></div><p>[Imię], dziękujemy, że o tym napisałeś. Przykro nam, że [konkret]. Napisz do nas na naszakosmiczna@gmail.com, porozmawiamy o tym, co możemy zrobić.</p></div><div class="copy"><div class="copy-h"><span>Odpowiedź na pytanie o cenę w DM</span><button type="button" class="cp" aria-label="Kopiuj: Odpowiedź na pytanie o cenę w DM">Kopiuj</button></div><p>Cena zależy od rozmiaru, miejsca na ciele i stopnia szczegółów. Wyślij nam zdjęcie inspiracji, miejsce i orientacyjny rozmiar przez formularz, odpiszemy z wyceną.</p></div><div class="tw"><table><thead><tr><th>Wymaganie</th><th>Konsekwencja wykonawcza</th></tr></thead><tbody><tr><td>Spory i reklamacje</td><td>Zawsze przenosimy do e-maila, nie dyskutujemy publicznie.</td></tr></tbody></table></div></div></section><section class="chap" id="r22"><header><p class="num"><span>22</span>MARKETING / DYSTRYBUCJA ZNACZENIA</p><h2>Gdzie żyje „nasze miejsce”</h2><p class="lead">Każdy kanał przenosi tę samą obietnicę innym środkiem.</p></header><div class="body"><div class="tw"><table><thead><tr><th>Kanał</th><th>Co niesie</th><th>Miara</th></tr></thead><tbody><tr><td>Strona</td><td>wybór artysty + formularz</td><td>zapytania z formularza</td></tr><tr><td>Google Business</td><td>adres, zdjęcia wnętrza, opinie</td><td>telefony, trasy, wejścia na stronę</td></tr><tr><td>Instagram studia</td><td>prace + kamienica + zasady</td><td>zapytania DM przekierowane do formularza</td></tr><tr><td>Instagram artystów</td><td>portfolio indywidualne</td><td>oznaczenia @naszatattooshop (H: handle)</td></tr><tr><td>Guest spoty</td><td>nowi odbiorcy z miast gości</td><td>zapisy na terminy gości</td></tr><tr><td>Druk w studiu</td><td>karta pielęgnacji, wizytówka</td><td>powroty i polecenia</td></tr></tbody></table></div></div></section><section class="chap" id="r23"><header><p class="num"><span>23</span>MARKETING / PLAN 90 DNI</p><h2>Uruchomienie</h2><p class="lead">Plan zakłada, że strona startuje na początku przyszłego kwartału.</p></header><div class="body">
+<ol class="steps">
+<li><b>Tydzień 1–2.</b> Potwierdzenie adresu, godzin, opisów Marchewy i Kingi OJ, zgód artystów na publikację prac.</li>
+<li><b>Tydzień 2–4.</b> Sesja zdjęciowa (portrety artystów, wnętrze, wideo hero). Budowa strony.</li>
+<li><b>Tydzień 5.</b> Start strony, aktualizacja Google Business (zdjęcia, link do formularza, kategorie stylów).</li>
+<li><b>Tydzień 6–12.</b> Cykl IG „Kto co robi” (1 artysta tygodniowo), zbieranie 5 cytatów z opinii, pierwszy guest spot na stronie.</li>
+</ol>
+</div></section><section class="chap" id="r24"><header><p class="num"><span>24</span>MATERIAŁY / GOTOWE KOMUNIKATY</p><h2>Kopiuj i wklej</h2><p class="lead">Teksty gotowe do użycia w kanałach.</p></header><div class="body"><div class="copy"><div class="copy-h"><span>Hero</span><button type="button" class="cp" aria-label="Kopiuj: Hero">Kopiuj</button></div><p>Twój wzór. Nasze miejsce. Studio tatuażu w kamienicy na wrocławskim Starym Mieście. Kilkunastu artystów, od mikrorealizmu po irezumi.</p></div><div class="copy"><div class="copy-h"><span>CTA</span><button type="button" class="cp" aria-label="Kopiuj: CTA">Kopiuj</button></div><p>Opisz swój pomysł</p></div><div class="copy"><div class="copy-h"><span>Bio Instagram</span><button type="button" class="cp" aria-label="Kopiuj: Bio Instagram">Kopiuj</button></div><p>Studio tatuażu w kamienicy na Starym Mieście · fineline, mikrorealizm, blackwork, irezumi, old school · zapisy przez formularz ↓</p></div><div class="copy"><div class="copy-h"><span>Autoodpowiedź formularza</span><button type="button" class="cp" aria-label="Kopiuj: Autoodpowiedź formularza">Kopiuj</button></div><p>Dzięki, dostaliśmy Twoją wiadomość. Przejrzymy pomysł, dobierzemy artystę i odpiszemy w ciągu 2 dni roboczych. Jeśli masz więcej inspiracji, odpisz na tego maila i dołącz zdjęcia. NASZA Tattoo Shop</p></div><div class="copy"><div class="copy-h"><span>Stopka e-mail</span><button type="button" class="cp" aria-label="Kopiuj: Stopka e-mail">Kopiuj</button></div><p>[Imię] · NASZA Tattoo Shop · Wrocław · tel. 728 359 567 · naszakosmiczna@gmail.com</p></div><div class="copy"><div class="copy-h"><span>Opis Google Business</span><button type="button" class="cp" aria-label="Kopiuj: Opis Google Business">Kopiuj</button></div><p>NASZA Tattoo Shop to studio tatuażu w kamienicy na Starym Mieście we Wrocławiu. Pracują u nas artyści specjalizujący się w fineline, mikrorealizmie, blackworku, dark arcie, dotworku, tatuażu japońskim i old schoolu. Robimy też cover-upy i makijaż permanentny. Przestrzeń jest bezpieczna i przyjazna dla każdego, także dla osób LGBTQ+. Zapisy przez formularz na stronie.</p></div></div></section><section class="chap" id="r25"><header><p class="num"><span>25</span>WYNIK / MECHANIZM</p><h2>Jak marka zamienia się w zapis</h2><p class="lead">Mechanizm jest krótki: zobaczyć pracę → znaleźć artystę → zaufać miejscu → wysłać zapytanie.</p></header><div class="body"><div class="tw"><table><thead><tr><th>Etap</th><th>Narzędzie</th><th>Miara</th></tr></thead><tbody><tr><td>Zobaczyć pracę</td><td>galeria, filtr stylu</td><td>% sesji z kliknięciem w artystę</td></tr><tr><td>Znaleźć artystę</td><td>karty artystów, IG</td><td>% przejść z karty do formularza</td></tr><tr><td>Zaufać miejscu</td><td>sekcja Studio, opinie, proces</td><td>czas na stronie, przewinięcie do procesu</td></tr><tr><td>Wysłać zapytanie</td><td>formularz</td><td>liczba zapytań / tydzień, % z wybranym artystą</td></tr></tbody></table></div></div></section><section class="chap" id="r26"><header><p class="num"><span>26</span>WYNIK / WARSTWY ODDZIAŁYWANIA</p><h2>Co klient widzi, czuje i robi</h2><p class="lead">Trzy warstwy pomagają sprawdzać, czy element strony pracuje na obietnicę.</p></header><div class="body"><div class="tw"><table><thead><tr><th>Warstwa</th><th>Treść</th><th>Test</th></tr></thead><tbody><tr><td>Widzi</td><td>prawdziwe prace, kamienicę, zieleń i róż</td><td>rozpoznaje NASZA bez logo</td></tr><tr><td>Czuje</td><td>że jest mile widziany i że to dobre ręce</td><td>nie boi się napisać</td></tr><tr><td>Robi</td><td>wybiera artystę albo prosi o dobór</td><td>wysyła formularz</td></tr></tbody></table></div></div></section><section class="chap" id="r27"><header><p class="num"><span>27</span>WYNIK / IMPACT</p><h2>Cele na pierwsze pół roku</h2><p class="lead">Cele są hipotezami D do potwierdzenia z właścicielami.</p></header><div class="body"><div class="tw"><table><thead><tr><th>Obszar</th><th>Stan</th><th>Cel</th></tr></thead><tbody><tr><td>Zapytania przez formularz</td><td>punkt wyjścia: brak formularza</td><td>20+ / miesiąc</td></tr><tr><td>Kontakt telefoniczny</td><td>jedyny publiczny minus w katalogach</td><td>mniej telefonów, więcej zapytań pisemnych</td></tr><tr><td>Opinie Google</td><td>4,9 / 164 (TatScout)</td><td>utrzymać ≥ 4,9, +40 opinii</td></tr><tr><td>Wejścia z wyszukiwarki lokalnej</td><td>nieznane</td><td>pozycja w top 3 „studio tatuażu Wrocław Stare Miasto”</td></tr></tbody></table></div></div></section><section class="chap" id="r28"><header><p class="num"><span>28</span>ORGANIZACJA / CIĄGŁOŚĆ</p><h2>Kto pilnuje marki</h2><p class="lead">Marka wielu artystów potrzebuje jednej osoby, która pilnuje wspólnego standardu.</p></header><div class="body"><div class="tw"><table><thead><tr><th>Rola</th><th>Odpowiedzialność</th></tr></thead><tbody><tr><td>Opiekun marki (H: właścicielka)</td><td>zatwierdza zmiany w brand booku, odpowiada na opinie</td></tr><tr><td>Recepcja / social</td><td>odpowiada na formularz, prowadzi konto studia</td></tr><tr><td>Artysta</td><td>dostarcza 6–12 prac na kwartał w formacie 4:5 i aktualny opis</td></tr><tr><td>Twórca strony</td><td>aktualizuje treści, pilnuje tokenów i dostępności</td></tr></tbody></table></div></div></section><section class="chap" id="r29"><header><p class="num"><span>29</span>WDROŻENIE / QA</p><h2>Lista kontrolna przed publikacją</h2><p class="lead">Każdy nowy materiał przechodzi tę listę.</p></header><div class="body">
+<ul class="check">
+<li>Zdjęcia prac podpisane imieniem artysty i stylem.</li>
+<li>Kontrast tekstu ≥ 4,5 : 1 (paleta z rozdziału 12).</li>
+<li>Forma „Ty” w całym tekście.</li>
+<li>Brak słów zakazanych i wykrzykników w CTA.</li>
+<li>Jedno CTA na sekcję.</li>
+<li>Strona działa na 375 px i 1440 px; focus widoczny; reduced motion wyłącza animacje.</li>
+<li>Dane kontaktowe zgodne z rozdziałem 31 i z Google Business.</li>
+<li>Test duszy: bez logo da się poznać NASZA.</li>
+</ul>
+</div></section><section class="chap" id="r30"><header><p class="num"><span>30</span>ZASOBY / KATALOG</p><h2>Gdzie co leży</h2><p class="lead">Wszystkie pliki źródłowe są na Dysku Google w folderze „STRONA NASZA”.</p></header><div class="body"><div class="tw"><table><thead><tr><th>Zasób</th><th>Folder</th><th>Zawartość</th></tr></thead><tbody><tr><td>Logo</td><td>LOGO / Logo różne formaty</td><td>SVG, PNG, PNG bez tła, PDF, .af</td></tr><tr><td>Dane firmy</td><td>Dane Firmy / Dane firmy</td><td>spółka, NIP, KRS, kontakt</td></tr><tr><td>FAQ</td><td>FAQ / FAQ</td><td>13 pytań, gotowe do strony</td></tr><tr><td>Opisy artystów</td><td>Opisy Artystów / opisy.odt; Stali goście / opis michal.odt</td><td>9 rezydentów + guest</td></tr><tr><td>Prace</td><td>Nasi Artyści / [artysta]</td><td>ok. 250 zdjęć, część HEIC do konwersji</td></tr><tr><td>Studio</td><td>Studio Opis + Zdjęcia</td><td>opis, 20 zdjęć, 2 wideo</td></tr><tr><td>PMU</td><td>PMU / KINGA_OJ, MARCHEWA</td><td>zdjęcia bez opisów</td></tr><tr><td>Referencje</td><td>Przykłady stron…</td><td>lunatykstudio.pl</td></tr></tbody></table></div></div></section><section class="chap" id="r31"><header><p class="num"><span>31</span>KONTRAKT / HTML × CSS × JS × AXI</p><h2>Kontrakt dla strony</h2><p class="lead">Strona czyta tokeny i treści z brandbook.config.json. Nazwy zmiennych CSS są stałe.</p></header><div class="body">
+<pre><code>:root{
+  --lamperia:#245A28; --slonce:#F1B7C1; --wapno:#F4EFE6;
+  --tusz:#16211A; --kurz:#5F5B50; --bialy:#FFFFFF; --noc:#0E1711;
+  --line:#DDD5C6; --radius:3px; --ease:cubic-bezier(.2,.7,.2,1);
+  --font-display:"Fraunces",Georgia,serif;
+  --font-body:"Hanken Grotesk",system-ui,sans-serif;
+}</code></pre>
+<p><b>Komponenty:</b> SiteNav, HeroVideo, StyleFilter, ArtistCard, ArtistModal, ProcessSteps, StudioSplit, InspireGallery, GuestList, FaqAccordion, InquiryForm, SiteFooter, SunMark (motyw promieni), RevealOnScroll.</p>
+<p><b>AXI (dostępność interakcji):</b> każda karta artysty jest linkiem z czytelną nazwą („Cadi, fineline i mikrorealizm, zobacz prace”); filtr to grupa przycisków z aria-pressed; akordeon FAQ na button + aria-expanded; formularz z etykietami i komunikatami błędów przy polach; kursor-kropka ukryty dla czytników i dotyku.</p>
+<p><b>Dane kontaktowe:</b> tel. 728 359 567 · naszakosmiczna@gmail.com · spółka: CADI TATTOO sp. z o.o., ul. Tęczowa 3/3, 53-601 Wrocław · NIP 8971950814 · REGON 541168456 · KRS 0001161633 · BDO 000003923. Adres studia: do potwierdzenia (katalogi podają ul. Piotra Skargi 22/3).</p>
+</div></section><section class="chap" id="r32"><header><p class="num"><span>32</span>POCHODZENIE / REJESTR ŹRÓDEŁ</p><h2>Skąd co wiemy</h2><p class="lead">S: materiały studia · B: źródła o markach · E: dane i obserwacje · D: decyzja projektowa · H: hipoteza do potwierdzenia.</p></header><div class="body"><div class="tw"><table><thead><tr><th>Etykieta</th><th>Źródła</th></tr></thead><tbody><tr><td>S</td><td>Drive „STRONA NASZA”: opis studia, opisy artystów, FAQ, dane firmy, logo, zdjęcia, link do lunatykstudio.pl</td></tr><tr><td>B</td><td>TatScout (4,9 / 164 opinie, Stare Miasto, godziny), RankingPRO 2026 (pozycja 5, adres Piotra Skargi 22/3, uwaga o telefonie), inkppl.com i tattoodo.com (dane konkurencji), lunatykstudio.pl</td></tr><tr><td>E</td><td>Kontrasty WCAG policzone wzorem relatywnej luminancji; kolory odczytane z pliku SVG logo</td></tr><tr><td>D</td><td>Hasło, zdanie marki, archetypy, paleta pomocnicza, kroje, system ruchu, mapa strony</td></tr><tr><td>H</td><td>Adres studia, godziny, właścicielka, vouchery, handle IG studia, procedury sterylizacji, cele liczbowe</td></tr></tbody></table></div><p class='muted'>Wersja 1.0 · 30.11.2026 · zmiany wersjonujemy (powód, zakres, czego dotyczą).</p></div></section>
+  <footer class="end"><div><b>Twój wzór. Nasze miejsce.</b><br>NASZA Tattoo Shop · CADI TATTOO sp. z o.o.</div><div>tel. 728 359 567 · naszakosmiczna@gmail.com<br>Brand Book 1.0 · fonty: Fraunces, Hanken Grotesk (SIL OFL 1.1)</div></footer>
+  </main>
+</div>
+<script>
+(function(){
+  try{
+    var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+    var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var a=map[e.target.id];if(a)a.classList.add('on')}
+    })},{rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('.chap').forEach(function(s){io.observe(s)});
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.chap header,.body>*').forEach(function(el){el.classList.add('reveal');rv.observe(el)});
+    window.addEventListener('beforeprint',function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})});
+  }catch(e){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.cp');if(!b)return;
+    var t=b.closest('.copy').querySelector('p').innerText;
+    var done=function(){var o=b.textContent;b.textContent='Skopiowano';setTimeout(function(){b.textContent=o},1400)};
+    try{navigator.clipboard.writeText(t).then(done,done)}catch(_){done()}
+  });
+})();
+</script>
+</body>
+</html>
