@@ -293,7 +293,7 @@ def footer():
   </div>
 </footer>
 <div class="cursor" aria-hidden="true"><span>Zobacz</span></div>
-<div class="wipe" aria-hidden="true">{SUN}</div>"""
+<div class="wipe" aria-hidden="true"><img src="/img/logo-nasza.svg" alt="" width="64" height="64"></div>"""
 
 def lightbox():
     return f"""<dialog class="lb" data-lb aria-label="Podgląd pracy">
@@ -347,7 +347,6 @@ def index():
     slides = "".join(
         f'<div class="hero-slide{" is-on" if i == 0 else ""}" data-slide>{pic(b, c, sizes="100vw", eager=(i == 0), cls="hero-pic")}</div>'
         for i, (b, c) in enumerate(zip(hero_imgs, hero_caps)))
-    marquee = "".join(f'<span>{t}</span>{SUN}' for t in ["fineline", "mikrorealizm", "blackwork", "dark art", "dotwork", "rycina", "irezumi", "old school", "kolor", "cover-up", "liternictwo"])
 
     cards = ""
     for i, a in enumerate(ARTISTS):
@@ -404,18 +403,7 @@ def index():
       <a class="btn btn-ghost-l" href="/artysci/"><span>Zobacz artystów</span></a>
     </div>
   </div>
-  <div class="hero-meta wrap-x" aria-hidden="true">
-    <span class="hero-count"><b data-count>01</b> / 0{len(hero_imgs)}</span>
-    <span class="hero-cap" data-cap>{hero_caps[0]}</span>
-  </div>
-  <a class="hero-scroll" href="#studio" aria-label="Przewiń do sekcji Studio">
-    <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#ring">przewiń · nasze miejsce · przewiń · nasze miejsce ·</textPath></text></svg>
-    {icon("arrow", "i hero-scroll-i")}
-  </a>
-  <script type="application/json" id="hero-caps">{json.dumps(hero_caps, ensure_ascii=False)}</script>
 </section>
-
-<div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}{marquee}</div></div>
 
 <section class="studio" id="studio" aria-labelledby="studio-h">
   <div class="wrap-x">
@@ -423,8 +411,8 @@ def index():
     <h2 id="studio-h" class="statement reveal-words">Tworzą nas ludzie, dla których liczy się sztuka, swoboda i druga osoba na fotelu.</h2>
   </div>
   <div class="studio-grid">
-    <figure class="studio-a reveal-img" data-parallax="-0.06">{pic("studio-curiosity", "Ściana z ramkami, porcelaną i wachlarzem nad zieloną lamperią", sizes="(min-width: 820px) 60vw, 100vw")}</figure>
-    <figure class="studio-b reveal-img" data-parallax="0.08">{pic("studio-session", "Tatuatorka przy pracy nad napisem na plecach klientki", sizes="(min-width: 820px) 28vw, 60vw")}</figure>
+    <figure class="studio-a reveal" data-parallax="-0.04">{pic("studio-curiosity", "Ściana z ramkami, porcelaną i wachlarzem nad zieloną lamperią", sizes="(min-width: 820px) 60vw, 100vw")}</figure>
+    <figure class="studio-b reveal" data-parallax="0.06">{pic("studio-session", "Tatuatorka przy pracy nad napisem na plecach klientki", sizes="(min-width: 820px) 28vw, 60vw", eager="soft")}</figure>
     <div class="studio-txt">
       <p class="lead reveal">Pracujemy w kamienicy z wysokimi sufitami i sztukaterią. Bez sztywnej, korporacyjnej atmosfery: przychodzisz porozmawiać o wzorze, a nie wypełnić zamówienie.</p>
       <ul class="facts">
@@ -442,7 +430,6 @@ def index():
     <div>
       <p class="eyebrow eyebrow-light reveal"><span class="dot"></span>Ludzie studia</p>
       <h2 id="artysci-h" class="huge reveal">Artyści</h2>
-      <p class="crew-lead reveal">Każde z nich ma własny charakter kreski. Przeciągnij, żeby przejrzeć wszystkich, i kliknij, żeby zobaczyć prace.</p>
     </div>
     <div class="crew-ctrl reveal">
       <button class="circ" type="button" data-strip-prev aria-label="Poprzedni artyści">{icon("left")}</button>
@@ -459,7 +446,6 @@ def index():
     <div class="pr-side">
       <p class="eyebrow reveal"><span class="dot"></span>Jak to działa</p>
       <h2 id="jak-h" class="h2 reveal">Od wiadomości do zagojonego tatuażu.</h2>
-      <p class="muted pr-sub reveal">Cztery z sześciu kroków dzieją się, zanim usiądziesz na fotelu.</p>
       <div class="pr-meter" aria-hidden="true" data-pr-meter>
         <span class="pr-num"><span class="pr-num-in" data-pr-num>01</span></span>
         <span class="pr-track"><i></i>{SUN}</span>
@@ -480,21 +466,24 @@ def index():
   <ul class="mosaic" data-mosaic>{teaser}</ul>
 </section>
 
-<section class="split split-home" aria-label="Goście i makijaż permanentny">
+<section class="also" aria-labelledby="also-h">
+  <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Też u nas</p><h2 id="also-h" class="h2 reveal">Goście i makijaż permanentny</h2></div>
+<div class="split split-home">
   <a class="split-p" href="/goscie-i-pmu/#gosc" data-cursor="view">
     {pic(fbase("episode-47-3"), "", sizes="(min-width: 820px) 60vw, 100vw")}
     <span class="eyebrow eyebrow-light">Guest spot</span>
     <span class="split-name">Episode_47</span>
     <span class="split-line">Szkicowa kreska, mocna czerń, duże kompozycje.</span>
-    <span class="lnk-arrow split-go">Goście studia {icon("arrow")}</span>
+    <span class="lnk-arrow split-go">Goście studia {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
   </a>
   <a class="split-p split-pmu" href="/goscie-i-pmu/#pmu" data-cursor="view">
     {pic(fbase("kinga-oj-1"), "", sizes="(min-width: 820px) 60vw, 100vw")}
     <span class="eyebrow eyebrow-light">Makijaż permanentny</span>
     <span class="split-name">Kinga OJ</span>
     <span class="split-line">Makijaż permanentny brwi.</span>
-    <span class="lnk-arrow split-go">Zobacz efekty {icon("arrow")}</span>
+    <span class="lnk-arrow split-go">Zobacz efekty {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
   </a>
+</div>
 </section>
 
 <section class="faq" id="faq" aria-labelledby="faq-h">
@@ -513,7 +502,6 @@ def index():
     <div class="contact-side">
       <p class="eyebrow eyebrow-light reveal"><span class="dot"></span>Kontakt</p>
       <h2 id="kontakt-h" class="h2 h2-light reveal">Opisz swój pomysł.</h2>
-      <p class="contact-lead reveal">Napisz, co chcesz zrobić, gdzie na ciele i w jakim rozmiarze. Odpiszemy z propozycją artysty i pierwszą wyceną.</p>
       <ul class="contact-list">
         <li>{icon("pin")}<span>{S['street']}<br>{S['postal']} {S['city']}<br><a class="lnk lnk-l" href="{S['maps']}" target="_blank" rel="noopener">Mapy Google{icon("arrow-ur","i i-s")}</a></span></li>
         <li>{icon("phone")}<a class="lnk lnk-l" href="tel:{S['phone_href']}">{S['phone']}</a></li>
@@ -530,7 +518,7 @@ def index():
         <div class="f"><label for="f-phone">Telefon <span class="opt">(opcjonalnie)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30"></div>
         <div class="f"><label for="f-artist">Artysta</label><select id="f-artist" name="artist"><option value="dobierz">Dobierzcie mi artystę</option>{opts}</select></div>
       </div>
-      <div class="f"><label for="f-idea">Co chcesz zrobić?</label><textarea id="f-idea" name="idea" rows="5" required minlength="10" maxlength="3000" aria-describedby="e-idea h-idea"></textarea><p class="f-hint" id="h-idea">Motyw, nastrój, czy to pierwszy tatuaż, cover-up albo kontynuacja większego projektu.</p><p class="f-err" id="e-idea"></p></div>
+      <div class="f"><label for="f-idea">Co chcesz zrobić?</label><textarea id="f-idea" name="idea" rows="5" required minlength="10" maxlength="3000" placeholder="Motyw, miejsce na ciele, rozmiar. Czy to pierwszy tatuaż albo cover-up?" aria-describedby="e-idea"></textarea><p class="f-err" id="e-idea"></p></div>
       <div class="f-row f-3">
         <div class="f"><label for="f-spot">Miejsce na ciele</label><input id="f-spot" name="spot" type="text" maxlength="80" placeholder="np. przedramię"></div>
         <div class="f"><label for="f-size">Rozmiar</label><input id="f-size" name="size" type="text" maxlength="40" placeholder="np. 8 × 12 cm"></div>
@@ -616,7 +604,6 @@ def artists_page():
   <div class="wrap-x">
     <p class="eyebrow eyebrow-light"><span class="dot"></span>nasza / artyści</p>
     <h1 class="cp-h" id="cp-h">Artyści</h1>
-    <p class="cp-lead">{n} {pl(n, "osoba", "osoby", "osób")} tatuuje u nas na stałe. Każda ma inny charakter kreski, od cienkiej linii po irezumi. Wybierz kogoś z listy albo przewiń wszystkich.</p>
     <nav class="ix" aria-label="Lista artystów"><ol>{ix}</ol></nav>
   </div>
   <figure class="ix-float" aria-hidden="true" data-ix-float><img alt=""></figure>
@@ -652,7 +639,7 @@ def gallery_page():
 <section class="g-hero" aria-labelledby="g-h">
   <p class="eyebrow eyebrow-light"><span class="dot"></span>nasza / galeria</p>
   <h1 class="g-h" id="g-h">Galeria</h1>
-  <p class="g-meta"><span data-g-count>{n} {pl(n, "praca", "prace", "prac")}</span> · {na} {pl(na, "osoba", "osoby", "osób")} · kliknij zdjęcie, żeby je powiększyć</p>
+  <p class="g-meta"><span data-g-count>{n} {pl(n, "praca", "prace", "prac")}</span> · {na} {pl(na, "osoba", "osoby", "osób")}</p>
 </section>
 <div class="g-filters">
   <div class="pills" role="group" aria-label="Styl">{fs}</div>
@@ -753,7 +740,6 @@ def faq_page():
 <section class="fq-hero wrap-x" aria-labelledby="fq-h">
   <p class="eyebrow"><span class="dot"></span>nasza / FAQ</p>
   <h1 class="fq-h" id="fq-h">Pytania</h1>
-  <p class="lead">Odpowiedzi na pytania o umawianie, cenę, sesję i gojenie.</p>
   <div class="fq-search">
     {icon("search")}
     <label class="sr" for="fq-q">Szukaj w pytaniach</label>

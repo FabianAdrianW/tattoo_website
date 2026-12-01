@@ -312,44 +312,47 @@ $$(".qa").forEach(q => {
   });
 });
 
-/* ---------- kursor i przyciski z "magnesem" (tylko mysz) */
+/* ---------- etykieta przy kursorze nad zdjęciami i przyciski z "magnesem" (tylko mysz) */
 if (fine && !reduce) {
   root.classList.add("has-cursor");
   const c = $(".cursor"); let x = -100, y = -100, cx = x, cy = y;
   addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; }, { passive: true });
-  const loop = () => { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); };
+  const loop = () => { cx += (x - cx) * 0.3; cy += (y - cy) * 0.3; c.style.translate = `${cx}px ${cy}px`; requestAnimationFrame(loop); };
   loop();
   d.addEventListener("pointerover", e => {
-    const v = e.target.closest("[data-cursor=view]"); const l = !v && e.target.closest("a, button, summary, label, select");
-    c.classList.toggle("is-view", !!v); c.classList.toggle("is-link", !!l);
+    const v = e.target.closest("[data-cursor=view]");
+    c.classList.toggle("is-view", !!v);
     if (v) c.firstElementChild.textContent = v.dataset.cursorT || "Zobacz";
   });
-  d.addEventListener("pointerleave", () => { c.classList.remove("is-view", "is-link"); });
+  d.addEventListener("pointerleave", () => c.classList.remove("is-view"));
   $$("[data-magnetic]").forEach(b => {
     b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); const mx = (e.clientX - r.left - r.width / 2) / r.width, my = (e.clientY - r.top - r.height / 2) / r.height; b.style.translate = `${mx * 8}px ${my * 8}px`; });
     b.addEventListener("pointerleave", () => b.style.translate = "");
   });
 }
 
-/* ---------- przejście między podstronami (koło z Lamperii) */
+/* ---------- przejście między podstronami: czarna kurtyna z dołu do góry */
 const wipe = $(".wipe");
 if (wipe && !reduce) {
-  if (sessionStorage.getItem("wipe")) {
-    try { sessionStorage.removeItem("wipe"); } catch (_) {}
-    wipe.classList.add("is-out");
-    requestAnimationFrame(() => requestAnimationFrame(() => { wipe.classList.remove("is-out"); wipe.style.setProperty("--wx", "50%"); wipe.style.setProperty("--wy", "50%"); }));
+  let came = false;
+  try { came = !!sessionStorage.getItem("wipe"); sessionStorage.removeItem("wipe"); } catch (_) {}
+  if (came) {
+    wipe.classList.add("is-cover");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      wipe.classList.remove("is-cover"); wipe.classList.add("is-leave");
+      setTimeout(() => { wipe.style.transition = "none"; wipe.classList.remove("is-leave"); requestAnimationFrame(() => wipe.style.transition = ""); }, 700);
+    }));
   }
   d.addEventListener("click", e => {
     const a = e.target.closest("a[href]"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
     const u = new URL(a.href, location.href);
-    if (u.origin !== location.origin || u.pathname === location.pathname || a.hasAttribute("download")) return;
+    if (u.origin !== location.origin || u.pathname === location.pathname || a.hasAttribute("download") || u.pathname.startsWith("/api/")) return;
     e.preventDefault();
-    wipe.style.setProperty("--wx", e.clientX + "px"); wipe.style.setProperty("--wy", e.clientY + "px");
     wipe.classList.add("is-on");
     try { sessionStorage.setItem("wipe", "1"); } catch (_) {}
-    setTimeout(() => location.href = u.href, 600);
+    setTimeout(() => location.href = u.href, 620);
   });
-  addEventListener("pageshow", e => { if (e.persisted) wipe.classList.remove("is-on"); });
+  addEventListener("pageshow", e => { if (e.persisted) wipe.classList.remove("is-on", "is-cover"); });
 }
 
 /* ---------- formularz */
