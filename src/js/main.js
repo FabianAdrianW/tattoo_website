@@ -72,14 +72,8 @@ if (menu && openBtn) {
 /* ---------- hero: pokaz zdjęć */
 const slides = $$("[data-slide]");
 if (slides.length > 1) {
-  const caps = JSON.parse($("#hero-caps")?.textContent || "[]");
-  const count = $("[data-count]"), cap = $("[data-cap]");
   let i = 0, timer;
-  const go = n => {
-    slides[i].classList.remove("is-on"); i = (n + slides.length) % slides.length; slides[i].classList.add("is-on");
-    if (count) count.textContent = String(i + 1).padStart(2, "0");
-    if (cap) { cap.style.opacity = 0; setTimeout(() => { cap.textContent = caps[i] || ""; cap.style.opacity = 1; }, 250); }
-  };
+  const go = n => { slides[i].classList.remove("is-on"); i = (n + slides.length) % slides.length; slides[i].classList.add("is-on"); };
   const start = () => { if (!reduce) timer = setInterval(() => go(i + 1), 6000); };
   start();
   d.addEventListener("visibilitychange", () => { clearInterval(timer); if (!d.hidden) start(); });
