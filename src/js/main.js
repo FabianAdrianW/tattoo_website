@@ -51,7 +51,7 @@ if (menu && openBtn) {
     if (refocus && lastFocus) lastFocus.focus();
   };
   openBtn.addEventListener("click", open);
-  $("[data-menu-close]", menu).addEventListener("click", () => close());
+  $$("[data-menu-close]", menu).forEach(b => b.addEventListener("click", () => close()));
   $$(".menu-nav a", menu).forEach(a => {
     a.addEventListener("click", () => close(false));
     if (target) a.addEventListener("mouseenter", () => {

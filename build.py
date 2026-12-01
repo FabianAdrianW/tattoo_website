@@ -249,7 +249,7 @@ def header(cur=""):
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu-in">
     <div class="menu-top">
-      <img class="menu-logo" src="/img/logo-nasza.svg" width="40" height="40" alt="">
+      <button class="menu-logo-btn" type="button" data-menu-close aria-label="Zamknij menu"><img class="menu-logo" src="/img/logo-nasza.svg" width="40" height="40" alt=""></button>
       <button class="menu-close" type="button" data-menu-close aria-label="Zamknij menu">{icon("x")}</button>
     </div>
     <nav class="menu-nav" aria-label="Główna"><ol>{items}</ol></nav>
