@@ -85,12 +85,14 @@ if (slides.length > 1) {
 /* ---------- wideo w hero: tylko komputer, po załadowaniu strony, bez oszczędzania danych */
 const heroMedia = $(".hero-media");
 const saveData = navigator.connection && navigator.connection.saveData;
-if (heroMedia && !reduce && !saveData && matchMedia("(min-width: 1024px)").matches) {
+const wide = matchMedia("(min-width: 1024px)").matches;
+const fast = !navigator.connection || !navigator.connection.effectiveType || navigator.connection.effectiveType === "4g";
+if (heroMedia && !reduce && !saveData && (wide || fast)) {
   addEventListener("load", () => setTimeout(() => {
     const v = d.createElement("video");
     Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-    v.className = "hero-video"; v.src = `${B}video/hero.mp4`;
+    v.className = "hero-video"; v.src = `${B}video/${wide ? "hero" : "hero-m"}.mp4`;
     v.addEventListener("playing", () => { v.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); }, { once: true });
     heroMedia.appendChild(v);
     v.play().catch(() => v.remove());

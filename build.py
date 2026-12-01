@@ -332,12 +332,21 @@ def qa(q, a):
 
 # ---------------------------------------------------------------- index
 def index():
-    hero_imgs = ["studio-flash", "studio-session", "studio-curiosity", "studio-artist"]
+    hero_imgs = ["studio-flash", "studio-room", "studio-irezumi", "studio-room-3"]
     hero_caps = ["Ściana flashy w pracowni", "Sesja przy oknie", "Półki pełne rzeczy z podróży", "Przygotowanie stanowiska"]
     slides = "".join(
         f'<div class="hero-slide{" is-on" if i == 0 else ""}" data-slide>{pic(b, c, sizes="100vw", eager=(i == 0), cls="hero-pic")}</div>'
         for i, (b, c) in enumerate(zip(hero_imgs, hero_caps)))
 
+    STRIP = [("studio-window", "Okno z zieloną zasłoną i ściana flashy w słońcu"),
+             ("studio-room-2", "Sala z wachlarzem na ścianie i stanowiskiem przy oknie"),
+             ("studio-sketch", "Tatuator rysuje wzór markerem na ramieniu klienta"),
+             ("studio-session", "Tatuatorka przy pracy nad napisem na plecach klientki"),
+             ("studio-corner", "Narożnik z grafikami, lustrem i zieloną lamperią"),
+             ("studio-light", "Stanowisko z lampą przy zielonej ścianie"),
+             ("studio-curiosity", "Ściana z ramkami, porcelaną i wachlarzem"),
+             ("studio-work", "Tatuator przy pracy nad ramieniem klientki")]
+    strip = "".join(f'<li class="ss">{pic(b, t, sizes="(min-width: 820px) 25vw, 70vw")}</li>' for b, t in STRIP)
     cards = ""
     for i, a in enumerate(ARTISTS):
         ws = [fbase(w[0]) for w in works_of(a["slug"])]
@@ -396,8 +405,8 @@ def index():
     <h2 id="studio-h" class="statement reveal-words">Tworzą nas ludzie, dla których liczy się sztuka, swoboda i druga osoba na fotelu.</h2>
   </div>
   <div class="studio-grid">
-    <figure class="studio-a reveal" data-parallax="-0.04">{pic("studio-curiosity", "Ściana z ramkami, porcelaną i wachlarzem nad zieloną lamperią", sizes="(min-width: 820px) 60vw, 100vw")}</figure>
-    <figure class="studio-b reveal" data-parallax="0.06">{pic("studio-session", "Tatuatorka przy pracy nad napisem na plecach klientki", sizes="(min-width: 820px) 28vw, 60vw", eager="soft")}</figure>
+    <figure class="studio-a reveal" data-parallax="-0.04">{pic("studio-room", "Jasna sala w kamienicy: tatuatorka przy oknie, ściana z grafikami i deskorolkami", sizes="(min-width: 820px) 60vw, 100vw")}</figure>
+    <figure class="studio-b reveal" data-parallax="0.06">{pic("studio-irezumi", "Tatuator przy pracy nad rękawem irezumi, za nim ściana japońskich wzorów", sizes="(min-width: 820px) 28vw, 60vw", eager="soft")}</figure>
     <div class="studio-txt">
       <p class="lead reveal">Pracujemy w kamienicy z wysokimi sufitami i sztukaterią. Bez sztywnej, korporacyjnej atmosfery: przychodzisz porozmawiać o wzorze, a nie wypełnić zamówienie.</p>
       <ul class="facts">
@@ -407,7 +416,7 @@ def index():
       </ul>
     </div>
   </div>
-  <div class="lamperia" aria-hidden="true"></div>
+  <ul class="studio-strip" data-strip aria-label="Zdjęcia ze studia">{strip}</ul>
 </section>
 
 <section class="crew" id="artysci" aria-labelledby="artysci-h" data-dark>
