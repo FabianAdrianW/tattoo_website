@@ -515,10 +515,10 @@ def collage(a, flip):
     if not ws:
         ig = f'<a class="lnk" href="{igurl(a["ig"])}" target="_blank" rel="noopener">@{E(a["ig"])}</a>' if a["ig"] else "Instagramie"
         return f'<div class="collage collage-empty">{SUN}<p>Zdjęcia prac wkrótce. Na razie zajrzyj na {ig}.</p></div>'
-    sizes = ["(min-width: 820px) 40vw, 70vw", "(min-width: 820px) 26vw, 45vw", "(min-width: 820px) 18vw, 35vw"]
+    sizes = ["(min-width: 820px) 20vw, 33vw"] * 3
     figs = ""
     for k, w in enumerate(ws):
-        figs += (f'<figure class="m m{k+1}" data-parallax="{[0, 0.06, -0.05][k]}"><button type="button" data-lb-open data-full="/img/{fbase(w[0])}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+        figs += (f'<figure class="m m{k+1}"><button type="button" data-lb-open data-full="/img/{fbase(w[0])}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
                  f'{pic(fbase(w[0]), w[4], sizes=sizes[k])}</button></figure>')
     return f'<div class="collage n{len(ws)}">{figs}</div>'
 
