@@ -340,7 +340,7 @@ if (wipe && !reduce) {
     wipe.classList.add("is-cover");
     requestAnimationFrame(() => requestAnimationFrame(() => {
       wipe.classList.remove("is-cover"); wipe.classList.add("is-leave");
-      setTimeout(() => { wipe.style.transition = "none"; wipe.classList.remove("is-leave"); requestAnimationFrame(() => wipe.style.transition = ""); }, 700);
+      setTimeout(() => { wipe.style.transition = "none"; wipe.classList.remove("is-leave"); void wipe.offsetHeight; wipe.style.transition = ""; }, 720);
     }));
   }
   d.addEventListener("click", e => {

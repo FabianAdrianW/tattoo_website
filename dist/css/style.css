@@ -693,3 +693,31 @@ p{text-wrap:pretty}
 .ch-top{justify-content:flex-end}
 .tile-more-n{font-size:clamp(2rem,3.4vw,3.75rem);line-height:.95}
 @media (min-width:820px){.pr-meter{margin-top:2.5rem}.pr-track{margin-top:0}.pr-cta{margin-top:2.5rem}}
+/* goście: akcent na imieniu, instagram jako pigułka */
+.gp-full{display:flex;align-items:center;gap:.9rem;margin-top:1.75rem}
+.gp-full::before{content:"";width:2.5rem;height:2px;background:var(--slonce);flex:none}
+.gp-pmu .gp-full::before{background:var(--lamperia)}
+.gp-dates{border:0;padding:0}
+.ig-pill{display:inline-flex;align-items:center;gap:.55rem;align-self:flex-start;margin-top:1.25rem;min-height:2.75rem;padding:.45rem 1.1rem .45rem .9rem;border-radius:var(--pill);border:1px solid currentColor;font-weight:600;font-size:1rem;transition:background-color var(--t2),color var(--t2),border-color var(--t2)}
+.ig-pill .i{width:1.25rem;height:1.25rem;color:var(--slonce)}
+.ch:not(.is-dark) .ig-pill .i,.gp-pmu .ig-pill .i{color:var(--lamperia)}
+@media (hover:hover){a.ig-pill:hover{background:var(--slonce);border-color:var(--slonce);color:var(--tusz)}a.ig-pill:hover .i{color:var(--tusz)}}
+.ig-none{border-style:dashed;font-weight:500;opacity:.8}
+.ch-txt .ig-pill{display:flex;width:max-content}
+/* /artysci/: jeden artysta = jeden ekran */
+.ch{padding-block:clamp(3rem,5vw,4.5rem)}
+.ch-name{font-size:clamp(3.5rem,1rem + 9vw,8rem)}
+@media (min-width:820px){
+  .ch{min-height:100svh;display:flex;align-items:center}
+  .ch-in{width:100%;grid-template-rows:auto auto 1fr;align-items:start}
+  .ch-top{grid-column:9/13;grid-row:1;justify-content:flex-start;border:0;padding:0}
+  .ch-name{grid-column:9/13;grid-row:2;margin:1rem 0 1.5rem;font-size:clamp(3rem,1rem + 4.6vw,7rem);line-height:.9}
+  .ch-media{grid-column:1/8;grid-row:1/4;align-self:center}
+  .ch-txt{grid-column:9/13;grid-row:3;align-self:start}
+  .ch.flip .ch-top,.ch.flip .ch-name,.ch.flip .ch-txt{grid-column:1/5}
+  .ch.flip .ch-name{text-align:left}
+  .ch.flip .ch-media{grid-column:6/13}
+  .collage{aspect-ratio:auto;height:min(76svh,52rem)}
+  .collage-empty{aspect-ratio:auto;height:min(60svh,40rem)}
+  .ch-bio{font-size:1.0625rem}
+}

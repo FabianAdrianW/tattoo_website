@@ -79,7 +79,7 @@ ARTISTS = [
 ]
 GUEST = dict(slug="episode-47", name="Episode_47", full="Michał Bryniarski", ig="__episode47", styles=["blackwork"],
              tags="ilustracja · szkic · blackwork", guest=True,
-             bio="Michał tworzy autorskie tatuaże, w których szkicowa, rycinowa kreska spotyka się z mrocznym, graficznym zacięciem i motywami z pogranicza natury, fantasy i popkultury. Robi rozbudowane kompozycje na kończynach i surowe, kontrastowe projekty z wyrazistą czernią.",
+             bio="Autorskie tatuaże szkicową, rycinową kreską. Motywy z natury, fantasy i popkultury w mrocznym, graficznym wydaniu. Duże kompozycje na rękach i nogach, mocna czerń i kontrast.",
              spec="tatuaż ilustracyjny i szkicowy, blackwork, botanika i zwierzęta, fantasy / dark, duże kompozycje")
 PMU = dict(slug="kinga-oj", name="Kinga OJ", full="Kinga OJ", ig="", styles=[], tags="makijaż permanentny brwi", pmu=True,
            bio="[DO UZUPEŁNIENIA: opis Kingi OJ i zakres usług PMU]", spec="makijaż permanentny")
@@ -570,8 +570,8 @@ def artists_page():
     for i, a in enumerate(ARTISTS):
         dark, flip = i % 2 == 1, i % 2 == 1
         chips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in a["styles"])
-        ig = (f'<a class="lnk ch-ig" href="{igurl(a["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(a["ig"])}</a>' if a["ig"]
-              else '<span class="ch-ig">Instagram: [DO UZUPEŁNIENIA]</span>')
+        ig = (f'<a class="ig-pill" href="{igurl(a["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(a["ig"])}</a>' if a["ig"]
+              else '<span class="ig-pill ig-none">Instagram: [DO UZUPEŁNIENIA]</span>')
         full = f'<p class="ch-full">{E(a["full"])}</p>' if a["full"] != a["name"] else ""
         nw = len(works_of(a["slug"]))
         chs += f"""
@@ -690,10 +690,9 @@ def guests_page():
       <p class="eyebrow eyebrow-light"><span class="dot"></span>Guest spot</p>
       <h2 class="gp-name" id="gosc-h">{E(g["name"])}</h2>
       <p class="gp-full">{E(g["full"])}</p>
-      <p class="gp-dates"><b>Terminy w studiu:</b> [DO UZUPEŁNIENIA: daty pobytu]</p>
       <p class="gp-bio">{E(g["bio"])}</p>
       <ul class="chips">{gchips}</ul>
-      <a class="lnk lnk-l ch-ig" href="{igurl(g["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(g["ig"])}</a>
+      <a class="ig-pill" href="{igurl(g["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(g["ig"])}</a>
       <div class="ch-btns">
         <a class="btn btn-sun" href="/?artysta={g["slug"]}#kontakt" data-magnetic><span>Zapytaj o termin</span>{icon("arrow")}</a>
         <a class="lnk-arrow" href="/artysci/{g["slug"]}/">Pełny profil {icon("arrow")}</a>
@@ -769,8 +768,8 @@ def artist_page(a, nxt):
     else:
         ws_html = "".join(work_card(w) for w in ws)
         first = fbase(ws[0][0]) if ws else None
-    ig = (f'<a class="lnk lnk-l ap-ig" href="{igurl(a["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(a["ig"])}</a>'
-          if a["ig"] else '<span class="ap-ig">Instagram: [DO UZUPEŁNIENIA]</span>')
+    ig = (f'<a class="ig-pill" href="{igurl(a["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(a["ig"])}</a>'
+          if a["ig"] else '<span class="ig-pill ig-none">Instagram: [DO UZUPEŁNIENIA]</span>')
     kind = "Guest spot" if a.get("guest") else ("Makijaż permanentny" if a.get("pmu") else "Artysta rezydent")
     back = ("/goscie-i-pmu/", "Goście i PMU") if (a.get("guest") or a.get("pmu")) else ("/artysci/", "Artyści")
     chips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in a["styles"])
