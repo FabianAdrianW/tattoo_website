@@ -164,6 +164,12 @@ if (pr) {
   addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true }); upd();
 }
 
+/* ---------- mozaika: kolor dla kafla na środku ekranu (dotyk) */
+if (!fine && $(".tile")) {
+  const mid = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-color", e.isIntersecting)), { rootMargin: "-42% 0px -42% 0px" });
+  $$(".tile:not(.tile-more)").forEach(t => mid.observe(t));
+}
+
 /* ---------- mozaika: układ kafli zgodny z build.py (PAT) */
 const PAT = ["b", "n", "t", "n", "n", "w", "n", "t", "n", "b", "n", "n", "w", "n"];
 const layout = grid => {
