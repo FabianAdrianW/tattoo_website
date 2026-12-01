@@ -748,3 +748,6 @@ p{text-wrap:pretty}
 @media (min-width:820px){.ch{min-height:0;padding-block:clamp(4rem,7vw,6.5rem)}}
 .menu-logo-btn{display:grid;place-items:center;min-width:2.75rem;min-height:2.75rem;border-radius:50%;transition:transform var(--t3) var(--ease)}
 @media (hover:hover){.menu-logo-btn:hover{transform:rotate(-20deg)}}
+.hero-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s var(--ease)}
+.hero-video.is-on{opacity:1}
+.hero-media{z-index:0}

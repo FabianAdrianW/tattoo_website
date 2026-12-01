@@ -73,12 +73,28 @@ if (menu && openBtn) {
 
 /* ---------- hero: pokaz zdjęć */
 const slides = $$("[data-slide]");
+let slideTimer, videoOn = false;
 if (slides.length > 1) {
-  let i = 0, timer;
+  let i = 0;
   const go = n => { slides[i].classList.remove("is-on"); i = (n + slides.length) % slides.length; slides[i].classList.add("is-on"); };
-  const start = () => { if (!reduce) timer = setInterval(() => go(i + 1), 6000); };
+  const start = () => { if (!reduce && !videoOn) slideTimer = setInterval(() => go(i + 1), 6000); };
   start();
-  d.addEventListener("visibilitychange", () => { clearInterval(timer); if (!d.hidden) start(); });
+  d.addEventListener("visibilitychange", () => { clearInterval(slideTimer); if (!d.hidden) start(); });
+}
+
+/* ---------- wideo w hero: tylko komputer, po załadowaniu strony, bez oszczędzania danych */
+const heroMedia = $(".hero-media");
+const saveData = navigator.connection && navigator.connection.saveData;
+if (heroMedia && !reduce && !saveData && matchMedia("(min-width: 1024px)").matches) {
+  addEventListener("load", () => setTimeout(() => {
+    const v = d.createElement("video");
+    Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+    v.className = "hero-video"; v.src = `${B}video/hero.mp4`;
+    v.addEventListener("playing", () => { v.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); }, { once: true });
+    heroMedia.appendChild(v);
+    v.play().catch(() => v.remove());
+  }, 300));
 }
 
 /* ---------- wejścia przy przewijaniu */
