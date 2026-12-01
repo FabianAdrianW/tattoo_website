@@ -87,27 +87,28 @@ const saveData = navigator.connection && navigator.connection.saveData;
 const wide = matchMedia("(min-width: 1024px)").matches;
 if (heroMedia && !reduce && !saveData) {
   const onPlaying = el => { el.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); setTimeout(() => heroMedia.classList.add("has-video"), 1500); };
+  let fellBack = false;
+  const avif = () => {
+    /* autoodtwarzanie zablokowane (oszczędzanie baterii): jedna, lekka animacja AVIF */
+    if (fellBack) return; fellBack = true;
+    const im = new Image();
+    im.className = "hero-video"; im.alt = ""; im.decoding = "async"; im.setAttribute("aria-hidden", "true");
+    im.onload = () => { heroMedia.appendChild(im); requestAnimationFrame(() => onPlaying(im)); };
+    im.src = `${B}video/hero-m.avif`;
+  };
   const startVideo = () => setTimeout(() => {
     const v = d.createElement("video");
     Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
     v.className = "hero-video"; v.src = `${B}video/${wide ? "hero" : "hero-m"}.mp4`;
-    let ok = false;
-    /* wideo uznajemy za działające dopiero, gdy naprawdę się przesuwa; potem już nic go nie podmienia */
-    const check = () => { if (!ok && v.currentTime > 0.15) { ok = true; v.removeEventListener("timeupdate", check); onPlaying(v); } };
+    let ok = false, done = false;
+    const check = () => { if (!ok && !done && v.currentTime > 0.15) { ok = true; v.removeEventListener("timeupdate", check); onPlaying(v); } };
     v.addEventListener("timeupdate", check);
-    /* zablokowane autoodtwarzanie (np. oszczędzanie baterii): zostaje płynny pokaz zdjęć */
-    let armed = false;
-    const fail = () => {
-      if (ok || armed) return; armed = true;
-      /* telefon blokuje autoodtwarzanie (np. oszczędzanie baterii); pierwszy dotyk ekranu odblokowuje wideo */
-      const kick = () => { v.play().catch(() => {}); };
-      ["touchend", "click", "keydown"].forEach(t => addEventListener(t, kick, { once: true, passive: true }));
-    };
+    const fail = () => { if (ok || done) return; done = true; v.pause(); v.remove(); if (!wide) avif(); };
     heroMedia.appendChild(v);
     const p = v.play();
     if (p) p.catch(fail);
-    setTimeout(() => { if (!ok && v.currentTime === 0) fail(); }, 2500);
+    setTimeout(() => { if (!ok && v.currentTime === 0) fail(); }, 3000);
   }, 200);
   if (d.readyState === "complete") startVideo(); else addEventListener("DOMContentLoaded", startVideo);
 }
