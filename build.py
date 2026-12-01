@@ -142,16 +142,7 @@ FAQ = [
     ("sesja", "Czy wytatuujecie osobę poniżej 18 lat?", "Tatuujemy osoby od 16. roku życia, wyłącznie w obecności opiekuna prawnego."),
     ("po-sesji", "Jak pielęgnować świeży tatuaż?", "Po sesji dostaniesz od nas szczegółowe zalecenia. Trzymaj się ich, bo od tego zależy gojenie i końcowy wygląd tatuażu."),
 ]
-FAQ_HOME = ["Jak umówić się na tatuaż?", "Ile kosztuje tatuaż?", "Czy muszę wpłacić zadatek?", "Czy robicie cover-upy?"]
 
-STEPS = [
-    ("Wiadomość", "Opisz pomysł w formularzu: co, gdzie na ciele, jaki rozmiar. Dołącz inspiracje."),
-    ("Dobór artysty", "Wskaż osobę albo napisz „dobierzcie mi”. Odpiszemy z propozycją i pierwszą wyceną."),
-    ("Projekt", "Rozmawiasz z artystą o wzorze i dopasowaniu do ciała. Zmiany ustalacie razem."),
-    ("Termin i zadatek", "Rezerwujesz termin, wpłacasz zadatek. Odliczamy go od ceny tatuażu."),
-    ("Sesja", "Przychodzisz wyspany, najedzony i w wygodnym ubraniu. Resztą zajmujemy się my."),
-    ("Gojenie", "Dostajesz zalecenia pielęgnacji. Masz pytanie po kilku dniach? Napisz."),
-]
 
 # układ mozaiki: b = 2×2, t = wysoki, w = szeroki, n = zwykły (to samo w main.js)
 PAT = ["b", "n", "t", "n", "n", "w", "n", "t", "n", "b", "n", "n", "w", "n"]
@@ -238,7 +229,7 @@ def head(title, desc, path, og="/img/og.jpg", extra=""):
 </head>"""
 
 MENU = [("/artysci/", "Artyści", "horo-1"), ("/galeria/", "Galeria", "zlasu-1"), ("/#studio", "Studio", "studio-curiosity"),
-        ("/#jak", "Jak to działa", "studio-session"), ("/goscie-i-pmu/", "Goście i PMU", "ep47-3"),
+        ("/goscie-i-pmu/", "Goście i PMU", "ep47-3"),
         ("/faq/", "FAQ", "studio-prints"), ("/#kontakt", "Kontakt", "studio-machine")]
 
 def header(cur=""):
@@ -363,14 +354,10 @@ def index():
               f'<span class="card-sun">{SUN}</span><span class="card-txt"><span class="card-name">Nie wiesz, kogo wybrać?</span>'
               f'<span class="card-tags">Opisz pomysł, dobierzemy osobę za Ciebie.</span></span><span class="card-go" aria-hidden="true">{icon("arrow")}</span></a></li>')
 
-    steps = "".join(
-        f'<li class="pr-step"><div><h3>{t}</h3><p>{d}</p></div></li>'
-        for i, (t, d) in enumerate(STEPS))
 
     teaser = "".join(tile(WBY[w], k, eager=True) for k, w in enumerate(TEASER))
     teaser += (f'<li class="tile s-n tile-more"><a href="/galeria/" class="tile-more-a"><span class="tile-more-n">Cała galeria</span>{icon("arrow")}</a></li>')
 
-    faq = "".join(qa(q, a) for g, q, a in FAQ if q in FAQ_HOME)
     opts = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + [GUEST]) + \
            f'<option value="{PMU["slug"]}">{E(PMU["name"])} (makijaż permanentny)</option>'
     sopts = "".join(f'<option value="{k}">{v}</option>' for k, v in STYLES)
@@ -439,20 +426,6 @@ def index():
   <div class="crew-bar" aria-hidden="true"><i data-strip-bar></i></div>
 </section>
 
-<section class="process" id="jak" aria-labelledby="jak-h" data-process>
-  <div class="pr wrap-x">
-    <div class="pr-side">
-      <p class="eyebrow reveal"><span class="dot"></span>Jak to działa</p>
-      <h2 id="jak-h" class="h2 reveal">Od wiadomości do zagojonego tatuażu.</h2>
-      <div class="pr-meter" aria-hidden="true" data-pr-meter>
-        <span class="pr-track"><i></i>{SUN}</span>
-      </div>
-      <a class="btn btn-line pr-cta" href="#kontakt"><span>Zacznij od wiadomości</span>{icon("arrow")}</a>
-    </div>
-    <ol class="pr-list">{steps}</ol>
-  </div>
-</section>
-
 <section class="gal" aria-labelledby="gal-h">
   <div class="gal-head wrap-x">
     <div><p class="eyebrow reveal"><span class="dot"></span>Galeria</p>
@@ -482,17 +455,6 @@ def index():
 </div>
 </section>
 
-<section class="faq" id="faq" aria-labelledby="faq-h">
-  <div class="wrap-x faq-grid">
-    <div class="faq-side">
-      <p class="eyebrow reveal"><span class="dot"></span>FAQ</p>
-      <h2 id="faq-h" class="h2 reveal">Pytania przed pierwszą wizytą.</h2>
-      <p class="reveal"><a class="lnk-arrow lnk-big" href="/faq/">Wszystkie pytania {icon("arrow")}</a></p>
-    </div>
-    <div class="qas">{faq}</div>
-  </div>
-</section>
-
 <section class="contact" id="kontakt" aria-labelledby="kontakt-h" data-dark>
   <div class="wrap-x contact-grid">
     <div class="contact-side">
@@ -504,6 +466,7 @@ def index():
         <li>{icon("mail")}<a class="lnk lnk-l wrap" href="mailto:{S['email']}">{S['email']}</a></li>
         <li>{icon("clock")}<span>{S['hours']}</span></li>
       </ul>
+      <a class="faq-link" href="/faq/"><span>FAQ</span>{icon("arrow-ur")}</a>
     </div>
     <form class="form" data-form action="/api/zapytanie" method="post" enctype="multipart/form-data" novalidate>
       <div class="f-row f-2">

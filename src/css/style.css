@@ -721,3 +721,6 @@ p{text-wrap:pretty}
   .collage-empty{aspect-ratio:auto;height:min(60svh,40rem)}
   .ch-bio{font-size:1.0625rem}
 }
+.faq-link{display:inline-flex;align-items:center;gap:.6rem;margin-top:2.5rem;padding:.7rem 1.3rem;border:1px solid rgba(244,239,230,.3);border-radius:var(--pill);font-weight:600;letter-spacing:.04em;transition:background-color var(--t2),color var(--t2),border-color var(--t2)}
+.faq-link .i{color:var(--slonce);transition:transform var(--t3) var(--ease),color var(--t2)}
+@media (hover:hover){.faq-link:hover{background:var(--slonce);border-color:var(--slonce);color:var(--tusz)}.faq-link:hover .i{color:var(--tusz);transform:rotate(45deg)}}
