@@ -314,7 +314,7 @@ def work_card(w):
     wid, slug, style, spot, alt = w
     a = BY[slug]
     return (f'<li class="work"><button class="work-btn" type="button" data-lb-open data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
-            f'{pic(fbase(wid), alt, sizes="(min-width: 1024px) 33vw, 50vw")}'
+            f'{pic(fbase(wid), alt, sizes="(min-width: 820px) 25vw, 50vw")}'
             f'<span class="work-cap"><b>{E(a["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
 
 def tile(w, k, eager=False):
