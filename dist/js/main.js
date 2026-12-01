@@ -97,11 +97,17 @@ if (heroMedia && !reduce && !saveData) {
     const check = () => { if (!ok && v.currentTime > 0.15) { ok = true; v.removeEventListener("timeupdate", check); onPlaying(v); } };
     v.addEventListener("timeupdate", check);
     /* zablokowane autoodtwarzanie (np. oszczędzanie baterii): zostaje płynny pokaz zdjęć */
-    const fail = () => { if (!ok) v.remove(); };
+    let armed = false;
+    const fail = () => {
+      if (ok || armed) return; armed = true;
+      /* telefon blokuje autoodtwarzanie (np. oszczędzanie baterii); pierwszy dotyk ekranu odblokowuje wideo */
+      const kick = () => { v.play().catch(() => {}); };
+      ["touchend", "click", "keydown"].forEach(t => addEventListener(t, kick, { once: true, passive: true }));
+    };
     heroMedia.appendChild(v);
     const p = v.play();
     if (p) p.catch(fail);
-    setTimeout(() => { if (!ok && v.currentTime === 0) fail(); }, 6000);
+    setTimeout(() => { if (!ok && v.currentTime === 0) fail(); }, 2500);
   }, 200);
   if (d.readyState === "complete") startVideo(); else addEventListener("DOMContentLoaded", startVideo);
 }
