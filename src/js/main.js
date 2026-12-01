@@ -87,15 +87,6 @@ const saveData = navigator.connection && navigator.connection.saveData;
 const wide = matchMedia("(min-width: 1024px)").matches;
 if (heroMedia && !reduce && !saveData) {
   const onPlaying = el => { el.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); setTimeout(() => heroMedia.classList.add("has-video"), 1500); };
-  let fellBack = false;
-  const avif = () => {
-    /* autoodtwarzanie zablokowane (oszczędzanie baterii): jedna, lekka animacja AVIF */
-    if (fellBack) return; fellBack = true;
-    const im = new Image();
-    im.className = "hero-video"; im.alt = ""; im.decoding = "async"; im.setAttribute("aria-hidden", "true");
-    im.onload = () => { heroMedia.appendChild(im); requestAnimationFrame(() => onPlaying(im)); };
-    im.src = `${B}video/hero-m.avif`;
-  };
   const startVideo = () => setTimeout(() => {
     const v = d.createElement("video");
     Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
@@ -104,7 +95,7 @@ if (heroMedia && !reduce && !saveData) {
     let ok = false, done = false;
     const check = () => { if (!ok && !done && v.currentTime > 0.15) { ok = true; v.removeEventListener("timeupdate", check); onPlaying(v); } };
     v.addEventListener("timeupdate", check);
-    const fail = () => { if (ok || done) return; done = true; v.pause(); v.remove(); if (!wide) avif(); };
+    const fail = () => { if (ok || done) return; done = true; v.pause(); v.remove(); /* zostaje płynny pokaz zdjęć */ };
     heroMedia.appendChild(v);
     const p = v.play();
     if (p) p.catch(fail);
