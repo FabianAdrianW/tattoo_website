@@ -86,12 +86,21 @@ const heroMedia = $(".hero-media");
 const saveData = navigator.connection && navigator.connection.saveData;
 const wide = matchMedia("(min-width: 1024px)").matches;
 if (heroMedia && !reduce && !saveData) {
+  const onPlaying = el => { el.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); setTimeout(() => heroMedia.classList.add("has-video"), 1500); };
   const startVideo = () => setTimeout(() => {
+    if (!wide) {
+      /* telefon: animowany AVIF (1 MB) zamiast wideo; gra też w trybie oszczędzania baterii */
+      const im = new Image();
+      im.className = "hero-video"; im.alt = ""; im.decoding = "async"; im.setAttribute("aria-hidden", "true");
+      im.onload = () => { heroMedia.appendChild(im); requestAnimationFrame(() => onPlaying(im)); };
+      im.src = `${B}video/hero-m.avif`;
+      return;
+    }
     const v = d.createElement("video");
     Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-    v.className = "hero-video"; v.src = `${B}video/${wide ? "hero" : "hero-m"}.mp4`;
-    v.addEventListener("playing", () => { v.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); setTimeout(() => heroMedia.classList.add("has-video"), 1500); }, { once: true });
+    v.className = "hero-video"; v.src = `${B}video/hero.mp4`;
+    v.addEventListener("playing", () => onPlaying(v), { once: true });
     heroMedia.appendChild(v);
     v.play().catch(() => v.remove());
   }, 200);
