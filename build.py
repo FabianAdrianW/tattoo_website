@@ -419,7 +419,7 @@ def index():
       </ul>
     </div>
   </div>
-  <ul class="studio-strip" data-strip aria-label="Zdjęcia ze studia">{strip}</ul>
+  <div class="ss-wrap"><ul class="studio-strip" data-strip aria-label="Zdjęcia ze studia">{strip}</ul><div class="crew-bar ss-bar" aria-hidden="true"><i data-strip-bar></i></div></div>
 </section>
 
 <section class="crew" id="artysci" aria-labelledby="artysci-h" data-dark>
@@ -600,8 +600,7 @@ def gallery_page():
     n, na = len(WORKS), len({w[1] for w in WORKS})
     fs = '<button type="button" class="pill is-on" aria-pressed="true" data-g="style" data-v="all">Każdy styl</button>' + "".join(
         f'<button type="button" class="pill" aria-pressed="false" data-g="style" data-v="{k}">{v}</button>' for k, v in STYLES)
-    fp = '<button type="button" class="pill is-on" aria-pressed="true" data-g="spot" data-v="all">Całe ciało</button>' + "".join(
-        f'<button type="button" class="pill" aria-pressed="false" data-g="spot" data-v="{k}">{v}</button>' for k, v in SPOTS)
+    fp = "".join(f'<option value="{k}">{v}</option>' for k, v in SPOTS)
     ao = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + [GUEST] if works_of(a["slug"]))
     h = head("Galeria tatuaży | NASZA Tattoo Shop Wrocław",
              "Prace artystów studia NASZA: fineline, kolor, blackwork, dotwork, irezumi i old school. Filtruj po stylu, miejscu na ciele i artyście.",
@@ -614,9 +613,9 @@ def gallery_page():
   <p class="g-meta"><span data-g-count>{n} {pl(n, "praca", "prace", "prac")}</span> · {na} {pl(na, "osoba", "osoby", "osób")}</p>
 </section>
 <div class="g-filters">
-  <div class="pills" role="group" aria-label="Styl">{fs}</div>
+  <div class="pills g-styles" role="group" aria-label="Styl">{fs}</div>
   <div class="g-row">
-    <div class="pills" role="group" aria-label="Miejsce na ciele">{fp}</div>
+    <label class="g-sel"><span class="sr">Miejsce na ciele</span><select data-g-spot><option value="all">Całe ciało</option>{fp}</select></label>
     <label class="g-sel"><span class="sr">Artysta</span><select data-g-artist><option value="all">Każdy artysta</option>{ao}</select></label>
   </div>
 </div>

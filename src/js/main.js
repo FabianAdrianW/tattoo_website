@@ -134,7 +134,7 @@ const pl = (n, one, few, many) => n === 1 ? one : (n % 10 >= 2 && n % 10 <= 4 &&
 
 /* ---------- artyści: pasek kart (przeciąganie, strzałki, postęp) */
 $$("[data-strip]").forEach(track => {
-  const sec = track.closest("section");
+  const sec = track.closest(".ss-wrap") || track.closest("section");
   const prevB = $("[data-strip-prev]", sec), nextB = $("[data-strip-next]", sec), bar = $("[data-strip-bar]", sec);
   const step = () => { const li = track.querySelector("li"); return li ? li.offsetWidth * 2 : 400; };
   const upd = () => {
@@ -233,6 +233,8 @@ if (gal) {
     st[g] = b.dataset.v; apply();
   }));
   const qa = new URLSearchParams(location.search).get("artysta");
+  const spotSel = $("[data-g-spot]");
+  spotSel?.addEventListener("change", () => { st.spot = spotSel.value; apply(); });
   if (sel) {
     if (qa && sel.querySelector(`option[value="${CSS.escape(qa)}"]`)) { sel.value = qa; st.artist = qa; apply(); }
     sel.addEventListener("change", () => { st.artist = sel.value; apply(); });
@@ -468,5 +470,18 @@ if (form) {
     } finally { btn.disabled = false; btnT.textContent = "Wyślij zapytanie"; }
   });
   $("[data-again]", form)?.addEventListener("click", () => { form.reset(); files = []; renderThumbs(); ok.hidden = true; $("[data-t]", form).value = Date.now(); $("#f-name").focus(); });
+}
+
+/* ---------- podpowiedź przewijania w bok (dotyk): pasek lekko „odjeżdża” i wraca */
+if (!fine && !reduce) {
+  const hint = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    hint.unobserve(e.target);
+    const t = e.target;
+    setTimeout(() => $$(":scope > li", t).forEach(li => li.animate(
+      [{ transform: "none" }, { transform: "translateX(-4.5rem)" }, { transform: "none" }],
+      { duration: 1200, easing: "cubic-bezier(.45,0,.2,1)" })), 350);
+  }), { threshold: 0.6 });
+  $$("[data-strip]").forEach(t => hint.observe(t));
 }
 }
