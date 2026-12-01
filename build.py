@@ -327,14 +327,14 @@ def work_card(w):
             f'{pic(fbase(wid), alt, sizes="(min-width: 1024px) 33vw, 50vw")}'
             f'<span class="work-cap"><b>{E(a["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
 
-def tile(w, k):
+def tile(w, k, eager=False):
     """Kafel mozaiki (galeria pełnej szerokości)."""
     wid, slug, style, spot, alt = w
     s = PAT[k % len(PAT)]
     sz = "(min-width: 820px) 50vw, 100vw" if s in ("b", "w") else "(min-width: 820px) 25vw, 50vw"
     return (f'<li class="tile s-{s}" data-style="{style}" data-spot="{spot}" data-artist="{slug}">'
             f'<button class="tile-btn" type="button" data-lb-open data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
-            f'{pic(fbase(wid), alt, sizes=sz)}'
+            f'{pic(fbase(wid), alt, sizes=sz, eager="soft" if eager else False)}'
             f'<span class="tile-cap"><b>{E(BY[slug]["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
 
 def qa(q, a):
@@ -368,7 +368,7 @@ def index():
         f'<li class="pr-step"><span class="pr-step-n">{i+1:02d}</span><div><h3>{t}</h3><p>{d}</p></div></li>'
         for i, (t, d) in enumerate(STEPS))
 
-    teaser = "".join(tile(WBY[w], k) for k, w in enumerate(TEASER))
+    teaser = "".join(tile(WBY[w], k, eager=True) for k, w in enumerate(TEASER))
     teaser += (f'<li class="tile s-n tile-more"><a href="/galeria/" class="tile-more-a"><span class="tile-more-n">{len(WORKS)}</span>'
                f'<span>{pl(len(WORKS), "praca", "prace", "prac")} w galerii</span>{icon("arrow")}</a></li>')
 
@@ -624,7 +624,7 @@ def artists_page():
 def gallery_page():
     order = {a["slug"]: i for i, a in enumerate(ALL)}
     ws = sorted(WORKS, key=lambda w: (int(w[0].rsplit("-", 1)[1]), order[w[1]]))
-    tiles = "".join(tile(w, k) for k, w in enumerate(ws))
+    tiles = "".join(tile(w, k, eager=k < 8) for k, w in enumerate(ws))
     n, na = len(WORKS), len({w[1] for w in WORKS})
     fs = '<button type="button" class="pill is-on" aria-pressed="true" data-g="style" data-v="all">Każdy styl</button>' + "".join(
         f'<button type="button" class="pill" aria-pressed="false" data-g="style" data-v="{k}">{v}</button>' for k, v in STYLES)

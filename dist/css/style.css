@@ -488,7 +488,7 @@ p{text-wrap:pretty}
   .fq-nav a.is-on span{color:var(--lamperia)}
   .fq-body{max-width:56rem}
 }
-.fq-cta{background:var(--lamperia);color:var(--wapno)}
+.fq-cta{background:#0A0B0A;color:var(--wapno)}
 .fq-cta-in{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between;padding-block:clamp(4rem,8vw,6rem)}
 .fq-cta-t{font-family:var(--display);font-size:clamp(2.25rem,1rem + 4vw,5rem);line-height:.95;letter-spacing:-.03em;max-width:16ch;font-variation-settings:"SOFT" 100,"WONK" 1}
 
@@ -509,7 +509,7 @@ p{text-wrap:pretty}
 .qa-a p{padding-bottom:1.5rem;color:var(--muted);max-width:60ch}
 
 /* ---------- kontakt */
-.contact{background:var(--lamperia);color:var(--wapno);padding-block:clamp(5rem,9vw,8rem)}
+.contact{background:#0A0B0A;color:var(--wapno);padding-block:clamp(5rem,9vw,8rem)}
 .contact-grid{display:grid;gap:3rem}
 .contact-lead{margin-top:1.25rem;max-width:38ch;font-size:1.125rem;color:rgba(244,239,230,.9)}
 .contact-list{display:grid;gap:1.1rem;margin-top:2.5rem}
@@ -558,7 +558,7 @@ p{text-wrap:pretty}
 .f-ok-sun .sun circle{fill:var(--slonce)}
 
 /* ---------- stopka */
-.ftr{background:var(--lamperia-d);color:var(--wapno);padding-top:clamp(4rem,8vw,7rem);overflow:hidden}
+.ftr{background:#0A0B0A;border-top:1px solid rgba(244,239,230,.12);color:var(--wapno);padding-top:clamp(4rem,8vw,7rem);overflow:hidden}
 .ftr-top{display:grid;gap:3rem}
 .ftr-big{font-family:var(--display);font-size:clamp(2rem,1rem + 3vw,3.75rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:2rem;max-width:18ch;font-variation-settings:"SOFT" 100,"WONK" 1}
 .ftr-big em{color:var(--slonce)}
@@ -678,3 +678,6 @@ p{text-wrap:pretty}
 .split-btn .i{width:1.4rem;height:1.4rem}
 @media (hover:hover){.split-p:hover .split-btn{transform:rotate(45deg);background:var(--slonce)}}
 @media (min-width:820px){.split-home{min-height:70svh}}
+.form .btn-sun{--fill:var(--tusz)}
+@media (hover:hover){.form .btn-sun:hover{color:var(--wapno)}}
+.tile-btn img{background:#1A241C}
