@@ -776,3 +776,23 @@ p{text-wrap:pretty}
 /* menu wjeżdża z lewej do prawej */
 .menu,.menu.is-done{transform:translateX(-100%)}
 .menu.is-open,.menu.is-open.is-done{transform:none}
+/* listy rozwijane w stylu strony */
+.dd{position:relative}
+.dd-native{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;text-align:left;cursor:pointer;transition:border-color var(--t2),background-color var(--t2)}
+.dd-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-chev{flex:none;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform var(--t3) var(--ease)}
+.dd.is-open .dd-chev{transform:rotate(180deg)}
+.dd-list{position:absolute;z-index:45;top:calc(100% + .5rem);left:0;min-width:100%;max-height:min(20rem,50vh);overflow-y:auto;overscroll-behavior:contain;padding:.4rem;border-radius:1.1rem;background:#0A0B0A;color:var(--wapno);border:1px solid rgba(244,239,230,.14);box-shadow:0 1.5rem 3rem -1rem rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-.4rem) scale(.98);transform-origin:top;transition:opacity 180ms var(--ease),transform 260ms var(--ease),visibility 0s 260ms;scrollbar-width:thin;scrollbar-color:rgba(244,239,230,.25) transparent}
+.dd.is-open .dd-list{opacity:1;visibility:visible;transform:none;transition:opacity 180ms var(--ease),transform 260ms var(--ease)}
+.dd-opt{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;padding:.55rem .9rem;border-radius:.7rem;cursor:pointer;font-size:.9375rem;white-space:nowrap}
+.dd-opt.is-act{background:rgba(244,239,230,.08)}
+.dd-opt[aria-selected=true]{color:var(--slonce)}
+.dd-opt[aria-selected=true]::after{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--slonce);flex:none}
+/* wygląd przycisku: galeria (ciemne pigułki) */
+.g-sel .dd-btn{min-height:2.75rem;padding:.5rem 1rem .5rem 1.1rem;border-radius:var(--pill);border:1px solid rgba(244,239,230,.28);color:var(--wapno);font-size:.9375rem}
+.g-sel .dd-btn.is-set{border-color:var(--slonce);color:var(--slonce)}
+@media (hover:hover){.g-sel .dd-btn:hover{border-color:var(--slonce)}}
+/* wygląd przycisku: formularz (jasne pola) */
+.f .dd-btn{min-height:3.25rem;padding:.8rem 1rem;border:1px solid #CFC6B5;border-radius:var(--r);background:var(--bialy);color:var(--tusz);font-size:max(16px,1rem)}
+.f .dd-btn:focus-visible,.f .dd.is-open .dd-btn{outline:none;border-color:var(--lamperia);box-shadow:0 0 0 3px rgba(36,90,40,.2)}

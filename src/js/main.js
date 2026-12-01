@@ -9,6 +9,57 @@ const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const $ = (s, c = d) => c.querySelector(s);
 const $$ = (s, c = d) => [...c.querySelectorAll(s)];
 
+/* ---------- listy rozwijane w stylu strony (natywny select zostaje ukryty i trzyma wartość) */
+const ddAll = [];
+const closeAllDD = except => ddAll.forEach(x => x !== except && x.close());
+$$("select").forEach(sel => {
+  const wrap = d.createElement("div"); wrap.className = "dd";
+  const btn = d.createElement("button"); btn.type = "button"; btn.className = "dd-btn";
+  btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+  const lab = sel.id && d.querySelector(`label[for="${sel.id}"]`);
+  const labText = lab ? lab.textContent.trim() : (sel.closest("label")?.querySelector(".sr")?.textContent || "");
+  const val = d.createElement("span"); val.className = "dd-val";
+  btn.append(val); btn.insertAdjacentHTML("beforeend", '<svg class="dd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+  const list = d.createElement("ul"); list.className = "dd-list"; list.setAttribute("role", "listbox"); list.tabIndex = -1;
+  if (labText) list.setAttribute("aria-label", labText);
+  const opts = [...sel.options].map((o, i) => {
+    const li = d.createElement("li"); li.setAttribute("role", "option"); li.dataset.i = i; li.textContent = o.textContent; li.className = "dd-opt";
+    list.append(li); return li;
+  });
+  sel.parentNode.insertBefore(wrap, sel); wrap.append(sel, btn, list);
+  sel.classList.add("dd-native"); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+  if (labText) btn.setAttribute("aria-label", labText);
+  if (lab) lab.addEventListener("click", e => { e.preventDefault(); btn.focus(); });
+  let act = 0;
+  const sync = () => {
+    const i = Math.max(0, sel.selectedIndex); val.textContent = sel.options[i]?.textContent || "";
+    opts.forEach((li, k) => li.setAttribute("aria-selected", k === i ? "true" : "false"));
+    btn.classList.toggle("is-set", i > 0);
+  };
+  const mark = i => { act = (i + opts.length) % opts.length; opts.forEach((li, k) => li.classList.toggle("is-act", k === act)); opts[act].scrollIntoView({ block: "nearest" }); };
+  const open = () => { closeAllDD(api); wrap.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); mark(Math.max(0, sel.selectedIndex)); };
+  const close = () => { wrap.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); };
+  const pick = i => { sel.selectedIndex = i; sync(); close(); btn.focus(); sel.dispatchEvent(new Event("change", { bubbles: true })); };
+  const api = { close, sync }; ddAll.push(api);
+  btn.addEventListener("click", () => wrap.classList.contains("is-open") ? close() : open());
+  list.addEventListener("click", e => { const li = e.target.closest(".dd-opt"); if (li) pick(+li.dataset.i); });
+  list.addEventListener("pointermove", e => { const li = e.target.closest(".dd-opt"); if (li) mark(+li.dataset.i); });
+  btn.addEventListener("keydown", e => {
+    const isOpen = wrap.classList.contains("is-open");
+    if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); if (!isOpen) open(); else mark(act + (e.key === "ArrowDown" ? 1 : -1)); }
+    else if ((e.key === "Enter" || e.key === " ") && isOpen) { e.preventDefault(); pick(act); }
+    else if (e.key === "Escape" && isOpen) { e.preventDefault(); close(); }
+    else if (e.key === "Tab") close();
+  });
+  /* wartość ustawiana z kodu (np. ?artysta=) też odświeża przycisk */
+  const desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  Object.defineProperty(sel, "value", { get() { return desc.get.call(this); }, set(v) { desc.set.call(this, v); sync(); } });
+  sel.addEventListener("change", sync);
+  sel.form?.addEventListener("reset", () => setTimeout(sync));
+  sync();
+});
+d.addEventListener("click", e => { if (!e.target.closest(".dd")) closeAllDD(); });
+
 /* ---------- header: tło po przewinięciu, kolor nad ciemnymi sekcjami, chowanie przy przewijaniu w dół */
 const hdr = $("[data-hdr]");
 let lastY = scrollY, ticking = false;
