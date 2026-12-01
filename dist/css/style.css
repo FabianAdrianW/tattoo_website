@@ -760,3 +760,4 @@ p{text-wrap:pretty}
 @media (hover:hover){.ss:hover img{transform:scale(1.05)}}
 .studio{padding-bottom:clamp(4rem,8vw,7rem)}
 .studio-strip{cursor:grab;-webkit-user-select:none;user-select:none}.studio-strip.is-drag{cursor:grabbing;scroll-snap-type:none}.ss img{-webkit-user-drag:none}
+.hero-media.has-video .hero-slide{display:none}

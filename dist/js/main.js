@@ -1,3 +1,4 @@
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 /* NASZA Tattoo Shop · main.js (bez bibliotek) */
 {
 const d = document, root = d.documentElement;
@@ -19,8 +20,6 @@ function onScroll() {
   const onDark = $$("[data-dark]").some(s => { if (s.hidden) return false; const r = s.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; });
   hdr.classList.toggle("on-dark", onDark);
   const menuOpen = $("#menu")?.classList.contains("is-open");
-  hdr.classList.toggle("is-hidden", !menuOpen && y > 500 && y > lastY + 4);
-  if (y < lastY - 4 || y < 500) hdr.classList.remove("is-hidden");
   if (!reduce) spinners.forEach(el => el.style.transform = `rotate(${y * 0.12}deg)`);
   lastY = y; ticking = false;
 }
@@ -86,17 +85,17 @@ if (slides.length > 1) {
 const heroMedia = $(".hero-media");
 const saveData = navigator.connection && navigator.connection.saveData;
 const wide = matchMedia("(min-width: 1024px)").matches;
-const fast = !navigator.connection || !navigator.connection.effectiveType || navigator.connection.effectiveType === "4g";
-if (heroMedia && !reduce && !saveData && (wide || fast)) {
-  addEventListener("load", () => setTimeout(() => {
+if (heroMedia && !reduce && !saveData) {
+  const startVideo = () => setTimeout(() => {
     const v = d.createElement("video");
     Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
     v.className = "hero-video"; v.src = `${B}video/${wide ? "hero" : "hero-m"}.mp4`;
-    v.addEventListener("playing", () => { v.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); }, { once: true });
+    v.addEventListener("playing", () => { v.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); setTimeout(() => heroMedia.classList.add("has-video"), 1500); }, { once: true });
     heroMedia.appendChild(v);
     v.play().catch(() => v.remove());
-  }, 300));
+  }, 200);
+  if (d.readyState === "complete") startVideo(); else addEventListener("DOMContentLoaded", startVideo);
 }
 
 /* ---------- wejścia przy przewijaniu */

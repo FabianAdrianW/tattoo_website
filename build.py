@@ -16,6 +16,7 @@ STUDIO = {
     "street": "ul. Tęczowa 3/3", "postal": "53-601", "city": "Wrocław",
     "phone": "728 359 567", "phone_href": "+48728359567",
     "email": "naszakosmiczna@gmail.com",
+    "ig": "nasza_tattoo_shop",
     "company": "CADI TATTOO sp. z o.o.", "nip": "8971950814", "regon": "541168456",
     "krs": "0001161633", "bdo": "000003923",
     "hours": "[DO UZUPEŁNIENIA: godziny otwarcia]",
@@ -272,7 +273,7 @@ def footer():
     </div>
     <div class="ftr-cols">
       <div><h2 class="ftr-h">Studio</h2><p>{S['street']}<br>{S['postal']} {S['city']}</p><p><a class="lnk" href="{S['maps']}" rel="noopener" target="_blank">Otwórz w Mapach Google{icon("arrow-ur","i i-s")}</a></p><p class="muted-l">{S['hours']}</p></div>
-      <div><h2 class="ftr-h">Kontakt</h2><p><a class="lnk" href="tel:{S['phone_href']}">{S['phone']}</a><br><a class="lnk wrap" href="mailto:{S['email']}">{S['email']}</a></p><p class="muted-l">Najszybciej odpowiadamy na wiadomości z formularza.</p></div>
+      <div><h2 class="ftr-h">Kontakt</h2><p><a class="lnk" href="tel:{S['phone_href']}">{S['phone']}</a><br><a class="lnk wrap" href="mailto:{S['email']}">{S['email']}</a><br><a class="lnk" href="{igurl(S['ig'])}" target="_blank" rel="noopener">Instagram @{S['ig']}</a></p><p class="muted-l">Najszybciej odpowiadamy na wiadomości z formularza.</p></div>
       <div><h2 class="ftr-h">Na skróty</h2><ul class="ftr-list"><li><a class="lnk" href="/artysci/">Artyści</a></li><li><a class="lnk" href="/galeria/">Galeria</a></li><li><a class="lnk" href="/goscie-i-pmu/">Goście i PMU</a></li><li><a class="lnk" href="/faq/">FAQ</a></li><li><a class="lnk" href="/polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
     </div>
   </div>
@@ -345,7 +346,9 @@ def index():
              ("studio-corner", "Narożnik z grafikami, lustrem i zieloną lamperią"),
              ("studio-light", "Stanowisko z lampą przy zielonej ścianie"),
              ("studio-curiosity", "Ściana z ramkami, porcelaną i wachlarzem"),
-             ("studio-work", "Tatuator przy pracy nad ramieniem klientki")]
+             ("studio-work", "Tatuator przy pracy nad ramieniem klientki"),
+             ("studio-session-2", "Sesja przy ścianie pełnej kolorowych flashy"),
+             ("studio-merch", "Naklejki i breloki z logo studia na drewnianej desce")]
     strip = "".join(f'<li class="ss">{pic(b, t, sizes="(min-width: 820px) 25vw, 70vw")}</li>' for b, t in STRIP)
     cards = ""
     for i, a in enumerate(ARTISTS):
@@ -374,7 +377,7 @@ def index():
     ld = {
         "@context": "https://schema.org", "@type": "TattooParlor", "name": S["name"], "url": SITE + "/",
         "image": SITE + "/img/og.jpg", "logo": SITE + "/img/logo-nasza.svg",
-        "telephone": "+48 " + S["phone"], "email": S["email"],
+        "telephone": "+48 " + S["phone"], "email": S["email"], "sameAs": [igurl(S["ig"])],
         "address": {"@type": "PostalAddress", "streetAddress": "Tęczowa 3/3", "postalCode": S["postal"], "addressLocality": "Wrocław", "addressCountry": "PL"},
         "paymentAccepted": "Karta, gotówka, BLIK, przelew",
         "parentOrganization": {"@type": "Organization", "name": S["company"], "taxID": S["nip"]},
@@ -473,6 +476,7 @@ def index():
         <li>{icon("pin")}<span>{S['street']}<br>{S['postal']} {S['city']}<br><a class="lnk lnk-l" href="{S['maps']}" target="_blank" rel="noopener">Mapy Google{icon("arrow-ur","i i-s")}</a></span></li>
         <li>{icon("phone")}<a class="lnk lnk-l" href="tel:{S['phone_href']}">{S['phone']}</a></li>
         <li>{icon("mail")}<a class="lnk lnk-l wrap" href="mailto:{S['email']}">{S['email']}</a></li>
+        <li>{icon("ig")}<a class="lnk lnk-l" href="{igurl(S['ig'])}" target="_blank" rel="noopener">@{S['ig']}</a></li>
         <li>{icon("clock")}<span>{S['hours']}</span></li>
       </ul>
       <a class="faq-link" href="/faq/"><span>FAQ</span>{icon("arrow-ur")}</a>
