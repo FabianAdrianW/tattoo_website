@@ -785,3 +785,6 @@ p{text-wrap:pretty}
   .studio .lead{font-size:1.0625rem}
   .ss{width:72vw}
 }
+/* menu wjeżdża z lewej do prawej */
+.menu,.menu.is-done{transform:translateX(-100%)}
+.menu.is-open,.menu.is-open.is-done{transform:none}

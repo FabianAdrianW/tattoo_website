@@ -87,22 +87,25 @@ const saveData = navigator.connection && navigator.connection.saveData;
 const wide = matchMedia("(min-width: 1024px)").matches;
 if (heroMedia && !reduce && !saveData) {
   const onPlaying = el => { el.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); setTimeout(() => heroMedia.classList.add("has-video"), 1500); };
+  const avif = () => {
+    /* zapas przy oszczędzaniu baterii (wideo zablokowane): lekki animowany AVIF */
+    const im = new Image();
+    im.className = "hero-video"; im.alt = ""; im.decoding = "async"; im.setAttribute("aria-hidden", "true");
+    im.onload = () => { heroMedia.appendChild(im); requestAnimationFrame(() => onPlaying(im)); };
+    im.src = `${B}video/hero-m.avif`;
+  };
   const startVideo = () => setTimeout(() => {
-    if (!wide) {
-      /* telefon: animowany AVIF (1 MB) zamiast wideo; gra też w trybie oszczędzania baterii */
-      const im = new Image();
-      im.className = "hero-video"; im.alt = ""; im.decoding = "async"; im.setAttribute("aria-hidden", "true");
-      im.onload = () => { heroMedia.appendChild(im); requestAnimationFrame(() => onPlaying(im)); };
-      im.src = `${B}video/hero-m.avif`;
-      return;
-    }
     const v = d.createElement("video");
     Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-    v.className = "hero-video"; v.src = `${B}video/hero.mp4`;
-    v.addEventListener("playing", () => onPlaying(v), { once: true });
+    v.className = "hero-video"; v.src = `${B}video/${wide ? "hero" : "hero-m"}.mp4`;
+    let ok = false;
+    v.addEventListener("playing", () => { ok = true; onPlaying(v); }, { once: true });
+    const fail = () => { if (ok) return; v.remove(); if (!wide) avif(); };
     heroMedia.appendChild(v);
-    v.play().catch(() => v.remove());
+    const p = v.play();
+    if (p) p.catch(fail);
+    setTimeout(fail, 4000);
   }, 200);
   if (d.readyState === "complete") startVideo(); else addEventListener("DOMContentLoaded", startVideo);
 }
