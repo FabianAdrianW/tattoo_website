@@ -681,3 +681,15 @@ p{text-wrap:pretty}
 .form .btn-sun{--fill:var(--tusz)}
 @media (hover:hover){.form .btn-sun:hover{color:var(--wapno)}}
 .tile-btn img{background:#1A241C}
+/* menu: czyste, bez numerów */
+.menu-logo{width:2.5rem;height:2.5rem}
+.menu-nav ol{gap:.5rem}
+.menu-nav a{font-size:clamp(2rem,1rem + 2.6vw,3.5rem);line-height:1.1;letter-spacing:-.015em}
+.menu-nav a[aria-current=page]{color:var(--slonce)}
+@media (hover:hover){.menu-nav ol:hover a{color:rgba(244,239,230,.4)}.menu-nav ol a:hover{color:var(--wapno);transform:translateX(.5rem)!important}}
+.menu-foot{font-size:.875rem;color:rgba(244,239,230,.6);border-top:1px solid rgba(244,239,230,.12);padding-top:1.25rem}
+@media (min-width:820px){.menu-in{grid-template-columns:1fr}}
+/* bez numeracji */
+.ch-top{justify-content:flex-end}
+.tile-more-n{font-size:clamp(2rem,3.4vw,3.75rem);line-height:.95}
+@media (min-width:820px){.pr-meter{margin-top:2.5rem}.pr-track{margin-top:0}.pr-cta{margin-top:2.5rem}}

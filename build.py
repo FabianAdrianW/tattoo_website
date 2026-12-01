@@ -243,7 +243,7 @@ MENU = [("/artysci/", "Artyści", "horo-1"), ("/galeria/", "Galeria", "zlasu-1")
 
 def header(cur=""):
     items = "".join(
-        f'<li><a href="{h}" data-menu-img="{img}"{" aria-current=page" if h == cur else ""}><span class="n">{i+1:02d}</span>{t}</a></li>'
+        f'<li><a href="{h}" data-menu-img="{img}"{" aria-current=page" if h == cur else ""}>{t}</a></li>'
         for i, (h, t, img) in enumerate(MENU))
     return f"""<a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="hdr" data-hdr>
@@ -258,11 +258,10 @@ def header(cur=""):
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu-in">
     <div class="menu-top">
-      <span class="eyebrow eyebrow-light">nasza / menu</span>
+      <img class="menu-logo" src="/img/logo-nasza.svg" width="40" height="40" alt="">
       <button class="menu-close" type="button" data-menu-close aria-label="Zamknij menu">{icon("x")}</button>
     </div>
     <nav class="menu-nav" aria-label="Główna"><ol>{items}</ol></nav>
-    <figure class="menu-img" aria-hidden="true"><img src="/img/horo-1-640.webp" alt="" loading="lazy" data-menu-target></figure>
     <div class="menu-foot">
       <a href="tel:{STUDIO['phone_href']}">{icon("phone")}{STUDIO['phone']}</a>
       <a href="mailto:{STUDIO['email']}">{icon("mail")}<span class="wrap">{STUDIO['email']}</span></a>
@@ -358,19 +357,18 @@ def index():
             media = f'<span class="card-sun">{SUN}</span>'
         cards += (f'<li class="card"><a class="card-a" href="/artysci/{a["slug"]}/" data-cursor="view" data-cursor-t="Profil">'
                   f'<span class="card-img" aria-hidden="true">{media}</span>'
-                  f'<span class="card-n">{i+1:02d}</span><span class="card-go" aria-hidden="true">{icon("arrow-ur")}</span>'
+                  f'<span class="card-go" aria-hidden="true">{icon("arrow-ur")}</span>'
                   f'<span class="card-txt"><span class="card-name">{E(a["name"])}</span><span class="card-tags">{E(a["tags"])}</span></span></a></li>')
     cards += (f'<li class="card card-pick"><a class="card-a" href="#kontakt" data-pick="dobierz">'
               f'<span class="card-sun">{SUN}</span><span class="card-txt"><span class="card-name">Nie wiesz, kogo wybrać?</span>'
               f'<span class="card-tags">Opisz pomysł, dobierzemy osobę za Ciebie.</span></span><span class="card-go" aria-hidden="true">{icon("arrow")}</span></a></li>')
 
     steps = "".join(
-        f'<li class="pr-step"><span class="pr-step-n">{i+1:02d}</span><div><h3>{t}</h3><p>{d}</p></div></li>'
+        f'<li class="pr-step"><div><h3>{t}</h3><p>{d}</p></div></li>'
         for i, (t, d) in enumerate(STEPS))
 
     teaser = "".join(tile(WBY[w], k, eager=True) for k, w in enumerate(TEASER))
-    teaser += (f'<li class="tile s-n tile-more"><a href="/galeria/" class="tile-more-a"><span class="tile-more-n">{len(WORKS)}</span>'
-               f'<span>{pl(len(WORKS), "praca", "prace", "prac")} w galerii</span>{icon("arrow")}</a></li>')
+    teaser += (f'<li class="tile s-n tile-more"><a href="/galeria/" class="tile-more-a"><span class="tile-more-n">Cała galeria</span>{icon("arrow")}</a></li>')
 
     faq = "".join(qa(q, a) for g, q, a in FAQ if q in FAQ_HOME)
     opts = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + [GUEST]) + \
@@ -447,9 +445,7 @@ def index():
       <p class="eyebrow reveal"><span class="dot"></span>Jak to działa</p>
       <h2 id="jak-h" class="h2 reveal">Od wiadomości do zagojonego tatuażu.</h2>
       <div class="pr-meter" aria-hidden="true" data-pr-meter>
-        <span class="pr-num"><span class="pr-num-in" data-pr-num>01</span></span>
         <span class="pr-track"><i></i>{SUN}</span>
-        <span class="pr-of">krok <b data-pr-of>01</b> z 06</span>
       </div>
       <a class="btn btn-line pr-cta" href="#kontakt"><span>Zacznij od wiadomości</span>{icon("arrow")}</a>
     </div>
@@ -566,7 +562,7 @@ def collage(a, flip):
 def artists_page():
     n = len(ARTISTS)
     ix = "".join(
-        f'<li data-styles="{" ".join(a["styles"])}"><a href="#{a["slug"]}" data-img="{fbase(works_of(a["slug"])[0][0]) if works_of(a["slug"]) else ""}"><span class="n">{i+1:02d}</span>{E(a["name"])}</a></li>'
+        f'<li data-styles="{" ".join(a["styles"])}"><a href="#{a["slug"]}" data-img="{fbase(works_of(a["slug"])[0][0]) if works_of(a["slug"]) else ""}">{E(a["name"])}</a></li>'
         for i, a in enumerate(ARTISTS))
     pills = '<button type="button" class="pill is-on" aria-pressed="true" data-filter="all">Wszystkie style</button>' + "".join(
         f'<button type="button" class="pill" aria-pressed="false" data-filter="{k}">{v}</button>' for k, v in STYLES)
@@ -581,7 +577,7 @@ def artists_page():
         chs += f"""
 <article class="ch{" is-dark" if dark else ""}{" flip" if flip else ""}" id="{a["slug"]}" data-styles="{" ".join(a["styles"])}"{" data-dark" if dark else ""} aria-labelledby="ch-{a["slug"]}">
   <div class="ch-in">
-    <p class="ch-top"><span>{i+1:02d} / {n:02d}</span><span>{E(a["tags"])}</span></p>
+    <p class="ch-top"><span>{E(a["tags"])}</span></p>
     <h2 class="ch-name" id="ch-{a["slug"]}"><a href="/artysci/{a["slug"]}/">{E(a["name"])}</a></h2>
     <div class="ch-media">{collage(a, flip)}</div>
     <div class="ch-txt">
