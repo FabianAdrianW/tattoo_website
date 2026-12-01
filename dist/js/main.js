@@ -87,25 +87,21 @@ const saveData = navigator.connection && navigator.connection.saveData;
 const wide = matchMedia("(min-width: 1024px)").matches;
 if (heroMedia && !reduce && !saveData) {
   const onPlaying = el => { el.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); setTimeout(() => heroMedia.classList.add("has-video"), 1500); };
-  const avif = () => {
-    /* zapas przy oszczędzaniu baterii (wideo zablokowane): lekki animowany AVIF */
-    const im = new Image();
-    im.className = "hero-video"; im.alt = ""; im.decoding = "async"; im.setAttribute("aria-hidden", "true");
-    im.onload = () => { heroMedia.appendChild(im); requestAnimationFrame(() => onPlaying(im)); };
-    im.src = `${B}video/hero-m.avif`;
-  };
   const startVideo = () => setTimeout(() => {
     const v = d.createElement("video");
     Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
     v.className = "hero-video"; v.src = `${B}video/${wide ? "hero" : "hero-m"}.mp4`;
     let ok = false;
-    v.addEventListener("playing", () => { ok = true; onPlaying(v); }, { once: true });
-    const fail = () => { if (ok) return; v.remove(); if (!wide) avif(); };
+    /* wideo uznajemy za działające dopiero, gdy naprawdę się przesuwa; potem już nic go nie podmienia */
+    const check = () => { if (!ok && v.currentTime > 0.15) { ok = true; v.removeEventListener("timeupdate", check); onPlaying(v); } };
+    v.addEventListener("timeupdate", check);
+    /* zablokowane autoodtwarzanie (np. oszczędzanie baterii): zostaje płynny pokaz zdjęć */
+    const fail = () => { if (!ok) v.remove(); };
     heroMedia.appendChild(v);
     const p = v.play();
     if (p) p.catch(fail);
-    setTimeout(fail, 4000);
+    setTimeout(() => { if (!ok && v.currentTime === 0) fail(); }, 6000);
   }, 200);
   if (d.readyState === "complete") startVideo(); else addEventListener("DOMContentLoaded", startVideo);
 }
