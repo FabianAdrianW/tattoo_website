@@ -37,11 +37,13 @@ if (menu && openBtn) {
   const open = () => {
     lastFocus = d.activeElement; menu.hidden = false;
     requestAnimationFrame(() => menu.classList.add("is-open"));
+    setTimeout(() => { if (menu.classList.contains("is-open")) menu.classList.add("is-done"); }, reduce ? 0 : 820);
     openBtn.setAttribute("aria-expanded", "true");
     d.body.style.overflow = "hidden";
     setTimeout(() => $(".menu-close", menu).focus(), 50);
   };
   const close = (refocus = true) => {
+    menu.classList.remove("is-done"); void menu.offsetWidth;
     menu.classList.remove("is-open");
     openBtn.setAttribute("aria-expanded", "false");
     d.body.style.overflow = "";
@@ -282,7 +284,8 @@ if (lb) {
   const show = k => { idx = (k + set.length) % set.length; const b = set[idx]; img.src = b.dataset.full; img.alt = b.querySelector("img")?.alt || ""; cap.textContent = b.dataset.cap; };
   d.addEventListener("click", e => {
     const b = e.target.closest("[data-lb-open]"); if (!b) return;
-    set = $$("[data-lb-open]").filter(x => !x.closest("[hidden]")); show(set.indexOf(b));
+    const scope = b.closest("[data-lb-group]") || d;
+    set = $$("[data-lb-open]", scope).filter(x => !x.closest("[hidden]")); show(set.indexOf(b));
     lb.showModal(); d.body.style.overflow = "hidden";
   });
   const close = () => { lb.close(); };

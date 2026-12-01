@@ -207,7 +207,7 @@ def head(title, desc, path, og="/img/og.jpg", extra=""):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#245A28">
+<meta name="theme-color" content="#0A0B0A">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -538,7 +538,7 @@ def artists_page():
         full = f'<p class="ch-full">{E(a["full"])}</p>' if a["full"] != a["name"] else ""
         nw = len(works_of(a["slug"]))
         chs += f"""
-<article class="ch{" is-dark" if dark else ""}{" flip" if flip else ""}" id="{a["slug"]}" data-styles="{" ".join(a["styles"])}"{" data-dark" if dark else ""} aria-labelledby="ch-{a["slug"]}">
+<article class="ch{" is-dark" if dark else ""}{" flip" if flip else ""}" id="{a["slug"]}" data-lb-group data-styles="{" ".join(a["styles"])}"{" data-dark" if dark else ""} aria-labelledby="ch-{a["slug"]}">
   <div class="ch-in">
     <p class="ch-top"><span>{E(a["tags"])}</span></p>
     <h2 class="ch-name" id="ch-{a["slug"]}"><a href="/artysci/{a["slug"]}/">{E(a["name"])}</a></h2>
