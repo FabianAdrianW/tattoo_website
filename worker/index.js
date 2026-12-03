@@ -1,5 +1,5 @@
 // NASZA Tattoo Shop · Cloudflare Worker
-// Serwuje statyczną stronę z ./dist (binding ASSETS) i obsługuje POST /api/zapytanie.
+// Serwuje statyczną stronę z ./dist (binding ASSETS) i obsługuje POST /api/zapytanie oraz /api/voucher.
 // Mail wysyłany przez Cloudflare Email Routing (binding SEND_EMAIL) na zweryfikowany adres MAIL_TO.
 import { EmailMessage } from "cloudflare:email";
 
@@ -62,9 +62,16 @@ async function handleInquiry(request, env) {
     ["Miejsce na ciele", d.spot || "brak"], ["Rozmiar", d.size || "brak"], ["Styl", d.style || "nie wie"],
     ["Wiek 18+ lub z opiekunem", d.age ? "tak" : "nie"], ["Zdjęcia", String(files.length)],
   ];
-  const text = `Nowe zapytanie ze strony NASZA Tattoo Shop\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nPomysł:\n${d.idea}\n`;
-  const htmlBody = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#16211A"><h2 style="color:#245A28">Nowe zapytanie ze strony</h2><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="color:#5F5B50">${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</table><h3>Pomysł</h3><p style="white-space:pre-wrap">${esc(d.idea)}</p></div>`;
+  return send(env, {
+    title: "Nowe zapytanie ze strony", subject: `Zapytanie: ${d.name} · ${d.artist}`,
+    rows, note: ["Pomysł", d.idea], replyName: d.name, replyEmail: d.email, files,
+  });
+}
 
+// wspólna wysyłka maila (zapytania i vouchery)
+async function send(env, { title, subject, rows, note, replyName, replyEmail, files = [] }) {
+  const text = `${title} (NASZA Tattoo Shop)\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n` + (note ? `\n${note[0]}:\n${note[1]}\n` : "");
+  const htmlBody = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#16211A"><h2 style="color:#245A28">${esc(title)}</h2><table cellpadding="6" style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="color:#5F5B50">${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</table>` + (note ? `<h3>${esc(note[0])}</h3><p style="white-space:pre-wrap">${esc(note[1])}</p>` : "") + `</div>`;
   const boundary = "nasza-" + crypto.randomUUID();
   const alt = "alt-" + crypto.randomUUID();
   const from = env.MAIL_FROM, to = env.MAIL_TO;
@@ -80,13 +87,12 @@ async function handleInquiry(request, env) {
   const raw =
     `From: ${encWord("Strona NASZA")} <${from}>\r\n` +
     `To: <${to}>\r\n` +
-    `Reply-To: ${encWord(d.name)} <${d.email}>\r\n` +
-    `Subject: ${encWord(`Zapytanie: ${d.name} · ${d.artist}`)}\r\n` +
+    `Reply-To: ${encWord(replyName)} <${replyEmail}>\r\n` +
+    `Subject: ${encWord(subject)}\r\n` +
     `Message-ID: <${crypto.randomUUID()}@${from.split("@")[1]}>\r\n` +
     `Date: ${new Date().toUTCString()}\r\n` +
     `MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="${boundary}"\r\n\r\n` +
     parts.join("") + `--${boundary}--\r\n`;
-
   try {
     await env.SEND_EMAIL.send(new EmailMessage(from, to, raw));
   } catch (e) {
@@ -96,10 +102,49 @@ async function handleInquiry(request, env) {
   return json({ ok: true });
 }
 
+async function handleVoucher(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "Metoda niedozwolona." }, 405);
+  if (Number(request.headers.get("content-length") || 0) > 50_000) return json({ ok: false, error: "Za dużo danych." }, 413);
+  let fd;
+  try { fd = await request.formData(); } catch { return json({ ok: false, error: "Nieprawidłowe dane formularza." }, 400); }
+  if (clean(fd.get("company"), 100)) return json({ ok: true });
+  const t = Number(fd.get("t") || 0);
+  if (t && Date.now() - t < 3000) return json({ ok: false, error: "Formularz wysłany zbyt szybko. Spróbuj ponownie." }, 429);
+  const v = {
+    recipient: clean(fd.get("recipient"), 120), amount: Math.round(Number(clean(fd.get("amount"), 12))),
+    phone: clean(fd.get("phone"), 30), email: clean(fd.get("email"), 160),
+    form: clean(fd.get("form"), 20) === "papierowy" ? "papierowy" : "elektroniczny",
+    street: clean(fd.get("street"), 120), postal: clean(fd.get("postal"), 6), city: clean(fd.get("city"), 80),
+    rodo: fd.get("rodo") === "tak",
+  };
+  const errors = [];
+  if (!v.recipient) errors.push("imię i nazwisko osoby obdarowanej");
+  if (!(v.amount > 0 && v.amount <= 100000)) errors.push("kwota");
+  if (v.phone.replace(/\D/g, "").length < 9) errors.push("numer telefonu");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) errors.push("e-mail");
+  if (v.form === "papierowy") {
+    if (!v.street) errors.push("ulica i numer");
+    if (!/^\d{2}-?\d{3}$/.test(v.postal)) errors.push("kod pocztowy");
+    if (!v.city) errors.push("miasto");
+  }
+  if (!v.rodo) errors.push("zgoda na przetwarzanie danych");
+  if (errors.length) return json({ ok: false, error: `Uzupełnij: ${errors.join(", ")}.` }, 422);
+  const rows = [
+    ["Osoba obdarowana", v.recipient], ["Kwota", `${v.amount} zł`], ["Forma", v.form],
+    ...(v.form === "papierowy" ? [["Adres do wysyłki", `${v.street}, ${v.postal} ${v.city}`]] : []),
+    ["Telefon", v.phone], ["E-mail", v.email],
+  ];
+  return send(env, {
+    title: "Zamówienie vouchera", subject: `VOUCHER: ${v.amount} zł · ${v.recipient}`,
+    rows, replyName: "Zamawiający voucher", replyEmail: v.email,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/zapytanie") return handleInquiry(request, env);
+    if (url.pathname === "/api/voucher") return handleVoucher(request, env);
     return env.ASSETS.fetch(request);
   },
 };

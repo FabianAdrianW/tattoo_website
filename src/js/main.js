@@ -184,12 +184,14 @@ const pl = (n, one, few, many) => n === 1 ? one : (n % 10 >= 2 && n % 10 <= 4 &&
 $$("[data-strip]").forEach(track => {
   const sec = track.closest(".ss-wrap") || track.closest("section");
   const prevB = $("[data-strip-prev]", sec), nextB = $("[data-strip-next]", sec), bar = $("[data-strip-bar]", sec);
-  const step = () => { const li = track.querySelector("li"); return li ? li.offsetWidth * 2 : 400; };
+  const edges = track.closest("[data-edges]");
+  const step = () => { const li = track.querySelector("li"); return Math.max(track.clientWidth * .72, li ? li.offsetWidth : 300); };
   const upd = () => {
     const max = track.scrollWidth - track.clientWidth, p = max > 0 ? track.scrollLeft / max : 1;
     if (bar) bar.style.setProperty("--p", Math.max(0.08, p).toFixed(3));
     if (prevB) prevB.disabled = track.scrollLeft < 4;
     if (nextB) nextB.disabled = track.scrollLeft > max - 4;
+    if (edges) { edges.classList.toggle("can-prev", track.scrollLeft > 4); edges.classList.toggle("can-next", track.scrollLeft < max - 4); }
   };
   track.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
   addEventListener("resize", upd); upd();
@@ -208,6 +210,65 @@ $$("[data-strip]").forEach(track => {
     track.addEventListener("dragstart", e => e.preventDefault());
   }
 });
+/* ---------- artyści: karuzela z kartą na środku (pętla, strzałki, swipe, klawiatura, autoprzewijanie) */
+const cf = $("[data-cf]");
+if (cf) {
+  const cards = $$(".cf-card", cf), n = cards.length, dots = $("[data-cf-dots]", cf), live = $("[data-cf-live]", cf);
+  let cur = 0, dx = 0, timer = null, stopped = false, inView = false;
+  const stop = () => { stopped = true; clearInterval(timer); };
+  const start = () => { clearInterval(timer); if (!stopped && !reduce) timer = setInterval(() => { if (inView && !d.hidden) go(cur + 1, false); }, 5500); };
+  const dotEls = cards.map((c, i) => {
+    const b = d.createElement("button"); b.type = "button"; b.className = "cf-dot"; b.setAttribute("aria-label", c.dataset.name);
+    b.addEventListener("click", () => { stop(); go(i); }); dots.append(b); return b;
+  });
+  const off = i => { let o = (i - cur) % n; if (o > n / 2) o -= n; if (o < -n / 2) o += n; return o; };
+  const X = [0, .8, 1.52, 2.2], SC = [1, .86, .74, .64];
+  const render = () => {
+    const cw = cards[0].offsetWidth;
+    cards.forEach((c, i) => {
+      const o = off(i), a = Math.min(3, Math.abs(o)), sg = Math.sign(o);
+      c.style.transform = `translateX(${sg * X[a] * cw + dx}px) scale(${SC[a]})`;
+      c.style.zIndex = 10 - a; c.style.opacity = a > 2 ? 0 : 1; c.style.pointerEvents = a > 2 ? "none" : "";
+      c.classList.toggle("is-on", a === 0); c.classList.toggle("is-near", a === 1); c.classList.toggle("is-far", a >= 2);
+      const link = $("a", c); link.tabIndex = a === 0 ? 0 : -1;
+      a === 0 ? c.removeAttribute("aria-hidden") : c.setAttribute("aria-hidden", "true");
+    });
+    dotEls.forEach((b, i) => { b.classList.toggle("is-on", i === cur); i === cur ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
+  };
+  const go = (i, say = true) => { cur = ((i % n) + n) % n; render(); if (say && live) live.textContent = cards[cur].dataset.name; };
+  cf.classList.add("is-drag"); render(); requestAnimationFrame(() => requestAnimationFrame(() => cf.classList.remove("is-drag")));
+  $("[data-cf-prev]", cf).addEventListener("click", () => { stop(); go(cur - 1); });
+  $("[data-cf-next]", cf).addEventListener("click", () => { stop(); go(cur + 1); });
+  cf.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(cur - 1); $("a", cards[cur]).focus({ preventScroll: true }); }
+    if (e.key === "ArrowRight") { e.preventDefault(); stop(); go(cur + 1); $("a", cards[cur]).focus({ preventScroll: true }); }
+  });
+  /* klik w boczną kartę: najpierw wjeżdża na środek */
+  cards.forEach((c, i) => $("a", c).addEventListener("click", e => { if (!c.classList.contains("is-on")) { e.preventDefault(); stop(); go(i); } }));
+  /* przeciąganie myszą i swipe palcem */
+  let down = false, moved = false, sx = 0;
+  cf.addEventListener("pointerdown", e => { if (e.button !== 0 || e.target.closest(".edge, .cf-dot")) return; down = true; moved = false; sx = e.clientX; });
+  addEventListener("pointermove", e => {
+    if (!down) return; const m = e.clientX - sx;
+    if (!moved && Math.abs(m) > 8) { moved = true; cf.classList.add("is-drag"); stop(); }
+    if (moved) { dx = m * .9; render(); }
+  }, { passive: true });
+  const up = () => {
+    if (!down) return; down = false; cf.classList.remove("is-drag");
+    const m = dx, cw = cards[0].offsetWidth; dx = 0;
+    if (moved && Math.abs(m) > cw * .1) go(cur - Math.sign(m) * Math.max(1, Math.round(Math.abs(m) / (cw * .8)))); else render();
+  };
+  addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  cf.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  cf.addEventListener("dragstart", e => e.preventDefault());
+  /* autoprzewijanie: tylko gdy widać karuzelę; pauza pod kursorem; koniec po pierwszej interakcji */
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: .4 }).observe(cf);
+  cf.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") clearInterval(timer); });
+  cf.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") start(); });
+  cf.addEventListener("focusin", stop);
+  addEventListener("resize", render);
+  start();
+}
 $$("[data-pick]").forEach(a => a.addEventListener("click", () => { const s = $("#f-artist"); if (s) s.value = "dobierz"; }));
 
 /* ---------- jak to działa: licznik kroków przyklejony z boku */
@@ -518,6 +579,79 @@ if (form) {
     } finally { btn.disabled = false; btnT.textContent = "Wyślij zapytanie"; }
   });
   $("[data-again]", form)?.addEventListener("click", () => { form.reset(); files = []; renderThumbs(); ok.hidden = true; $("[data-t]", form).value = Date.now(); $("#f-name").focus(); });
+}
+
+/* ---------- voucher: karta za kursorem */
+if (fine && !reduce) $$("[data-tilt]").forEach(el => {
+  const vc = $(".vc", el); if (!vc) return;
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    vc.style.setProperty("--ry", `${(px - .5) * 14}deg`); vc.style.setProperty("--rx", `${(.5 - py) * 10}deg`);
+    vc.style.setProperty("--gx", `${px * 100}%`); vc.style.setProperty("--gy", `${py * 100}%`);
+  });
+  el.addEventListener("pointerleave", () => ["--rx", "--ry", "--gx", "--gy"].forEach(k => vc.style.removeProperty(k)));
+});
+
+/* ---------- /vouchery/: podgląd na karcie, forma vouchera, adres, wysyłka */
+const vf = $("[data-vform]");
+if (vf) {
+  const T = $("[data-t]", vf); T.value = Date.now();
+  const num = $("[data-vc-amount]"), nm = $("[data-vc-name]");
+  const amount = $("#v-amount"), recip = $("#v-recipient");
+  const showAmount = () => {
+    const v = Math.round(+amount.value); num.textContent = v > 0 ? v.toLocaleString("pl-PL") : "";
+    num.classList.remove("is-bump"); void num.offsetWidth; num.classList.add("is-bump");
+  };
+  amount.addEventListener("input", showAmount);
+  recip.addEventListener("input", () => nm.textContent = recip.value.trim());
+  const seg = $("[data-seg]", vf), addr = $("[data-addr]", vf), addrIn = $$("input", addr);
+  const setForm = () => {
+    const paper = $('input[name="form"]:checked', vf)?.value === "papierowy";
+    seg.classList.toggle("is-2", paper); addr.classList.toggle("is-open", paper);
+    addrIn.forEach(i => { i.disabled = !paper; if (!paper) { i.removeAttribute("aria-invalid"); $("#e-" + i.name).textContent = ""; } });
+  };
+  $$('input[name="form"]', vf).forEach(r => r.addEventListener("change", setForm)); setForm();
+
+  const status = $("[data-status]", vf), btn = $("[data-submit]", vf), btnT = $("[data-submit-t]", vf), ok = $("[data-ok]", vf);
+  const msgs = {
+    recipient: "Podaj imię i nazwisko osoby obdarowanej.",
+    amount: "Podaj kwotę vouchera w złotych.",
+    phone: "Podaj numer telefonu.",
+    email: "Podaj adres e-mail w formacie nazwa@domena.pl.",
+    street: "Podaj ulicę i numer.",
+    postal: "Podaj kod pocztowy w formacie 00-000.",
+    city: "Podaj miasto.",
+    rodo: "Zaznacz zgodę, żebyśmy mogli zrealizować zamówienie.",
+  };
+  const check = el => {
+    const err = $("#e-" + el.name); if (!err || el.disabled) return true;
+    const bad = !el.checkValidity();
+    err.textContent = bad ? msgs[el.name] : ""; el.setAttribute("aria-invalid", bad);
+    return !bad;
+  };
+  $$("[required]", vf).forEach(el => el.addEventListener(el.type === "checkbox" ? "change" : "blur", () => check(el)));
+  vf.addEventListener("submit", async e => {
+    e.preventDefault();
+    const req = $$("[required]", vf).filter(el => !el.disabled);
+    if (!req.map(check).every(Boolean)) {
+      req.find(el => el.getAttribute("aria-invalid") === "true")?.focus();
+      status.textContent = "Popraw zaznaczone pola."; status.classList.add("is-err"); return;
+    }
+    status.classList.remove("is-err"); status.textContent = "";
+    btn.disabled = true; btnT.textContent = "Wysyłamy…";
+    try {
+      const r = await fetch(vf.action, { method: "POST", body: new FormData(vf), headers: { Accept: "application/json" } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || "Serwer nie przyjął zamówienia.");
+      ok.hidden = false; ok.focus();
+    } catch (err) {
+      status.classList.add("is-err");
+      status.textContent = (err.message && err.message !== "Failed to fetch" ? err.message : "Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.") + " Twoje dane zostały w formularzu.";
+    } finally { btn.disabled = false; btnT.textContent = "Zamów voucher"; }
+  });
+  $("[data-again]", vf)?.addEventListener("click", () => {
+    vf.reset(); ok.hidden = true; T.value = Date.now(); num.textContent = ""; nm.textContent = ""; setForm(); recip.focus();
+  });
 }
 
 /* ---------- podpowiedź przewijania w bok (dotyk): pasek lekko „odjeżdża” i wraca */

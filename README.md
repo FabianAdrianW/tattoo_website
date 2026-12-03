@@ -8,7 +8,7 @@ src/js/main.js      interakcje (menu, hero, filtry, lightbox, formularz, kursor,
 src/img/            zdjęcia w WebP (640/1200/1920) + JPG fallback, logo, og.jpg
 src/fonts/          Fraunces + Hanken Grotesk (SIL OFL 1.1), podzbiory latin i latin-ext
 src/static/         favicony, manifest, _headers (nagłówki bezpieczeństwa i cache)
-worker/index.js     Cloudflare Worker: serwuje dist/ i obsługuje POST /api/zapytanie
+worker/index.js     Cloudflare Worker: serwuje dist/, obsługuje POST /api/zapytanie i /api/voucher
 wrangler.toml       konfiguracja Workera, bindingi ASSETS i SEND_EMAIL
 design-system/      MASTER.md: system designu dla strony
 brandbook/          Brand Book 1.0 (HTML + PDF), moodboard 2×A4, strategia, research, brandbook.config.json
@@ -32,7 +32,7 @@ python3 build.py --preview  # dodatkowo dist-preview/ ze ścieżkami względnymi
 ```
 Wymaga Pythona 3 z Pillow (`pip install pillow`).
 
-Edycja treści: artyści (`ARTISTS`, `GUEST`, `PMU`), prace (`WORKS`: id zdjęcia, artysta, styl, miejsce na ciele, opis), FAQ, kroki procesu i dane studia (`STUDIO`) są na górze `build.py`. Nowe zdjęcie: wrzuć `src/img/<artysta>-<n>-640.webp`, `-1200.webp`, `-1200.jpg` i dopisz wiersz w `WORKS`.
+Edycja treści: artyści (`ARTISTS`, `GUEST`/`GUESTS`, `PMU`), prace (`WORKS`: id zdjęcia, artysta, styl, miejsce na ciele, opis), FAQ, kroki procesu i dane studia (`STUDIO`) są na górze `build.py`. Nowe zdjęcie: wrzuć `src/img/<artysta>-<n>-640.webp`, `-1200.webp`, `-1200.jpg` i dopisz wiersz w `WORKS`.
 
 ## Lokalnie
 ```
@@ -50,7 +50,11 @@ npx wrangler dev          # http://127.0.0.1:8787, maile z formularza zapisują 
 
 Formularz: honeypot + minimalny czas wypełnienia (3 s), walidacja w przeglądarce i w Workerze, do 3 zdjęć (zmniejszane w przeglądarce do 1600 px), odpowiedź „Reply-To” ustawiona na adres klienta, więc w Gmailu wystarczy kliknąć „Odpowiedz”.
 
+## Podstrony
+`/`, `/artysci/`, `/galeria/`, `/goscie/` (guest spoty), `/pmu/` (makijaż permanentny), `/vouchery/` (zamówienie vouchera: osoba obdarowana, kwota, telefon, e-mail, forma elektroniczna/papierowa + adres), `/faq/`. Stary adres `/goscie-i-pmu/` przekierowuje na `/goscie/` (`src/static/_redirects`).
+
 ## Do uzupełnienia przed publikacją
+- [ ] Vouchery: czy telefon i e-mail w formularzu to dane kupującego (tak założono), minimalna kwota, ważność, koszt wysyłki papierowego
 - [ ] Domena: potwierdzić `naszatattooshop.pl` (stała `SITE` w build.py, `MAIL_FROM` w wrangler.toml)
 - [ ] Godziny otwarcia (`STUDIO["hours"]`)
 - [ ] Profil Instagram studia (`STUDIO["instagram"]`)
