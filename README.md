@@ -17,11 +17,13 @@ brandbook/          Brand Book 1.0 (HTML + PDF), moodboard 2×A4, strategia, res
 ## Podstrony
 
 ```
-/                  strona główna (hero, studio, pasek artystów, jak to działa, fragment galerii, goście/PMU, FAQ, formularz)
+/                  strona główna (hero, studio + pas zdjęć, karuzela artystów, fragment galerii, voucher, goście/PMU, formularz)
 /artysci/          wszyscy artyści, każdy w osobnym rozdziale z kolażem prac
 /artysci/<slug>/   profil artysty
 /galeria/          wszystkie prace, mozaika pełnej szerokości, filtry styl / miejsce / artysta
-/goscie-i-pmu/     guest spot (Episode_47) i makijaż permanentny (Kinga OJ)
+/goscie/           guest spoty (Episode_47); stary /goscie-i-pmu/ przekierowuje tu (src/static/_redirects)
+/pmu/              makijaż permanentny (Kinga OJ)
+/vouchery/         zamówienie vouchera z podglądem karty (POST /api/voucher)
 /faq/              pytania w kategoriach, wyszukiwarka, dane FAQPage (JSON-LD)
 ```
 
@@ -49,9 +51,6 @@ npx wrangler dev          # http://127.0.0.1:8787, maile z formularza zapisują 
 6. Po wdrożeniu: Google Search Console (sitemap: `/sitemap.xml`), uzupełnij profil Google Business o link do strony.
 
 Formularz: honeypot + minimalny czas wypełnienia (3 s), walidacja w przeglądarce i w Workerze, do 3 zdjęć (zmniejszane w przeglądarce do 1600 px), odpowiedź „Reply-To” ustawiona na adres klienta, więc w Gmailu wystarczy kliknąć „Odpowiedz”.
-
-## Podstrony
-`/`, `/artysci/`, `/galeria/`, `/goscie/` (guest spoty), `/pmu/` (makijaż permanentny), `/vouchery/` (zamówienie vouchera: osoba obdarowana, kwota, telefon, e-mail, forma elektroniczna/papierowa + adres), `/faq/`. Stary adres `/goscie-i-pmu/` przekierowuje na `/goscie/` (`src/static/_redirects`).
 
 ## Do uzupełnienia przed publikacją
 - [ ] Vouchery: czy telefon i e-mail w formularzu to dane kupującego (tak założono), minimalna kwota, ważność, koszt wysyłki papierowego
