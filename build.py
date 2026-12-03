@@ -476,24 +476,30 @@ def index():
   </div>
 </section>
 
-<section class="also" aria-labelledby="also-h">
-  <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Też u nas</p><h2 id="also-h" class="h2 reveal">Goście i makijaż permanentny</h2></div>
-<div class="split split-home">
-  <a class="split-p" href="/goscie/" data-cursor="view">
-    {pic(fbase("episode-47-3"), "", sizes="(min-width: 820px) 60vw, 100vw")}
-    <span class="eyebrow eyebrow-light">Guest spot</span>
-    <span class="split-name">Episode_47</span>
-    <span class="split-line">Szkicowa kreska, mocna czerń, duże kompozycje.</span>
-    <span class="lnk-arrow split-go">Goście studia {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
-  </a>
-  <a class="split-p split-pmu" href="/pmu/" data-cursor="view">
-    {pic(fbase("kinga-oj-1"), "", sizes="(min-width: 820px) 60vw, 100vw")}
-    <span class="eyebrow eyebrow-light">Makijaż permanentny</span>
-    <span class="split-name">Kinga OJ</span>
-    <span class="split-line">Makijaż permanentny brwi.</span>
-    <span class="lnk-arrow split-go">Zobacz efekty {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
-  </a>
-</div>
+<section class="also also-guest" aria-labelledby="also-g-h">
+  <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Guest spot</p><h2 id="also-g-h" class="h2 reveal">Goście</h2></div>
+  <div class="split split-home split-one">
+    <a class="split-p" href="/goscie/" data-cursor="view">
+      {pic(fbase("episode-47-3"), "", sizes="100vw")}
+      <span class="eyebrow eyebrow-light">Guest spot</span>
+      <span class="split-name">Episode_47</span>
+      <span class="split-line">Szkicowa kreska, mocna czerń, duże kompozycje.</span>
+      <span class="lnk-arrow split-go">Goście studia {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
+    </a>
+  </div>
+</section>
+
+<section class="also also-pmu" aria-labelledby="also-p-h">
+  <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Makijaż permanentny</p><h2 id="also-p-h" class="h2 reveal">PMU</h2></div>
+  <div class="split split-home split-one">
+    <a class="split-p split-pmu" href="/pmu/" data-cursor="view">
+      {pic(fbase("kinga-oj-1"), "", sizes="100vw")}
+      <span class="eyebrow eyebrow-light">Makijaż permanentny</span>
+      <span class="split-name">Kinga OJ</span>
+      <span class="split-line">Makijaż permanentny brwi.</span>
+      <span class="lnk-arrow split-go">Zobacz efekty {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
+    </a>
+  </div>
 </section>
 
 <section class="contact" id="kontakt" aria-labelledby="kontakt-h" data-dark>

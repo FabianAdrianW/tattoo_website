@@ -936,3 +936,9 @@ p{text-wrap:pretty}
 .studio-strip{scroll-padding-inline:var(--pad)}
 @media (min-width:820px){.studio-grid{grid-template-rows:auto;align-items:center}.studio-txt{grid-row:1;padding-top:0}}
 @media (max-width:819px){.cf-dot{width:1.35rem}.cf-dot.is-on{width:2.6rem}.cf-dot::before{left:.2rem;right:.2rem}}
+/* strona główna: Goście i PMU jako dwie osobne sekcje */
+.also-guest{padding-bottom:clamp(2.5rem,5vw,4rem)}
+.also-pmu{padding-top:clamp(2.5rem,5vw,4rem)}
+@media (min-width:820px){.split-one{min-height:62svh}}
+@media (min-width:820px) and (hover:hover){.split-one:hover .split-p{flex-grow:1}}
+.also-guest .split-p>picture img{object-position:50% 22%}
