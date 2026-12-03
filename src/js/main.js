@@ -89,14 +89,14 @@ if (menu && openBtn) {
     requestAnimationFrame(() => menu.classList.add("is-open"));
     setTimeout(() => { if (menu.classList.contains("is-open")) menu.classList.add("is-done"); }, reduce ? 0 : 820);
     openBtn.setAttribute("aria-expanded", "true");
-    d.body.style.overflow = "hidden";
+    root.classList.add("menu-lock");
     setTimeout(() => $(".menu-close", menu).focus(), 50);
   };
   const close = (refocus = true) => {
     menu.classList.remove("is-done"); void menu.offsetWidth;
     menu.classList.remove("is-open");
     openBtn.setAttribute("aria-expanded", "false");
-    d.body.style.overflow = "";
+    root.classList.remove("menu-lock");
     setTimeout(() => { if (!menu.classList.contains("is-open")) menu.hidden = true; }, reduce ? 0 : 750);
     if (refocus && lastFocus) lastFocus.focus();
   };

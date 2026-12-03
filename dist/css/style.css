@@ -942,3 +942,9 @@ p{text-wrap:pretty}
 @media (min-width:820px){.split-one{min-height:62svh}}
 @media (min-width:820px) and (hover:hover){.split-one:hover .split-p{flex-grow:1}}
 .also-guest .split-p>picture img{object-position:50% 22%}
+/* menu: jeden suwak (blokada strony), pozycje zawsze mieszczą się w ekranie */
+html.menu-lock{overflow:hidden;background:#0A0B0A}
+.menu-in{scrollbar-width:none;overscroll-behavior:contain}
+.menu-in::-webkit-scrollbar{display:none}
+.menu-nav a{font-size:min(clamp(2rem,1rem + 2.6vw,3.5rem),6.4svh)}
+.menu-nav ol{gap:min(.5rem,1svh)}
