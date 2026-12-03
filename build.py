@@ -283,9 +283,17 @@ def footer():
       <a class="btn btn-sun" href="/#kontakt" data-magnetic><span>Opisz swój pomysł</span>{icon("arrow")}</a>
     </div>
     <div class="ftr-cols">
-      <div><h2 class="ftr-h">Studio</h2><p>{S['street']}<br>{S['postal']} {S['city']}</p><p><a class="lnk" href="{S['maps']}" rel="noopener" target="_blank">Otwórz w Mapach Google{icon("arrow-ur","i i-s")}</a></p><p class="muted-l">{S['hours']}</p></div>
-      <div><h2 class="ftr-h">Kontakt</h2><p><a class="lnk" href="tel:{S['phone_href']}">{S['phone']}</a><br><a class="lnk wrap" href="mailto:{S['email']}">{S['email']}</a><br><a class="lnk" href="{igurl(S['ig'])}" target="_blank" rel="noopener">Instagram @{S['ig']}</a></p><p class="muted-l">Najszybciej odpowiadamy na wiadomości z formularza.</p></div>
-      <div><h2 class="ftr-h">Na skróty</h2><ul class="ftr-list"><li><a class="lnk" href="/artysci/">Artyści</a></li><li><a class="lnk" href="/galeria/">Galeria</a></li><li><a class="lnk" href="/goscie/">Goście</a></li><li><a class="lnk" href="/pmu/">PMU</a></li><li><a class="lnk" href="/vouchery/">Vouchery</a></li><li><a class="lnk" href="/faq/">FAQ</a></li><li><a class="lnk" href="/polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
+      <div class="ftr-c ftr-c-contact"><h2 class="ftr-h">Kontakt</h2>
+        <ul class="ftr-ct">
+          <li><a href="tel:{S['phone_href']}" aria-label="Zadzwoń: {S['phone']}"><span class="ftr-ic">{icon("phone")}</span><span class="ftr-ct-t">{S['phone']}</span></a></li>
+          <li><a href="mailto:{S['email']}" aria-label="Napisz: {S['email']}"><span class="ftr-ic">{icon("mail")}</span><span class="ftr-ct-t wrap">{S['email']}</span></a></li>
+          <li><a href="{igurl(S['ig'])}" target="_blank" rel="noopener" aria-label="Instagram @{S['ig']}"><span class="ftr-ic">{icon("ig")}</span><span class="ftr-ct-t">@{S['ig']}</span></a></li>
+        </ul></div>
+      <div class="ftr-c"><h2 class="ftr-h">Studio</h2>
+        <a class="ftr-addr lnk" href="{S['maps']}" rel="noopener" target="_blank">{icon("pin","i i-s")}<span>{S['street']}, {S['postal']} {S['city']}</span>{icon("arrow-ur","i i-s")}</a>
+        <p class="ftr-hours">{icon("clock","i i-s")}<span>{S['hours']}</span></p></div>
+      <div class="ftr-c ftr-nav"><h2 class="ftr-h">Na skróty</h2><ul class="ftr-list"><li><a class="lnk" href="/artysci/">Artyści</a></li><li><a class="lnk" href="/galeria/">Galeria</a></li><li><a class="lnk" href="/goscie/">Goście</a></li><li><a class="lnk" href="/pmu/">PMU</a></li><li><a class="lnk" href="/vouchery/">Vouchery</a></li><li><a class="lnk" href="/faq/">FAQ</a></li><li><a class="lnk" href="/polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
+      <ul class="ftr-mini"><li><a class="lnk" href="/faq/">FAQ</a></li><li><a class="lnk" href="/vouchery/">Vouchery</a></li><li><a class="lnk" href="/polityka-prywatnosci/">Polityka prywatności</a></li></ul>
     </div>
   </div>
   <p class="ftr-word" aria-hidden="true"><span>nasza</span><img src="/img/logo-nasza.svg" alt="" width="200" height="200" data-spin></p>
@@ -667,24 +675,25 @@ def gallery_page():
 # ---------------------------------------------------------------- /goscie/ i /pmu/
 GUESTS = [GUEST]
 
-def sub_hero(eyebrow, title, hid):
-    return (f'<section class="sub-hero" data-dark aria-labelledby="{hid}"><div class="wrap-x">'
-            f'<p class="eyebrow eyebrow-light"><span class="dot"></span>{eyebrow}</p>'
-            f'<h1 class="cp-h sub-h" id="{hid}">{title}</h1></div></section>')
+def person_hero(cover, alt, eyebrow, name, hid, full="", h="h2", pos="50% 30%", first=True, pos_d=None):
+    fl = f'<p class="ph-full">{E(full)}</p>' if full and full != name else ""
+    return (f'<section class="ph" data-dark aria-labelledby="{hid}" style="--ph-pos:{pos};--ph-pos-d:{pos_d or pos}">'
+            f'<div class="ph-media">{pic(fbase(cover), alt, sizes="100vw", eager=True if first else False)}</div>'
+            f'<div class="ph-cap wrap-x"><p class="eyebrow eyebrow-light"><span class="dot"></span>{eyebrow}</p>'
+            f'<{h} class="ph-name" id="{hid}">{E(name)}</{h}>{fl}</div></section>')
 
 def guests_page():
     secs = ""
-    for g in GUESTS:
-        gw = "".join(work_card(w) for w in works_of(g["slug"]))
+    for k, g in enumerate(GUESTS):
+        cover = g.get("cover") or works_of(g["slug"])[0][0]
+        gw = "".join(work_card(w) for w in works_of(g["slug"]) if w[0] != cover)
         gchips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in g["styles"])
-        secs += f"""
-<section class="gp gp-guest" id="{g["slug"]}" data-lb-group aria-labelledby="g-{g["slug"]}" data-dark>
+        secs += person_hero(cover, f'Praca: {g["name"]}', "Guest spot", g["name"], f'g-{g["slug"]}', g["full"],
+                            h="h2", pos=g.get("cover_pos", "50% 22%"), first=k == 0) + f"""
+<section class="gp gp-guest gp-after" id="{g["slug"]}" data-lb-group aria-label="{E(g["name"])}: opis i prace" data-dark>
   <div class="gp-in wrap-x">
     <div class="gp-txt">
-      <p class="eyebrow eyebrow-light"><span class="dot"></span>Guest spot</p>
-      <h2 class="gp-name" id="g-{g["slug"]}">{E(g["name"])}</h2>
-      <p class="gp-full">{E(g["full"])}</p>
-      <p class="gp-bio">{E(g["bio"])}</p>
+      <p class="gp-bio gp-bio-1">{E(g["bio"])}</p>
       <ul class="chips">{gchips}</ul>
       <a class="ig-pill" href="{igurl(g["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(g["ig"])}</a>
       <div class="ch-btns">
@@ -698,7 +707,7 @@ def guests_page():
     h = head("Guest spot: artyści gościnni | NASZA Tattoo Shop Wrocław",
              "Artyści gościnni w studiu NASZA Tattoo Shop we Wrocławiu. Zobacz prace i zapytaj o wolny termin guest spotu.",
              "/goscie/")
-    main = sub_hero("nasza / guest spot", "Goście", "gs-h") + secs + """
+    main = '<h1 class="sr">Goście studia: guest spot</h1>' + secs + """
 <section class="cp-more">
   <a class="cp-more-a" href="/artysci/" data-cursor="view">
     <span class="eyebrow">Na stałe u nas</span>
@@ -712,18 +721,15 @@ def pmu_page():
     p = PMU
     pw = "".join(
         f'<li class="work"><button class="work-btn" type="button" data-lb-open data-full="/img/{fbase(i)}-1200.webp" data-cap="{E(t)}" data-cursor="view">{pic(fbase(i), t, sizes="(min-width: 820px) 45vw, 100vw")}</button></li>'
-        for i, t in PMU_WORKS)
+        for i, t in PMU_WORKS[1:])
     h = head("Makijaż permanentny brwi Wrocław | NASZA Tattoo Shop",
              "Makijaż permanentny brwi w studiu NASZA Tattoo Shop we Wrocławiu. Zobacz efekty przed i po, zapytaj o wolny termin.",
              "/pmu/")
-    main = sub_hero("nasza / makijaż permanentny", "PMU", "pm-h") + f"""
-<section class="gp gp-pmu" id="{p["slug"]}" aria-labelledby="pmu-h">
+    main = person_hero(PMU_WORKS[0][0], PMU_WORKS[0][1], "Makijaż permanentny", p["name"], "pmu-h", h="h1", pos="50% 40%", pos_d="50% 74%") + f"""
+<section class="gp gp-pmu gp-after" id="{p["slug"]}" data-lb-group aria-label="{E(p["name"])}: opis i efekty">
   <div class="gp-in wrap-x">
     <div class="gp-txt">
-      <p class="eyebrow"><span class="dot"></span>Makijaż permanentny</p>
-      <h2 class="gp-name" id="pmu-h">{E(p["name"])}</h2>
-      <p class="gp-bio">{E(p["bio"])}</p>
-      <p class="gp-dates"><b>Zakres usług i ceny:</b> [DO UZUPEŁNIENIA]</p>
+      <p class="gp-bio gp-bio-1">{E(p["bio"])}</p>
       <div class="ch-btns">
         <a class="btn btn-dark" href="/?artysta={p["slug"]}#kontakt" data-magnetic><span>Zapytaj o makijaż permanentny</span>{icon("arrow")}</a>
       </div>
