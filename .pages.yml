@@ -1,0 +1,261 @@
+# Panel treści NASZA Tattoo Shop (Pages CMS, https://app.pagescms.org)
+# Wygląd i układ strony są w kodzie (build.py, src/). Panel zmienia tylko content/*.json i content/media/.
+# Po zapisaniu w panelu Cloudflare przebudowuje stronę sam (1–2 min).
+
+media:
+- name: zdjecia
+  label: Zdjęcia
+  input: content/media
+  output: /media
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+settings:
+  commit: {identity: user}
+content:
+- name: artysci
+  label: Artyści
+  type: file
+  path: content/artysci.json
+  format: json
+  fields:
+  - name: artists
+    label: Artyści (kolejność jak na stronie, przeciągnij, żeby zmienić)
+    type: object
+    list:
+      collapsible: {collapsed: true, summary: '{name}'}
+    fields:
+    - {name: name, label: Pseudonim, type: string, required: true, description: 'Tak, jak ma się wyświetlać na stronie. Z niego powstaje adres profilu.'}
+    - {name: full_name, label: Imię i nazwisko, type: string, description: 'Opcjonalnie. Jeśli takie samo jak pseudonim, nie wyświetla się drugi raz.'}
+    - {name: instagram, label: Instagram, type: string, description: 'Sama nazwa profilu, np. cadi_tattoo (może być też link).'}
+    - {name: hidden, label: Ukryj na stronie, type: boolean, default: false}
+    - name: styles
+      label: Style (do filtrów)
+      type: select
+      options:
+        multiple: true
+        values:
+        - {value: fineline, label: Fineline i mikrorealizm}
+        - {value: kolor, label: Kolor}
+        - {value: blackwork, label: Blackwork i dark art}
+        - {value: dotwork, label: Dotwork i rycina}
+        - {value: japan, label: Japońskie i irezumi}
+        - {value: oldschool, label: Old school}
+    - {name: tags, label: Krótko (pod imieniem), type: string, description: Np. fineline · mikrorealizm · freehand}
+    - {name: bio, label: Opis, type: text, description: '60–80 słów. Co robi, z czego czerpie, na co stawia.'}
+    - {name: specialty, label: Specjalizacja, type: string}
+    - name: works
+      label: Prace
+      type: object
+      list:
+        collapsible: {collapsed: true, summary: '{alt}'}
+      fields:
+      - name: image
+        label: Zdjęcie
+        type: image
+        required: true
+        options: {path: content/media/prace}
+      - name: style
+        label: Styl
+        type: select
+        required: true
+        options:
+          values:
+          - {value: fineline, label: Fineline i mikrorealizm}
+          - {value: kolor, label: Kolor}
+          - {value: blackwork, label: Blackwork i dark art}
+          - {value: dotwork, label: Dotwork i rycina}
+          - {value: japan, label: Japońskie i irezumi}
+          - {value: oldschool, label: Old school}
+      - name: spot
+        label: Miejsce na ciele
+        type: select
+        required: true
+        options:
+          values:
+          - {value: reka, label: Ręka}
+          - {value: noga, label: Noga}
+          - {value: plecy, label: Plecy}
+          - {value: klatka, label: Klatka i obojczyk}
+          - {value: tulow, label: Tułów i biodro}
+          - {value: dlon, label: Dłoń}
+      - {name: alt, label: Co jest na zdjęciu, type: string, description: 'Jedno zdanie, np. „Lilia w czarno-białym mikrorealizmie na biodrze”. Wyświetla się w podglądzie i pomaga w Google.'}
+- name: goscie
+  label: Goście
+  type: file
+  path: content/goscie.json
+  format: json
+  fields:
+  - name: guests
+    label: Goście (pierwszy z listy jest na stronie głównej)
+    type: object
+    list:
+      collapsible: {collapsed: true, summary: '{name}'}
+    fields:
+    - {name: name, label: Pseudonim, type: string, required: true}
+    - {name: full_name, label: Imię i nazwisko, type: string}
+    - {name: term, label: Termin guest spotu, type: string, description: 'Np. 12–15 marca 2027. Zostaw puste, jeśli nieznany.'}
+    - {name: instagram, label: Instagram, type: string}
+    - {name: hidden, label: Ukryj na stronie, type: boolean, default: false}
+    - name: styles
+      label: Style
+      type: select
+      options:
+        multiple: true
+        values:
+        - {value: fineline, label: Fineline i mikrorealizm}
+        - {value: kolor, label: Kolor}
+        - {value: blackwork, label: Blackwork i dark art}
+        - {value: dotwork, label: Dotwork i rycina}
+        - {value: japan, label: Japońskie i irezumi}
+        - {value: oldschool, label: Old school}
+    - {name: tags, label: Krótko (pod imieniem), type: string}
+    - {name: home_line, label: Zdanie na stronie głównej, type: string}
+    - name: home_image
+      label: Zdjęcie na stronie głównej
+      type: image
+      description: Opcjonalnie. Domyślnie pierwsza praca.
+      options: {path: content/media/prace}
+    - {name: bio, label: Opis, type: text}
+    - {name: specialty, label: Specjalizacja, type: string}
+    - name: works
+      label: Prace (pierwsza to duże zdjęcie na górze)
+      type: object
+      list:
+        collapsible: {collapsed: true, summary: '{alt}'}
+      fields:
+      - name: image
+        label: Zdjęcie
+        type: image
+        required: true
+        options: {path: content/media/prace}
+      - name: style
+        label: Styl
+        type: select
+        required: true
+        options:
+          values:
+          - {value: fineline, label: Fineline i mikrorealizm}
+          - {value: kolor, label: Kolor}
+          - {value: blackwork, label: Blackwork i dark art}
+          - {value: dotwork, label: Dotwork i rycina}
+          - {value: japan, label: Japońskie i irezumi}
+          - {value: oldschool, label: Old school}
+      - name: spot
+        label: Miejsce na ciele
+        type: select
+        required: true
+        options:
+          values:
+          - {value: reka, label: Ręka}
+          - {value: noga, label: Noga}
+          - {value: plecy, label: Plecy}
+          - {value: klatka, label: Klatka i obojczyk}
+          - {value: tulow, label: Tułów i biodro}
+          - {value: dlon, label: Dłoń}
+      - {name: alt, label: Co jest na zdjęciu, type: string, description: 'Jedno zdanie, np. „Lilia w czarno-białym mikrorealizmie na biodrze”. Wyświetla się w podglądzie i pomaga w Google.'}
+- name: pmu
+  label: PMU
+  type: file
+  path: content/pmu.json
+  format: json
+  fields:
+  - {name: name, label: Imię / pseudonim, type: string, required: true}
+  - {name: full_name, label: Imię i nazwisko, type: string}
+  - {name: instagram, label: Instagram, type: string}
+  - {name: tags, label: Krótko, type: string, description: Np. makijaż permanentny brwi}
+  - {name: bio, label: Opis i zakres usług, type: text}
+  - {name: specialty, label: Specjalizacja, type: string}
+  - name: works
+    label: Efekty (pierwsze to duże zdjęcie na górze)
+    type: object
+    list:
+      collapsible: {collapsed: true, summary: '{alt}'}
+    fields:
+    - name: image
+      label: Zdjęcie
+      type: image
+      required: true
+      options: {path: content/media/prace}
+    - {name: alt, label: Co jest na zdjęciu, type: string}
+- name: strona-glowna
+  label: Strona główna
+  type: file
+  path: content/strona-glowna.json
+  format: json
+  fields:
+  - name: hero
+    label: Pokaz zdjęć na górze strony
+    type: object
+    list:
+      min: 1
+      collapsible: {collapsed: true, summary: '{alt}'}
+    fields:
+    - name: image
+      label: Zdjęcie (poziome)
+      type: image
+      required: true
+      options: {path: content/media/studio}
+    - {name: alt, label: Co jest na zdjęciu, type: string}
+  - name: strip
+    label: Pas zdjęć studia
+    type: object
+    list:
+      collapsible: {collapsed: true, summary: '{alt}'}
+    fields:
+    - name: image
+      label: Zdjęcie (poziome)
+      type: image
+      required: true
+      options: {path: content/media/studio}
+    - {name: alt, label: Co jest na zdjęciu, type: string}
+  - name: gallery
+    label: Prace na stronie głównej
+    description: Wybierz z prac dodanych u artystów. Kolejność jak na liście, najlepiej 10.
+    type: image
+    options:
+      path: content/media/prace
+      multiple: {max: 14}
+      unique: true
+- name: faq
+  label: FAQ
+  type: file
+  path: content/faq.json
+  format: json
+  fields:
+  - name: items
+    label: Pytania
+    type: object
+    list:
+      collapsible: {collapsed: true, summary: '{q}'}
+    fields:
+    - name: group
+      label: Kategoria
+      type: select
+      required: true
+      options:
+        values:
+        - {value: umawianie, label: Umawianie}
+        - {value: cena, label: Cena i płatność}
+        - {value: sesja, label: Sesja}
+        - {value: po-sesji, label: Po sesji}
+    - {name: q, label: Pytanie, type: string, required: true}
+    - {name: a, label: Odpowiedź, type: text, required: true}
+- name: studio
+  label: Dane studia
+  type: file
+  path: content/studio.json
+  format: json
+  fields:
+  - {name: hours, label: Godziny otwarcia, type: string, description: 'Np. pon–pt 11–19, sob 11–15'}
+  - {name: phone, label: Telefon, type: string, required: true}
+  - {name: email, label: E-mail, type: string, required: true}
+  - {name: ig, label: Instagram studia, type: string}
+  - {name: street, label: Ulica, type: string, required: true}
+  - {name: postal, label: Kod pocztowy, type: string, required: true}
+  - {name: city, label: Miasto, type: string, required: true}
+  - {name: name, label: Nazwa studia, type: string, readonly: true}
+  - {name: company, label: Firma, type: string}
+  - {name: nip, label: NIP, type: string}
+  - {name: regon, label: REGON, type: string}
+  - {name: krs, label: KRS, type: string}
+  - {name: bdo, label: BDO, type: string}

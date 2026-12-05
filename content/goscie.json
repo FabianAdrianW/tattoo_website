@@ -1,0 +1,38 @@
+{
+  "guests": [
+    {
+      "name": "Episode_47",
+      "full_name": "Michał Bryniarski",
+      "instagram": "__episode47",
+      "styles": [
+        "blackwork"
+      ],
+      "tags": "ilustracja · szkic · blackwork",
+      "bio": "Autorskie tatuaże szkicową, rycinową kreską. Motywy z natury, fantasy i popkultury w mrocznym, graficznym wydaniu. Duże kompozycje na rękach i nogach, mocna czerń i kontrast.",
+      "specialty": "tatuaż ilustracyjny i szkicowy, blackwork, botanika i zwierzęta, fantasy / dark, duże kompozycje",
+      "works": [
+        {
+          "image": "/media/prace/ep47-1.jpg",
+          "style": "blackwork",
+          "spot": "tulow",
+          "alt": "Graficzna postać z mackami na boku"
+        },
+        {
+          "image": "/media/prace/ep47-2.jpg",
+          "style": "blackwork",
+          "spot": "reka",
+          "alt": "Surrealistyczny motyw w czerni na przedramieniu"
+        },
+        {
+          "image": "/media/prace/ep47-3.jpg",
+          "style": "blackwork",
+          "spot": "reka",
+          "alt": "Popiersie w szkicowej kresce na ramieniu"
+        }
+      ],
+      "term": "",
+      "home_line": "Szkicowa kreska, mocna czerń, duże kompozycje.",
+      "home_image": "/media/prace/ep47-3.jpg"
+    }
+  ]
+}

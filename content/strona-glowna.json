@@ -1,0 +1,74 @@
+{
+  "hero": [
+    {
+      "image": "/media/studio/studio-flash.jpg",
+      "alt": "Ściana flashy w pracowni"
+    },
+    {
+      "image": "/media/studio/studio-room.jpg",
+      "alt": "Sesja przy oknie"
+    },
+    {
+      "image": "/media/studio/studio-corner.jpg",
+      "alt": "Narożnik z grafikami i lustrem"
+    },
+    {
+      "image": "/media/studio/studio-room-3.jpg",
+      "alt": "Przygotowanie stanowiska"
+    }
+  ],
+  "strip": [
+    {
+      "image": "/media/studio/studio-window.jpg",
+      "alt": "Okno z zieloną zasłoną i ściana flashy w słońcu"
+    },
+    {
+      "image": "/media/studio/studio-room-2.jpg",
+      "alt": "Sala z wachlarzem na ścianie i stanowiskiem przy oknie"
+    },
+    {
+      "image": "/media/studio/studio-sketch.jpg",
+      "alt": "Tatuator rysuje wzór markerem na ramieniu klienta"
+    },
+    {
+      "image": "/media/studio/studio-session.jpg",
+      "alt": "Tatuatorka przy pracy nad napisem na plecach klientki"
+    },
+    {
+      "image": "/media/studio/studio-corner.jpg",
+      "alt": "Narożnik z grafikami, lustrem i zieloną lamperią"
+    },
+    {
+      "image": "/media/studio/studio-light.jpg",
+      "alt": "Stanowisko z lampą przy zielonej ścianie"
+    },
+    {
+      "image": "/media/studio/studio-curiosity.jpg",
+      "alt": "Ściana z ramkami, porcelaną i wachlarzem"
+    },
+    {
+      "image": "/media/studio/studio-work.jpg",
+      "alt": "Tatuator przy pracy nad ramieniem klientki"
+    },
+    {
+      "image": "/media/studio/studio-session-2.jpg",
+      "alt": "Sesja przy ścianie pełnej kolorowych flashy"
+    },
+    {
+      "image": "/media/studio/studio-merch.jpg",
+      "alt": "Naklejki i breloki z logo studia na drewnianej desce"
+    }
+  ],
+  "gallery": [
+    "/media/prace/horo-1.jpg",
+    "/media/prace/zlasu-1.jpg",
+    "/media/prace/sliwka-2.jpg",
+    "/media/prace/alex-3.jpg",
+    "/media/prace/kita-1.jpg",
+    "/media/prace/sidyk-1.jpg",
+    "/media/prace/cadi-1.jpg",
+    "/media/prace/nessie-2.jpg",
+    "/media/prace/ep47-3.jpg",
+    "/media/prace/kita-3.jpg"
+  ]
+}

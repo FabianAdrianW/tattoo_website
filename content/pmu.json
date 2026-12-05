@@ -1,0 +1,18 @@
+{
+  "name": "Kinga OJ",
+  "full_name": "Kinga OJ",
+  "instagram": "",
+  "tags": "makijaż permanentny brwi",
+  "bio": "[DO UZUPEŁNIENIA: opis Kingi OJ i zakres usług PMU]",
+  "specialty": "makijaż permanentny",
+  "works": [
+    {
+      "image": "/media/prace/kinga-1.jpg",
+      "alt": "Brwi przed i po makijażu permanentnym"
+    },
+    {
+      "image": "/media/prace/kinga-2.jpg",
+      "alt": "Brwi przed i po zabiegu, metoda włoskowa"
+    }
+  ]
+}

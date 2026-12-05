@@ -1,0 +1,308 @@
+{
+  "artists": [
+    {
+      "name": "Cadi",
+      "full_name": "Klaudia Kindrat",
+      "instagram": "cadi_tattoo",
+      "styles": [
+        "fineline",
+        "blackwork"
+      ],
+      "tags": "fineline · mikrorealizm · freehand",
+      "bio": "Specjalizuje się w delikatnym fineline i czarno-białym mikrorealizmie. Tworzy autorskie projekty i prace metodą freehand. W jej portfolio dominują płynne kompozycje inspirowane naturą. Stawia na miękkie cieniowanie i dopasowanie wzoru do anatomii, dzięki czemu tatuaże wyglądają lekko.",
+      "specialty": "fine line, mikrorealizm, black & grey, autorskie projekty, freehand, motywy botaniczne i zwierzęce",
+      "works": [
+        {
+          "image": "/media/prace/cadi-1.jpg",
+          "style": "fineline",
+          "spot": "tulow",
+          "alt": "Lilia w czarno-białym mikrorealizmie na biodrze"
+        },
+        {
+          "image": "/media/prace/cadi-2.jpg",
+          "style": "blackwork",
+          "spot": "plecy",
+          "alt": "Ornamentalny blackwork na całych plecach"
+        },
+        {
+          "image": "/media/prace/cadi-3.jpg",
+          "style": "blackwork",
+          "spot": "plecy",
+          "alt": "Ten sam ornament na plecach w plenerze"
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Śliwka",
+      "full_name": "Martyna Śliwka",
+      "instagram": "sliwka.tattoo",
+      "styles": [
+        "fineline"
+      ],
+      "tags": "mikrorealizm · cienka linia · black & grey",
+      "bio": "Robi delikatny, czarno-biały mikrorealizm i cienką kreskę. Najdrobniejszy szczegół ma u niej swoje miejsce. Prace wyróżnia miękkie cieniowanie i lekkość: na skórze wyglądają jak precyzyjne, miniaturowe szkice.",
+      "specialty": "mikrorealizm, fineline, black & grey",
+      "works": [
+        {
+          "image": "/media/prace/sliwka-1.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Miniaturowy koń trojański w mikrorealizmie"
+        },
+        {
+          "image": "/media/prace/sliwka-2.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Pszczoła w czarno-białym mikrorealizmie"
+        },
+        {
+          "image": "/media/prace/sliwka-3.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Pęknięty miecz w cienkiej linii na przedramieniu"
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Z Lasu",
+      "full_name": "Adam",
+      "instagram": "z_lasu_tattoo",
+      "styles": [
+        "kolor",
+        "fineline"
+      ],
+      "tags": "mikrorealizm · kolor · natura",
+      "bio": "Adam robi delikatny, ilustracyjny mikrorealizm z wyczuciem detalu i koloru. Motywy wzięte prosto z natury mieszają się u niego z odniesieniami do malarstwa, muzyki i popkultury. Pracuje lekką kreską, bez ciężkich konturów.",
+      "specialty": "mikrorealizm, tatuaż ilustracyjny, motywy botaniczne i przyrodnicze, kolor, delikatna kreska",
+      "works": [
+        {
+          "image": "/media/prace/zlasu-1.jpg",
+          "style": "kolor",
+          "spot": "noga",
+          "alt": "Kolorowy bukiet polnych kwiatów z trzmielem na łydce"
+        },
+        {
+          "image": "/media/prace/zlasu-2.jpg",
+          "style": "kolor",
+          "spot": "reka",
+          "alt": "Kolorowa butelka z płomieniem na ramieniu"
+        },
+        {
+          "image": "/media/prace/zlasu-3.jpg",
+          "style": "kolor",
+          "spot": "reka",
+          "alt": "Stos książek ze świecą i filiżanką w kolorze"
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "name": "USMY",
+      "full_name": "USMY",
+      "instagram": "usmyvuitton",
+      "styles": [
+        "oldschool",
+        "japan"
+      ],
+      "tags": "old school · motywy japońskie · rękawy",
+      "bio": "Robi wyraziste tatuaże w klasycznym duchu old schoolu oraz motywy z japońskiej tradycji i popkultury. Dobrze czuje się w małych projektach i w dużych, spójnych formach. Rękawy i rozbudowane kompozycje na tułowiu i plecach to jego specjalność.",
+      "specialty": "traditional / old school, motywy japońskie, duże formy",
+      "works": [],
+      "hidden": false
+    },
+    {
+      "name": "Nessie",
+      "full_name": "Nessie",
+      "instagram": "nessie.ttts",
+      "styles": [
+        "oldschool",
+        "blackwork",
+        "dotwork"
+      ],
+      "tags": "old school · blackwork · duże formy",
+      "bio": "Łączy tradycyjny old school z odważnym blackworkiem i motywami organicznymi oraz graficznymi. Robi wyraziste kompozycje i duże formy, a czasem nieszablonowe, kolorowe akcenty. Stawia na swobodny klimat i bezpieczną, otwartą atmosferę podczas sesji.",
+      "specialty": "traditional old school, blackwork, motywy organiczne i graficzne, duże formy, kolorowe akcenty",
+      "works": [
+        {
+          "image": "/media/prace/nessie-1.jpg",
+          "style": "dotwork",
+          "spot": "reka",
+          "alt": "Mandala w dotworku z odciskiem łapy"
+        },
+        {
+          "image": "/media/prace/nessie-2.jpg",
+          "style": "oldschool",
+          "spot": "reka",
+          "alt": "Kolorowe słońce z chmurami i napisem"
+        },
+        {
+          "image": "/media/prace/nessie-3.jpg",
+          "style": "blackwork",
+          "spot": "reka",
+          "alt": "Jednolity blackout na przedramieniu"
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Alex Watala",
+      "full_name": "Alex Watala",
+      "instagram": "alexwatala89",
+      "styles": [
+        "blackwork"
+      ],
+      "tags": "blackwork · dark art · surrealizm",
+      "bio": "Robi mroczne, ekspresyjne tatuaże w estetyce blackworku i grafiki. Mocna czerń spotyka się u niej ze szkicową kreską. Dominują kontrasty, surrealistyczne portrety, motywy fantasy i detale inspirowane sztuką oraz naturą.",
+      "specialty": "blackwork, tatuaż graficzny i szkicowy, dark art, realizm surrealistyczny, fantasy i gothic",
+      "works": [
+        {
+          "image": "/media/prace/alex-1.jpg",
+          "style": "blackwork",
+          "spot": "reka",
+          "alt": "Motyl z twarzą w skrzydłach na przedramieniu"
+        },
+        {
+          "image": "/media/prace/alex-2.jpg",
+          "style": "blackwork",
+          "spot": "noga",
+          "alt": "Chrząszcz i kolczasta kula w blackworku"
+        },
+        {
+          "image": "/media/prace/alex-3.jpg",
+          "style": "blackwork",
+          "spot": "reka",
+          "alt": "Mroczne kwiaty płynące przez bark i ramię"
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Horo Sho",
+      "full_name": "Horo Sho",
+      "instagram": "horo.sho1",
+      "styles": [
+        "japan"
+      ],
+      "tags": "irezumi · duże kompozycje",
+      "bio": "Specjalizuje się w tradycyjnym tatuażu japońskim (irezumi). Tworzy duże kompozycje dopasowane do anatomii: smoki, maski hannya, chryzantemy, piwonie i liście klonu na tle fal i chmur. Stawia na wyrazistą linię, tradycyjne cieniowanie i głęboki kolor.",
+      "specialty": "Japanese traditional, irezumi, rękawy, nogawki, kompozycje na klatce",
+      "works": [
+        {
+          "image": "/media/prace/horo-1.jpg",
+          "style": "japan",
+          "spot": "reka",
+          "alt": "Rękaw irezumi ze smokiem, falami i kwiatami wiśni"
+        },
+        {
+          "image": "/media/prace/horo-2.jpg",
+          "style": "japan",
+          "spot": "klatka",
+          "alt": "Rękaw z maską hannya i kontur drugiego rękawa"
+        },
+        {
+          "image": "/media/prace/horo-3.jpg",
+          "style": "japan",
+          "spot": "klatka",
+          "alt": "Dwa rękawy irezumi i klatka piersiowa"
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Kita",
+      "full_name": "Kita",
+      "instagram": "_kitattoo_",
+      "styles": [
+        "dotwork",
+        "blackwork"
+      ],
+      "tags": "dark art · rycina · dotwork",
+      "bio": "Łączy dark art i estetykę ryciny z precyzyjnym dotworkiem, czerpiąc z natury i mitologii. W jej pracach pojawiają się zwierzęta, czaszki, kwiaty i baśniowo-mroczne motywy. Stawia na detal, fakturę i kontrast, a wzór układa się naturalnie na ciele.",
+      "specialty": "natura, mitologia, dotwork, rycina",
+      "works": [
+        {
+          "image": "/media/prace/kita-1.jpg",
+          "style": "dotwork",
+          "spot": "reka",
+          "alt": "Czaszka kota w dotworku na ramieniu"
+        },
+        {
+          "image": "/media/prace/kita-2.jpg",
+          "style": "dotwork",
+          "spot": "reka",
+          "alt": "Czaszka przebita strzałami w stylu ryciny"
+        },
+        {
+          "image": "/media/prace/kita-3.jpg",
+          "style": "dotwork",
+          "spot": "klatka",
+          "alt": "Ptaki i borówki na obojczykach"
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Si_dyk",
+      "full_name": "Dawid Sidyk",
+      "instagram": "si_dyk",
+      "styles": [
+        "fineline",
+        "dotwork",
+        "blackwork"
+      ],
+      "tags": "mikrorealizm · dotwork · portrety",
+      "bio": "Łączy mikrorealizm i dotwork z wyrazistą, często mroczniejszą estetyką. Robi dynamiczne kompozycje i detale z pogranicza sztuki dawnej oraz abstrakcji: portrety, zwierzęta, liternictwo. Stawia na kontrast i głębię, a projekty dopasowuje do anatomii.",
+      "specialty": "mikrorealizm, dotwork, motywy zwierzęce i portretowe, liternictwo",
+      "works": [
+        {
+          "image": "/media/prace/sidyk-1.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Sarna w celowniku z gotyckim ornamentem"
+        },
+        {
+          "image": "/media/prace/sidyk-2.jpg",
+          "style": "blackwork",
+          "spot": "noga",
+          "alt": "Szkielet w kapeluszu z kosą na udzie"
+        },
+        {
+          "image": "/media/prace/sidyk-3.jpg",
+          "style": "blackwork",
+          "spot": "tulow",
+          "alt": "Biegnący pies rozmyty w czerni na biodrze"
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "name": "Marchewa",
+      "full_name": "Marchewa",
+      "instagram": "",
+      "styles": [
+        "blackwork",
+        "fineline"
+      ],
+      "tags": "[DO UZUPEŁNIENIA: style]",
+      "bio": "[DO UZUPEŁNIENIA: opis Marchewy, 60–80 słów: co robi, z czego czerpie, na co stawia]",
+      "specialty": "[DO UZUPEŁNIENIA]",
+      "works": [
+        {
+          "image": "/media/prace/marchewa-1.jpg",
+          "style": "blackwork",
+          "spot": "reka",
+          "alt": "Gotycki ornament na barku i ramieniu"
+        },
+        {
+          "image": "/media/prace/marchewa-2.jpg",
+          "style": "fineline",
+          "spot": "dlon",
+          "alt": "Drobne róże i gałązki na palcach"
+        }
+      ],
+      "hidden": false
+    }
+  ]
+}

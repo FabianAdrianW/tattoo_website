@@ -2,7 +2,9 @@
 
 ## Struktura
 ```
-build.py            generator: dane artystów, prac, FAQ i szablony stron -> dist/
+build.py            generator: czyta content/, obrabia zdjęcia, szablony stron -> dist/
+content/            treści edytowane w panelu (JSON) + media/ ze zdjęciami
+.pages.yml          konfiguracja panelu Pages CMS
 src/css/style.css   cały wygląd (tokeny z brand booka)
 src/js/main.js      interakcje (menu, hero, filtry, lightbox, formularz, kursor, przejścia)
 src/img/            zdjęcia w WebP (640/1200/1920) + JPG fallback, logo, og.jpg
@@ -32,9 +34,37 @@ brandbook/          Brand Book 1.0 (HTML + PDF), moodboard 2×A4, strategia, res
 python3 build.py            # -> dist/
 python3 build.py --preview  # dodatkowo dist-preview/ ze ścieżkami względnymi (podgląd bez serwera)
 ```
-Wymaga Pythona 3 z Pillow (`pip install pillow`).
+Wymaga Pythona 3 z Pillow (`pip install -r requirements.txt`).
 
-Edycja treści: artyści (`ARTISTS`, `GUEST`/`GUESTS`, `PMU`), prace (`WORKS`: id zdjęcia, artysta, styl, miejsce na ciele, opis), FAQ, kroki procesu i dane studia (`STUDIO`) są na górze `build.py`. Nowe zdjęcie: wrzuć `src/img/<artysta>-<n>-640.webp`, `-1200.webp`, `-1200.jpg` i dopisz wiersz w `WORKS`.
+Treści są w `content/*.json`, zdjęcia w `content/media/` (`prace/`, `studio/`). `build.py` sam robi z nowych zdjęć wersje 640/1200 (WebP + JPG) i 1920 dla zdjęć studia, obraca je według EXIF i zapisuje w `.cache/img/`. Zdjęcia przeniesione ze starej wersji korzystają z gotowych plików w `src/img/`. Brakujące zdjęcie albo praca bez stylu nie psują buildu, tylko są pomijane z komunikatem `UWAGA:`.
+
+## Panel treści (Pages CMS)
+
+Konfiguracja: `.pages.yml`. Panel edytuje tylko `content/`; wygląd, układ, menu i teksty sekcji zostają w kodzie.
+
+| Zakładka | Plik | Co zmienia |
+|---|---|---|
+| Artyści | `content/artysci.json` | kolejność, opisy, style, Instagram, prace (zdjęcie, styl, miejsce, opis), ukrywanie |
+| Goście | `content/goscie.json` | guest spoty z terminem; pusta lista ukrywa sekcję na stronie głównej |
+| PMU | `content/pmu.json` | opis, zdjęcia przed/po |
+| Strona główna | `content/strona-glowna.json` | pokaz zdjęć na górze, pas zdjęć studia, wybór prac do galerii |
+| FAQ | `content/faq.json` | pytania w 4 kategoriach |
+| Dane studia | `content/studio.json` | godziny, telefon, e-mail, adres, dane firmy |
+
+Adres profilu artysty powstaje z pseudonimu (`Si_dyk` → `/artysci/si-dyk/`), więc zmiana pseudonimu zmienia adres.
+
+### Uruchomienie (raz)
+1. https://app.pagescms.org → zaloguj przez GitHub (konto FabianAdrianW) → zainstaluj aplikację Pages CMS na repo `tattoo_website`.
+2. W panelu repo otwórz **Collaborators** i zaproś managerkę mailem. Loguje się linkiem z maila, konto GitHub nie jest jej potrzebne.
+3. Auto-wdrażanie (niżej).
+
+### Auto-wdrażanie (Cloudflare Workers Builds)
+Workers & Pages → `nasza-tattoo-shop` → Settings → Build → **Connect** → GitHub, repo `tattoo_website`, gałąź `main`.
+- Build command: `python3 -m pip install -r requirements.txt && python3 build.py`
+- Deploy command: `npx wrangler deploy`
+- Root directory: puste
+
+Każdy zapis w panelu to commit na `main`, Cloudflare buduje i wdraża w 1–2 min. Logi: zakładka Deployments Workera (komunikaty `UWAGA:` są w logu buildu). `dist/` nie jest już w repo.
 
 ## Lokalnie
 ```

@@ -5,3 +5,5 @@ qa/
 __pycache__/
 .DS_Store
 .dev.vars
+.cache/
+dist/

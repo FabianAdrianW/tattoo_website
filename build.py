@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """NASZA Tattoo Shop: generator statycznej strony.
 Uruchom: python3 build.py  ->  dist/
-Dane artystów i prac są w tym pliku (ARTISTS, WORKS). Zdjęcia w src/img/.
+Treści (studio, artyści, prace, goście, PMU, FAQ, strona główna) są w content/*.json
+i edytuje je panel Pages CMS (.pages.yml). Zdjęcia wgrane przez panel leżą w content/media/,
+a build sam robi z nich wersje WebP/JPG w kilku rozmiarach.
 """
-import json, shutil, html, pathlib, datetime
+import json, shutil, html, pathlib, datetime, hashlib, re, unicodedata
 
 ROOT = pathlib.Path(__file__).parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
@@ -11,18 +13,8 @@ SITE = "https://naszatattooshop.pl"          # [DO UZUPEŁNIENIA: potwierdzić d
 SIZES = json.loads((SRC / "img/sizes.json").read_text())
 E = html.escape
 
-STUDIO = {
-    "name": "NASZA Tattoo Shop",
-    "street": "ul. Tęczowa 3/3", "postal": "53-601", "city": "Wrocław",
-    "phone": "728 359 567", "phone_href": "+48728359567",
-    "email": "naszakosmiczna@gmail.com",
-    "ig": "nasza_tattoo_shop",
-    "company": "CADI TATTOO sp. z o.o.", "nip": "8971950814", "regon": "541168456",
-    "krs": "0001161633", "bdo": "000003923",
-    "hours": "[DO UZUPEŁNIENIA: godziny otwarcia]",
-    "instagram": "",  # [DO UZUPEŁNIENIA: profil IG studia]
-    "maps": "https://www.google.com/maps/search/?api=1&query=NASZA+Tattoo+Shop+Tęczowa+3+Wrocław",
-}
+CONTENT = ROOT / "content"
+CACHE = ROOT / ".cache" / "img"
 
 STYLES = [
     ("fineline", "Fineline i mikrorealizm"),
@@ -36,118 +28,134 @@ SPOTS = [("reka", "Ręka"), ("noga", "Noga"), ("plecy", "Plecy"), ("klatka", "Kl
          ("tulow", "Tułów i biodro"), ("dlon", "Dłoń")]
 STYLE_L = dict(STYLES); SPOT_L = dict(SPOTS)
 
-ARTISTS = [
-    dict(slug="cadi", name="Cadi", full="Klaudia Kindrat", ig="cadi_tattoo", styles=["fineline", "blackwork"],
-         tags="fineline · mikrorealizm · freehand",
-         bio="Specjalizuje się w delikatnym fineline i czarno-białym mikrorealizmie. Tworzy autorskie projekty i prace metodą freehand. W jej portfolio dominują płynne kompozycje inspirowane naturą. Stawia na miękkie cieniowanie i dopasowanie wzoru do anatomii, dzięki czemu tatuaże wyglądają lekko.",
-         spec="fine line, mikrorealizm, black & grey, autorskie projekty, freehand, motywy botaniczne i zwierzęce"),
-    dict(slug="sliwka", name="Śliwka", full="Martyna Śliwka", ig="sliwka.tattoo", styles=["fineline"],
-         tags="mikrorealizm · cienka linia · black & grey",
-         bio="Robi delikatny, czarno-biały mikrorealizm i cienką kreskę. Najdrobniejszy szczegół ma u niej swoje miejsce. Prace wyróżnia miękkie cieniowanie i lekkość: na skórze wyglądają jak precyzyjne, miniaturowe szkice.",
-         spec="mikrorealizm, fineline, black & grey"),
-    dict(slug="z-lasu", name="Z Lasu", full="Adam", ig="z_lasu_tattoo", styles=["kolor", "fineline"],
-         tags="mikrorealizm · kolor · natura",
-         bio="Adam robi delikatny, ilustracyjny mikrorealizm z wyczuciem detalu i koloru. Motywy wzięte prosto z natury mieszają się u niego z odniesieniami do malarstwa, muzyki i popkultury. Pracuje lekką kreską, bez ciężkich konturów.",
-         spec="mikrorealizm, tatuaż ilustracyjny, motywy botaniczne i przyrodnicze, kolor, delikatna kreska"),
-    dict(slug="usmy", name="USMY", full="USMY", ig="usmyvuitton", styles=["oldschool", "japan"],
-         tags="old school · motywy japońskie · rękawy",
-         bio="Robi wyraziste tatuaże w klasycznym duchu old schoolu oraz motywy z japońskiej tradycji i popkultury. Dobrze czuje się w małych projektach i w dużych, spójnych formach. Rękawy i rozbudowane kompozycje na tułowiu i plecach to jego specjalność.",
-         spec="traditional / old school, motywy japońskie, duże formy"),
-    dict(slug="nessie", name="Nessie", full="Nessie", ig="nessie.ttts", styles=["oldschool", "blackwork", "dotwork"],
-         tags="old school · blackwork · duże formy",
-         bio="Łączy tradycyjny old school z odważnym blackworkiem i motywami organicznymi oraz graficznymi. Robi wyraziste kompozycje i duże formy, a czasem nieszablonowe, kolorowe akcenty. Stawia na swobodny klimat i bezpieczną, otwartą atmosferę podczas sesji.",
-         spec="traditional old school, blackwork, motywy organiczne i graficzne, duże formy, kolorowe akcenty"),
-    dict(slug="alex-watala", name="Alex Watala", full="Alex Watala", ig="alexwatala89", styles=["blackwork"],
-         tags="blackwork · dark art · surrealizm",
-         bio="Robi mroczne, ekspresyjne tatuaże w estetyce blackworku i grafiki. Mocna czerń spotyka się u niej ze szkicową kreską. Dominują kontrasty, surrealistyczne portrety, motywy fantasy i detale inspirowane sztuką oraz naturą.",
-         spec="blackwork, tatuaż graficzny i szkicowy, dark art, realizm surrealistyczny, fantasy i gothic"),
-    dict(slug="horo-sho", name="Horo Sho", full="Horo Sho", ig="horo.sho1", styles=["japan"],
-         tags="irezumi · duże kompozycje",
-         bio="Specjalizuje się w tradycyjnym tatuażu japońskim (irezumi). Tworzy duże kompozycje dopasowane do anatomii: smoki, maski hannya, chryzantemy, piwonie i liście klonu na tle fal i chmur. Stawia na wyrazistą linię, tradycyjne cieniowanie i głęboki kolor.",
-         spec="Japanese traditional, irezumi, rękawy, nogawki, kompozycje na klatce"),
-    dict(slug="kita", name="Kita", full="Kita", ig="_kitattoo_", styles=["dotwork", "blackwork"],
-         tags="dark art · rycina · dotwork",
-         bio="Łączy dark art i estetykę ryciny z precyzyjnym dotworkiem, czerpiąc z natury i mitologii. W jej pracach pojawiają się zwierzęta, czaszki, kwiaty i baśniowo-mroczne motywy. Stawia na detal, fakturę i kontrast, a wzór układa się naturalnie na ciele.",
-         spec="natura, mitologia, dotwork, rycina"),
-    dict(slug="si-dyk", name="Si_dyk", full="Dawid Sidyk", ig="si_dyk", styles=["fineline", "dotwork", "blackwork"],
-         tags="mikrorealizm · dotwork · portrety",
-         bio="Łączy mikrorealizm i dotwork z wyrazistą, często mroczniejszą estetyką. Robi dynamiczne kompozycje i detale z pogranicza sztuki dawnej oraz abstrakcji: portrety, zwierzęta, liternictwo. Stawia na kontrast i głębię, a projekty dopasowuje do anatomii.",
-         spec="mikrorealizm, dotwork, motywy zwierzęce i portretowe, liternictwo"),
-    dict(slug="marchewa", name="Marchewa", full="Marchewa", ig="", styles=["blackwork", "fineline"],
-         tags="[DO UZUPEŁNIENIA: style]",
-         bio="[DO UZUPEŁNIENIA: opis Marchewy, 60–80 słów: co robi, z czego czerpie, na co stawia]",
-         spec="[DO UZUPEŁNIENIA]"),
-]
-GUEST = dict(slug="episode-47", name="Episode_47", full="Michał Bryniarski", ig="__episode47", styles=["blackwork"],
-             tags="ilustracja · szkic · blackwork", guest=True,
-             bio="Autorskie tatuaże szkicową, rycinową kreską. Motywy z natury, fantasy i popkultury w mrocznym, graficznym wydaniu. Duże kompozycje na rękach i nogach, mocna czerń i kontrast.",
-             spec="tatuaż ilustracyjny i szkicowy, blackwork, botanika i zwierzęta, fantasy / dark, duże kompozycje")
-PMU = dict(slug="kinga-oj", name="Kinga OJ", full="Kinga OJ", ig="", styles=[], tags="makijaż permanentny brwi", pmu=True,
-           bio="[DO UZUPEŁNIENIA: opis Kingi OJ i zakres usług PMU]", spec="makijaż permanentny")
+FAQ_GROUPS = [("umawianie", "Umawianie"), ("cena", "Cena i płatność"), ("sesja", "Sesja"), ("po-sesji", "Po sesji")]
 
-# prace: id, artysta, styl, miejsce, opis (alt)
-WORKS = [
-    ("cadi-1", "cadi", "fineline", "tulow", "Lilia w czarno-białym mikrorealizmie na biodrze"),
-    ("cadi-2", "cadi", "blackwork", "plecy", "Ornamentalny blackwork na całych plecach"),
-    ("cadi-3", "cadi", "blackwork", "plecy", "Ten sam ornament na plecach w plenerze"),
-    ("sliwka-1", "sliwka", "fineline", "reka", "Miniaturowy koń trojański w mikrorealizmie"),
-    ("sliwka-2", "sliwka", "fineline", "reka", "Pszczoła w czarno-białym mikrorealizmie"),
-    ("sliwka-3", "sliwka", "fineline", "reka", "Pęknięty miecz w cienkiej linii na przedramieniu"),
-    ("z-lasu-1", "z-lasu", "kolor", "noga", "Kolorowy bukiet polnych kwiatów z trzmielem na łydce"),
-    ("z-lasu-2", "z-lasu", "kolor", "reka", "Kolorowa butelka z płomieniem na ramieniu"),
-    ("z-lasu-3", "z-lasu", "kolor", "reka", "Stos książek ze świecą i filiżanką w kolorze"),
-    ("kita-1", "kita", "dotwork", "reka", "Czaszka kota w dotworku na ramieniu"),
-    ("kita-2", "kita", "dotwork", "reka", "Czaszka przebita strzałami w stylu ryciny"),
-    ("kita-3", "kita", "dotwork", "klatka", "Ptaki i borówki na obojczykach"),
-    ("alex-watala-1", "alex-watala", "blackwork", "reka", "Motyl z twarzą w skrzydłach na przedramieniu"),
-    ("alex-watala-2", "alex-watala", "blackwork", "noga", "Chrząszcz i kolczasta kula w blackworku"),
-    ("alex-watala-3", "alex-watala", "blackwork", "reka", "Mroczne kwiaty płynące przez bark i ramię"),
-    ("horo-sho-1", "horo-sho", "japan", "reka", "Rękaw irezumi ze smokiem, falami i kwiatami wiśni"),
-    ("horo-sho-2", "horo-sho", "japan", "klatka", "Rękaw z maską hannya i kontur drugiego rękawa"),
-    ("horo-sho-3", "horo-sho", "japan", "klatka", "Dwa rękawy irezumi i klatka piersiowa"),
-    ("nessie-1", "nessie", "dotwork", "reka", "Mandala w dotworku z odciskiem łapy"),
-    ("nessie-2", "nessie", "oldschool", "reka", "Kolorowe słońce z chmurami i napisem"),
-    ("nessie-3", "nessie", "blackwork", "reka", "Jednolity blackout na przedramieniu"),
-    ("si-dyk-1", "si-dyk", "fineline", "reka", "Sarna w celowniku z gotyckim ornamentem"),
-    ("si-dyk-2", "si-dyk", "blackwork", "noga", "Szkielet w kapeluszu z kosą na udzie"),
-    ("si-dyk-3", "si-dyk", "blackwork", "tulow", "Biegnący pies rozmyty w czerni na biodrze"),
-    ("marchewa-1", "marchewa", "blackwork", "reka", "Gotycki ornament na barku i ramieniu"),
-    ("marchewa-2", "marchewa", "fineline", "dlon", "Drobne róże i gałązki na palcach"),
-    ("episode-47-1", "episode-47", "blackwork", "tulow", "Graficzna postać z mackami na boku"),
-    ("episode-47-2", "episode-47", "blackwork", "reka", "Surrealistyczny motyw w czerni na przedramieniu"),
-    ("episode-47-3", "episode-47", "blackwork", "reka", "Popiersie w szkicowej kresce na ramieniu"),
-]
-PMU_WORKS = [("kinga-oj-1", "Brwi przed i po makijażu permanentnym"), ("kinga-oj-2", "Brwi przed i po zabiegu, metoda włoskowa")]
+# ---------------------------------------------------------------- treści z panelu (content/*.json)
+from PIL import Image as _I, ImageOps as _IO
 
-# mapowanie plików (nazwy w src/img z etapu przygotowania zdjęć)
-FILEMAP = {"z-lasu": "zlasu", "alex-watala": "alex", "horo-sho": "horo", "si-dyk": "sidyk", "episode-47": "ep47", "kinga-oj": "kinga"}
+def load(name):
+    return json.loads((CONTENT / name).read_text(encoding="utf-8"))
+
+def warn(msg):
+    print("UWAGA:", msg)
+
+def slugify(t):
+    t = t.replace("ł", "l").replace("Ł", "L")
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-") or "x"
+
+def handle(v):
+    """Instagram: przyjmuje 'nazwa', '@nazwa' albo pełny link."""
+    v = (v or "").strip()
+    v = re.sub(r"^https?://(www\.)?instagram\.com/", "", v).split("?")[0].strip("/")
+    return v.lstrip("@")
+
+# Zdjęcia: plik z content/media -> nazwa bazowa w /img/ (<baza>-640.webp, -1200.webp, -1200.jpg, opcj. -1920.webp).
+# Zdjęcia przeniesione ze starej wersji strony są identyczne bajtowo z src/img/<baza>-1200.jpg,
+# więc używamy gotowych plików bez ponownej kompresji. Nowe generujemy do .cache/img/.
+_IMG, GENERATED = {}, set()
+
+def _save(im, w_max, h_max, out, fmt, q):
+    if out.exists(): return
+    im = im.copy(); im.thumbnail((w_max, h_max), _I.LANCZOS)
+    im.save(out, fmt, quality=q, **({"method": 6} if fmt == "WEBP" else {"optimize": True, "progressive": True}))
+
+def img(path, big=False):
+    """Zwraca nazwę bazową obrazu albo None, gdy pliku nie ma."""
+    if not path: return None
+    key = (path, big)
+    if key in _IMG: return _IMG[key]
+    rel = path.split("/media/", 1)[-1] if "/media/" in path else path.lstrip("/")
+    f = CONTENT / "media" / rel
+    if not f.is_file():
+        warn(f"brak pliku zdjęcia {path}"); _IMG[key] = None; return None
+    data = f.read_bytes()
+    legacy = SRC / "img" / f"{f.stem}-1200.jpg"
+    if legacy.exists() and legacy.read_bytes() == data:
+        _IMG[key] = f.stem; return f.stem
+    base = f"{slugify(f.stem)[:40]}-{hashlib.sha1(data).hexdigest()[:8]}"
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with _I.open(f) as im:
+        im = _IO.exif_transpose(im).convert("RGB")
+        _save(im, 640, 10000, CACHE / f"{base}-640.webp", "WEBP", 80)
+        _save(im, 1200, 1600, CACHE / f"{base}-1200.webp", "WEBP", 82)
+        _save(im, 1200, 1600, CACHE / f"{base}-1200.jpg", "JPEG", 84)
+        names = [f"{base}-640.webp", f"{base}-1200.webp", f"{base}-1200.jpg"]
+        if big:
+            _save(im, 1920, 1920, CACHE / f"{base}-1920.webp", "WEBP", 80); names.append(f"{base}-1920.webp")
+    GENERATED.update(names)
+    _IMG[key] = base; return base
+
+_s = load("studio.json")
+STUDIO = dict(_s)
+STUDIO["ig"] = handle(_s.get("ig"))
+STUDIO["phone_href"] = "+48" + re.sub(r"\D", "", _s["phone"])[-9:]
+STUDIO["maps"] = "https://www.google.com/maps/search/?api=1&query=" + "+".join(
+    (_s["name"] + " " + re.sub(r"^ul\.\s*", "", _s["street"]).split("/")[0] + " " + _s["city"]).split())
+
+WORKS, WORK_IMG = [], {}
+_used = set()
+
+def person(d, **kw):
+    slug = slugify(d.get("name", ""))
+    while slug in _used: slug += "-2"
+    _used.add(slug)
+    a = dict(slug=slug, name=d.get("name", "").strip(), full=(d.get("full_name") or d.get("name", "")).strip(),
+             ig=handle(d.get("instagram")), styles=[s for s in d.get("styles") or [] if s in STYLE_L],
+             tags=d.get("tags", ""), bio=d.get("bio", ""), spec=d.get("specialty", ""), **kw)
+    n = 0
+    for w in d.get("works") or []:
+        base = img(w.get("image"))
+        if not base: continue
+        if w.get("style") not in STYLE_L or w.get("spot") not in SPOT_L:
+            warn(f"{a['name']}: praca {w.get('image')} bez stylu albo miejsca na ciele, pomijam"); continue
+        n += 1; wid = f"{slug}-{n}"
+        WORKS.append((wid, slug, w["style"], w["spot"], (w.get("alt") or "").strip() or f"Tatuaż: {a['name']}"))
+        WORK_IMG[wid] = base
+    return a
+
+ARTISTS = [person(d) for d in load("artysci.json").get("artists", []) if not d.get("hidden")]
+GUESTS = []
+for d in load("goscie.json").get("guests", []):
+    if d.get("hidden"): continue
+    g = person(d, guest=True, term=(d.get("term") or "").strip(), home_line=d.get("home_line", ""))
+    g["home_image"] = img(d.get("home_image"))
+    GUESTS.append(g)
+GUEST = GUESTS[0] if GUESTS else None
+
+_p = load("pmu.json")
+PMU = person(dict(_p, styles=[], works=[]), pmu=True)
+PMU_WORKS = []
+for i, w in enumerate(_p.get("works") or []):
+    base = img(w.get("image"))
+    if base:
+        wid = f"{PMU['slug']}-{len(PMU_WORKS) + 1}"; WORK_IMG[wid] = base
+        PMU_WORKS.append((wid, (w.get("alt") or "").strip() or "Makijaż permanentny brwi"))
+
 def fbase(work_id):
-    slug, n = work_id.rsplit("-", 1)
-    return f"{FILEMAP.get(slug, slug)}-{n}"
+    return WORK_IMG[work_id]
 
-ALL = ARTISTS + [GUEST, PMU]
+ALL = ARTISTS + GUESTS + [PMU]
 BY = {a["slug"]: a for a in ALL}
 
-FAQ_GROUPS = [("umawianie", "Umawianie"), ("cena", "Cena i płatność"), ("sesja", "Sesja"), ("po-sesji", "Po sesji")]
-FAQ = [
-    ("umawianie", "Jak umówić się na tatuaż?", "Napisz do nas przez formularz na stronie. Opisz pomysł, miejsce na ciele i orientacyjny rozmiar, dołącz inspiracje. Możesz wskazać artystę albo zostawić wybór nam."),
-    ("umawianie", "Czy zrobicie tatuaż według mojego projektu?", "Tak, chętnie pracujemy z inspiracjami i pomysłami klientów. Każdy projekt konsultujemy i dopasowujemy tak, żeby dobrze wyglądał na skórze."),
-    ("umawianie", "Czy zobaczę projekt przed sesją?", "Tak. Omawiamy go z Tobą przed rozpoczęciem sesji. Ewentualne zmiany ustalasz bezpośrednio z tatuatorem."),
-    ("umawianie", "Czy robicie cover-upy?", "Tak, rozpatrujemy projekty zakrywające stare tatuaże. To, czy cover-up się uda, zależy od wyglądu, wielkości i stanu obecnego tatuażu. Prześlij nam jego zdjęcie."),
-    ("umawianie", "Czy mogę zmienić lub odwołać termin?", "Tak, daj nam znać z odpowiednim wyprzedzeniem. Zasady przełożenia wizyty i zadatku przekazujemy przy rezerwacji."),
-    ("cena", "Ile kosztuje tatuaż?", "Cenę ustalamy indywidualnie. Zależy od wielkości, stopnia skomplikowania, miejsca na ciele i czasu pracy. Prześlij szczegóły pomysłu, a odpiszemy z wyceną."),
-    ("cena", "Czy muszę wpłacić zadatek?", "Tak, rezerwacja terminu wymaga zadatku. Odliczamy go od końcowej ceny tatuażu. Szczegóły płatności dostaniesz przy rezerwacji."),
-    ("cena", "Jak mogę zapłacić?", "Kartą, gotówką, BLIK-iem albo przelewem."),
-    ("sesja", "Jak przygotować się do sesji?", "Wyśpij się, zjedz pełny posiłek i pij wodę. Załóż wygodne ubranie, które odsłoni tatuowane miejsce. Przed wizytą unikaj alkoholu i innych substancji odurzających."),
-    ("sesja", "Czy mogę przyjść z osobą towarzyszącą?", "Ustal to z nami wcześniej. Zależy nam na Twoim komforcie i dobrych warunkach pracy podczas sesji."),
-    ("sesja", "Czy wytatuujecie osobę poniżej 18 lat?", "Tatuujemy osoby od 16. roku życia, wyłącznie w obecności opiekuna prawnego."),
-    ("po-sesji", "Jak pielęgnować świeży tatuaż?", "Po sesji dostaniesz od nas szczegółowe zalecenia. Trzymaj się ich, bo od tego zależy gojenie i końcowy wygląd tatuażu."),
-]
+_FG = dict(FAQ_GROUPS)
+FAQ = [(q.get("group"), q.get("q", "").strip(), q.get("a", "").strip()) for q in load("faq.json").get("items", [])
+       if q.get("group") in _FG and q.get("q")]
+
+_h = load("strona-glowna.json")
+HERO = [(b, s.get("alt", "")) for s in _h.get("hero", []) if (b := img(s.get("image"), big=True))]
+STRIP = [(b, s.get("alt", "")) for s in _h.get("strip", []) if (b := img(s.get("image"), big=True))]
+_by_img = {}
+for w in WORKS: _by_img.setdefault(WORK_IMG[w[0]], w[0])
+TEASER = []
+for pth in _h.get("gallery", []):
+    b = img(pth)
+    if b in _by_img: TEASER.append(_by_img[b])
+    elif b: warn(f"zdjęcie {pth} z galerii strony głównej nie jest przypisane do żadnej pracy, pomijam")
 
 
 # układ mozaiki: b = 2×2, t = wysoki, w = szeroki, n = zwykły (to samo w main.js)
 PAT = ["b", "n", "t", "n", "n", "w", "n", "t", "n", "b", "n", "n", "w", "n"]
-TEASER = ["horo-sho-1", "z-lasu-1", "sliwka-2", "alex-watala-3", "kita-1", "si-dyk-1", "cadi-1", "nessie-2", "episode-47-3", "kita-3"]
 
 # ---------------------------------------------------------------- helpers
 ICON = {
@@ -178,16 +186,18 @@ def pl(n, one, few, many):
     if n == 1: return one
     return few if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else many
 
-from PIL import Image as _I
 _DIM = {}
+def ipath(fn):
+    return CACHE / fn if fn in GENERATED else SRC / "img" / fn
+
 def dim(fn):
     if fn not in _DIM:
-        with _I.open(SRC / "img" / fn) as im: _DIM[fn] = im.size
+        with _I.open(ipath(fn)) as im: _DIM[fn] = im.size
     return _DIM[fn]
 
 def pic(base, alt, sizes="(min-width: 820px) 40vw, 92vw", cls="", eager=False, ratio=None):
     W, H = dim(f"{base}-1200.jpg")
-    ws = [640, 1200] + ([1920] if (SRC / "img" / f"{base}-1920.webp").exists() and base.startswith("studio") else [])
+    ws = [640, 1200] + ([1920] if ipath(f"{base}-1920.webp").exists() else [])
     srcset = ", ".join(f"/img/{base}-{x}.webp {dim(f'{base}-{x}.webp')[0]}w" for x in ws)
     load = ('fetchpriority="high"' if eager is True else 'decoding="async"') if eager else 'loading="lazy" decoding="async"'
     st = f' style="aspect-ratio:{ratio}"' if ratio else ""
@@ -352,22 +362,10 @@ def qa(q, a):
 
 # ---------------------------------------------------------------- index
 def index():
-    hero_imgs = ["studio-flash", "studio-room", "studio-corner", "studio-room-3"]
-    hero_caps = ["Ściana flashy w pracowni", "Sesja przy oknie", "Narożnik z grafikami i lustrem", "Przygotowanie stanowiska"]
     slides = "".join(
         f'<div class="hero-slide{" is-on" if i == 0 else ""}" data-slide>{pic(b, c, sizes="100vw", eager=(i == 0), cls="hero-pic")}</div>'
-        for i, (b, c) in enumerate(zip(hero_imgs, hero_caps)))
+        for i, (b, c) in enumerate(HERO))
 
-    STRIP = [("studio-window", "Okno z zieloną zasłoną i ściana flashy w słońcu"),
-             ("studio-room-2", "Sala z wachlarzem na ścianie i stanowiskiem przy oknie"),
-             ("studio-sketch", "Tatuator rysuje wzór markerem na ramieniu klienta"),
-             ("studio-session", "Tatuatorka przy pracy nad napisem na plecach klientki"),
-             ("studio-corner", "Narożnik z grafikami, lustrem i zieloną lamperią"),
-             ("studio-light", "Stanowisko z lampą przy zielonej ścianie"),
-             ("studio-curiosity", "Ściana z ramkami, porcelaną i wachlarzem"),
-             ("studio-work", "Tatuator przy pracy nad ramieniem klientki"),
-             ("studio-session-2", "Sesja przy ścianie pełnej kolorowych flashy"),
-             ("studio-merch", "Naklejki i breloki z logo studia na drewnianej desce")]
     strip = "".join(f'<li class="ss">{pic(b, t, sizes="(min-width: 820px) 25vw, 70vw")}</li>' for b, t in STRIP)
     cards = ""
     for i, a in enumerate(ARTISTS):
@@ -389,10 +387,26 @@ def index():
     teaser = "".join(tile(WBY[w], k, eager=True) for k, w in enumerate(TEASER))
     teaser += (f'<li class="tile s-n tile-more"><a href="/galeria/" class="tile-more-a"><span class="tile-more-n">Cała galeria</span>{icon("arrow")}</a></li>')
 
-    opts = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + [GUEST]) + \
+    opts = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + GUESTS) + \
            f'<option value="{PMU["slug"]}">{E(PMU["name"])} (makijaż permanentny)</option>'
     sopts = "".join(f'<option value="{k}">{v}</option>' for k, v in STYLES)
     S = STUDIO
+    guest_home = ""
+    if GUEST:
+        gimg = GUEST["home_image"] or next((fbase(w[0]) for w in works_of(GUEST["slug"])), None)
+        guest_home = f"""<section class="also also-guest" aria-labelledby="also-g-h">
+  <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Guest spot</p><h2 id="also-g-h" class="h2 reveal">Goście</h2></div>
+  <div class="split split-home split-one">
+    <a class="split-p" href="/goscie/" data-cursor="view">
+      {pic(gimg, "", sizes="100vw") if gimg else ""}
+      <span class="eyebrow eyebrow-light">Guest spot</span>
+      <span class="split-name">{E(GUEST["name"])}</span>
+      <span class="split-line">{E(GUEST["home_line"])}</span>
+      <span class="lnk-arrow split-go">Goście studia {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
+    </a>
+  </div>
+</section>
+"""
     ld = {
         "@context": "https://schema.org", "@type": "TattooParlor", "name": S["name"], "url": SITE + "/",
         "image": SITE + "/img/og.jpg", "logo": SITE + "/img/logo-nasza.svg",
@@ -401,7 +415,9 @@ def index():
         "paymentAccepted": "Karta, gotówka, BLIK, przelew",
         "parentOrganization": {"@type": "Organization", "name": S["company"], "taxID": S["nip"]},
     }
-    extra = (f'<link rel="preload" as="image" type="image/webp" imagesrcset="/img/studio-flash-640.webp 640w, /img/studio-flash-1200.webp 1200w, /img/studio-flash-1920.webp 1920w" imagesizes="100vw">'
+    hb = HERO[0][0]
+    hero_set = ", ".join(f"/img/{hb}-{x}.webp {x}w" for x in (640, 1200, 1920) if ipath(f"{hb}-{x}.webp").exists())
+    extra = (f'<link rel="preload" as="image" type="image/webp" imagesrcset="{hero_set}" imagesizes="100vw">'
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     h = head("Studio tatuażu Wrocław | NASZA Tattoo Shop",
              "Studio tatuażu we wrocławskiej kamienicy. Fineline, mikrorealizm, blackwork, dotwork, irezumi i old school. Opisz pomysł, a dobierzemy artystę.",
@@ -484,27 +500,15 @@ def index():
   </div>
 </section>
 
-<section class="also also-guest" aria-labelledby="also-g-h">
-  <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Guest spot</p><h2 id="also-g-h" class="h2 reveal">Goście</h2></div>
-  <div class="split split-home split-one">
-    <a class="split-p" href="/goscie/" data-cursor="view">
-      {pic(fbase("episode-47-3"), "", sizes="100vw")}
-      <span class="eyebrow eyebrow-light">Guest spot</span>
-      <span class="split-name">Episode_47</span>
-      <span class="split-line">Szkicowa kreska, mocna czerń, duże kompozycje.</span>
-      <span class="lnk-arrow split-go">Goście studia {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
-    </a>
-  </div>
-</section>
-
+{guest_home}
 <section class="also also-pmu" aria-labelledby="also-p-h">
   <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Makijaż permanentny</p><h2 id="also-p-h" class="h2 reveal">PMU</h2></div>
   <div class="split split-home split-one">
     <a class="split-p split-pmu" href="/pmu/" data-cursor="view">
-      {pic(fbase("kinga-oj-1"), "", sizes="100vw")}
+      {pic(fbase(PMU_WORKS[0][0]), "", sizes="100vw") if PMU_WORKS else ""}
       <span class="eyebrow eyebrow-light">Makijaż permanentny</span>
-      <span class="split-name">Kinga OJ</span>
-      <span class="split-line">Makijaż permanentny brwi.</span>
+      <span class="split-name">{E(PMU["name"])}</span>
+      <span class="split-line">{E(PMU["tags"][:1].upper() + PMU["tags"][1:].rstrip("."))}.</span>
       <span class="lnk-arrow split-go">Zobacz efekty {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
     </a>
   </div>
@@ -644,7 +648,7 @@ def gallery_page():
     fs = '<button type="button" class="pill is-on" aria-pressed="true" data-g="style" data-v="all">Każdy styl</button>' + "".join(
         f'<button type="button" class="pill" aria-pressed="false" data-g="style" data-v="{k}">{v}</button>' for k, v in STYLES)
     fp = "".join(f'<option value="{k}">{v}</option>' for k, v in SPOTS)
-    ao = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + [GUEST] if works_of(a["slug"]))
+    ao = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + GUESTS if works_of(a["slug"]))
     h = head("Galeria tatuaży | NASZA Tattoo Shop Wrocław",
              "Prace artystów studia NASZA: fineline, kolor, blackwork, dotwork, irezumi i old school. Filtruj po stylu, miejscu na ciele i artyście.",
              "/galeria/")
@@ -673,10 +677,8 @@ def gallery_page():
     return page("dark-page gallery-page", h, main, cur="/galeria/")
 
 # ---------------------------------------------------------------- /goscie/ i /pmu/
-GUESTS = [GUEST]
-
 def person_hero(cover, alt, eyebrow, name, hid, full="", h="h2", pos="50% 30%", first=True, pos_d=None):
-    fl = f'<p class="ph-full">{E(full)}</p>' if full and full != name else ""
+    fl = f'<p class="ph-full">{E(full)}</p>' if full and full != name else ""  # u gości: pełne imię · termin
     return (f'<section class="ph" data-dark aria-labelledby="{hid}" style="--ph-pos:{pos};--ph-pos-d:{pos_d or pos}">'
             f'<div class="ph-media">{pic(fbase(cover), alt, sizes="100vw", eager=True if first else False)}</div>'
             f'<div class="ph-cap wrap-x"><p class="eyebrow eyebrow-light"><span class="dot"></span>{eyebrow}</p>'
@@ -685,10 +687,13 @@ def person_hero(cover, alt, eyebrow, name, hid, full="", h="h2", pos="50% 30%", 
 def guests_page():
     secs = ""
     for k, g in enumerate(GUESTS):
-        cover = g.get("cover") or works_of(g["slug"])[0][0]
-        gw = "".join(work_card(w) for w in works_of(g["slug"]) if w[0] != cover)
+        gws = works_of(g["slug"])
+        if not gws:
+            warn(f"gość {g['name']} nie ma żadnej pracy, pomijam na /goscie/"); continue
+        cover = gws[0][0]
+        gw = "".join(work_card(w) for w in gws if w[0] != cover)
         gchips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in g["styles"])
-        secs += person_hero(cover, f'Praca: {g["name"]}', "Guest spot", g["name"], f'g-{g["slug"]}', g["full"],
+        secs += person_hero(cover, f'Praca: {g["name"]}', "Guest spot", g["name"], f'g-{g["slug"]}', " · ".join(x for x in (g["full"] if g["full"] != g["name"] else "", g["term"]) if x),
                             h="h2", pos=g.get("cover_pos", "50% 22%"), first=k == 0) + f"""
 <section class="gp gp-guest gp-after" id="{g["slug"]}" data-lb-group aria-label="{E(g["name"])}: opis i prace" data-dark>
   <div class="gp-in wrap-x">
@@ -707,6 +712,9 @@ def guests_page():
     h = head("Guest spot: artyści gościnni | NASZA Tattoo Shop Wrocław",
              "Artyści gościnni w studiu NASZA Tattoo Shop we Wrocławiu. Zobacz prace i zapytaj o wolny termin guest spotu.",
              "/goscie/")
+    if not secs:
+        secs = (f'<section class="doc wrap-x nf" data-dark><span class="nf-sun">{SUN}</span><h2 class="h2">Teraz nie gościmy nikogo.</h2>'
+                f'<p>O kolejnych guest spotach informujemy na <a class="lnk" href="{igurl(STUDIO["ig"])}" target="_blank" rel="noopener">Instagramie</a>.</p></section>')
     main = '<h1 class="sr">Goście studia: guest spot</h1>' + secs + """
 <section class="cp-more">
   <a class="cp-more-a" href="/artysci/" data-cursor="view">
@@ -725,7 +733,9 @@ def pmu_page():
     h = head("Makijaż permanentny brwi Wrocław | NASZA Tattoo Shop",
              "Makijaż permanentny brwi w studiu NASZA Tattoo Shop we Wrocławiu. Zobacz efekty przed i po, zapytaj o wolny termin.",
              "/pmu/")
-    main = person_hero(PMU_WORKS[0][0], PMU_WORKS[0][1], "Makijaż permanentny", p["name"], "pmu-h", h="h1", pos="50% 40%", pos_d="50% 74%") + f"""
+    top = (person_hero(PMU_WORKS[0][0], PMU_WORKS[0][1], "Makijaż permanentny", p["name"], "pmu-h", h="h1", pos="50% 40%", pos_d="50% 74%")
+           if PMU_WORKS else f'<h1 class="sr" id="pmu-h">{E(p["name"])}: makijaż permanentny</h1>')
+    main = top + f"""
 <section class="gp gp-pmu gp-after" id="{p["slug"]}" data-lb-group aria-label="{E(p["name"])}: opis i efekty">
   <div class="gp-in wrap-x">
     <div class="gp-txt">
@@ -921,6 +931,7 @@ def build():
     (DIST / "img").mkdir()
     for f in (SRC / "img").iterdir():
         if f.suffix in (".webp", ".jpg", ".svg", ".png"): shutil.copy(f, DIST / "img" / f.name)
+    for fn in GENERATED: shutil.copy(CACHE / fn, DIST / "img" / fn)
     write("index.html", index())
     write("artysci/index.html", artists_page())
     write("galeria/index.html", gallery_page())
@@ -928,7 +939,7 @@ def build():
     write("pmu/index.html", pmu_page())
     write("vouchery/index.html", vouchers_page())
     write("faq/index.html", faq_page())
-    order = ARTISTS + [GUEST, PMU]
+    order = ARTISTS + GUESTS + [PMU]
     for i, a in enumerate(order):
         write(f"artysci/{a['slug']}/index.html", artist_page(a, order[(i + 1) % len(order)]))
     write("polityka-prywatnosci/index.html", privacy())

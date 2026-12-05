@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "group": "umawianie",
+      "q": "Jak umówić się na tatuaż?",
+      "a": "Napisz do nas przez formularz na stronie. Opisz pomysł, miejsce na ciele i orientacyjny rozmiar, dołącz inspiracje. Możesz wskazać artystę albo zostawić wybór nam."
+    },
+    {
+      "group": "umawianie",
+      "q": "Czy zrobicie tatuaż według mojego projektu?",
+      "a": "Tak, chętnie pracujemy z inspiracjami i pomysłami klientów. Każdy projekt konsultujemy i dopasowujemy tak, żeby dobrze wyglądał na skórze."
+    },
+    {
+      "group": "umawianie",
+      "q": "Czy zobaczę projekt przed sesją?",
+      "a": "Tak. Omawiamy go z Tobą przed rozpoczęciem sesji. Ewentualne zmiany ustalasz bezpośrednio z tatuatorem."
+    },
+    {
+      "group": "umawianie",
+      "q": "Czy robicie cover-upy?",
+      "a": "Tak, rozpatrujemy projekty zakrywające stare tatuaże. To, czy cover-up się uda, zależy od wyglądu, wielkości i stanu obecnego tatuażu. Prześlij nam jego zdjęcie."
+    },
+    {
+      "group": "umawianie",
+      "q": "Czy mogę zmienić lub odwołać termin?",
+      "a": "Tak, daj nam znać z odpowiednim wyprzedzeniem. Zasady przełożenia wizyty i zadatku przekazujemy przy rezerwacji."
+    },
+    {
+      "group": "cena",
+      "q": "Ile kosztuje tatuaż?",
+      "a": "Cenę ustalamy indywidualnie. Zależy od wielkości, stopnia skomplikowania, miejsca na ciele i czasu pracy. Prześlij szczegóły pomysłu, a odpiszemy z wyceną."
+    },
+    {
+      "group": "cena",
+      "q": "Czy muszę wpłacić zadatek?",
+      "a": "Tak, rezerwacja terminu wymaga zadatku. Odliczamy go od końcowej ceny tatuażu. Szczegóły płatności dostaniesz przy rezerwacji."
+    },
+    {
+      "group": "cena",
+      "q": "Jak mogę zapłacić?",
+      "a": "Kartą, gotówką, BLIK-iem albo przelewem."
+    },
+    {
+      "group": "sesja",
+      "q": "Jak przygotować się do sesji?",
+      "a": "Wyśpij się, zjedz pełny posiłek i pij wodę. Załóż wygodne ubranie, które odsłoni tatuowane miejsce. Przed wizytą unikaj alkoholu i innych substancji odurzających."
+    },
+    {
+      "group": "sesja",
+      "q": "Czy mogę przyjść z osobą towarzyszącą?",
+      "a": "Ustal to z nami wcześniej. Zależy nam na Twoim komforcie i dobrych warunkach pracy podczas sesji."
+    },
+    {
+      "group": "sesja",
+      "q": "Czy wytatuujecie osobę poniżej 18 lat?",
+      "a": "Tatuujemy osoby od 16. roku życia, wyłącznie w obecności opiekuna prawnego."
+    },
+    {
+      "group": "po-sesji",
+      "q": "Jak pielęgnować świeży tatuaż?",
+      "a": "Po sesji dostaniesz od nas szczegółowe zalecenia. Trzymaj się ich, bo od tego zależy gojenie i końcowy wygląd tatuażu."
+    }
+  ]
+}
