@@ -85,12 +85,11 @@ Formularz: honeypot + minimalny czas wypełnienia (3 s), walidacja w przeglądar
 ## Do uzupełnienia przed publikacją
 - [ ] Vouchery: czy telefon i e-mail w formularzu to dane kupującego (tak założono), minimalna kwota, ważność, koszt wysyłki papierowego
 - [ ] Domena: potwierdzić `naszatattooshop.pl` (stała `SITE` w build.py, `MAIL_FROM` w wrangler.toml)
-- [ ] Godziny otwarcia (`STUDIO["hours"]`)
-- [ ] Profil Instagram studia (`STUDIO["instagram"]`)
-- [ ] Marchewa: opis (60–80 słów), style, Instagram
-- [ ] Kinga OJ: opis i zakres usług PMU, Instagram
+- [ ] Godziny otwarcia (panel → Dane studia)
+- [ ] Marchewa: opis (60–80 słów), style, Instagram (panel → Artyści)
+- [ ] Kinga OJ: opis i zakres usług PMU, Instagram (panel → PMU)
 - [ ] USMY: zdjęcia prac (folder na Dysku jest pusty)
-- [ ] Episode_47: daty guest spotu
+- [ ] Episode_47: daty guest spotu (panel → Goście → Termin)
 - [ ] Zgody artystów na publikację prac i zgody klientów widocznych na zdjęciach
 - [ ] Polityka prywatności (treść od prawnika, szkielet jest w /polityka-prywatnosci/)
 - [ ] Wideo do hero: plik „NASZA TATTOO SHOP COLOR.MP4” (29 MB) przekracza limit pobierania z Dysku przez to połączenie. Po skróceniu do ok. 8–10 s i kompresji (720p, ~2–3 MB) można podmienić pokaz zdjęć na wideo.
