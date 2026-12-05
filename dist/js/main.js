@@ -1,4 +1,27 @@
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+/* start od góry: kotwica (#studio, #kontakt) działa tylko przy wejściu z linku, potem znika z adresu,
+   więc odświeżenie albo przywrócona karta w telefonie nie otwiera strony w środku */
+(() => {
+  const nav = performance.getEntriesByType?.("navigation")[0];
+  const again = nav && (nav.type === "reload" || nav.type === "back_forward");
+  const clean = () => { if (location.hash) history.replaceState(history.state, "", location.pathname + location.search); };
+  if (location.hash && again) { clean(); scrollTo(0, 0); }
+  else if (location.hash) addEventListener("load", () => setTimeout(clean, 50), { once: true });
+  else if (again) scrollTo(0, 0);
+  addEventListener("pageshow", e => { if (e.persisted) clean(); });
+  addEventListener("hashchange", () => setTimeout(clean, 50));
+  document.addEventListener("click", e => {
+    const a = e.target.closest?.("a[href*='#']");
+    if (!a || a.target || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname !== location.pathname || !u.hash) return;
+    const el = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (el.matches("main, [tabindex]")) el.focus({ preventScroll: true });
+  });
+})();
 /* NASZA Tattoo Shop · main.js (bez bibliotek) */
 {
 const d = document, root = d.documentElement;
