@@ -93,7 +93,7 @@ STUDIO["phone_href"] = "+48" + re.sub(r"\D", "", _s["phone"])[-9:]
 STUDIO["maps"] = "https://www.google.com/maps/search/?api=1&query=" + "+".join(
     (_s["name"] + " " + re.sub(r"^ul\.\s*", "", _s["street"]).split("/")[0] + " " + _s["city"]).split())
 
-WORKS, WORK_IMG = [], {}
+WORKS, WORK_IMG, ALLW = [], {}, {}  # ALLW[slug]: wszystkie prace (pełna galeria na profilu)
 _used = set()
 
 def person(d, **kw):
@@ -103,15 +103,20 @@ def person(d, **kw):
     a = dict(slug=slug, name=d.get("name", "").strip(), full=(d.get("full_name") or d.get("name", "")).strip(),
              ig=handle(d.get("instagram")), styles=[s for s in d.get("styles") or [] if s in STYLE_L],
              tags=d.get("tags", ""), bio=d.get("bio", ""), spec=d.get("specialty", ""), **kw)
-    n = 0
+    n = k = 0
+    ALLW[slug] = []
     for w in d.get("works") or []:
         base = img(w.get("image"))
         if not base: continue
-        if w.get("style") not in STYLE_L or w.get("spot") not in SPOT_L:
-            warn(f"{a['name']}: praca {w.get('image')} bez stylu albo miejsca na ciele, pomijam"); continue
-        n += 1; wid = f"{slug}-{n}"
-        WORKS.append((wid, slug, w["style"], w["spot"], (w.get("alt") or "").strip() or f"Tatuaż: {a['name']}"))
-        WORK_IMG[wid] = base
+        k += 1; alt = (w.get("alt") or "").strip() or f"Tatuaż: {a['name']}"
+        if w.get("featured", True):
+            if w.get("style") not in STYLE_L or w.get("spot") not in SPOT_L:
+                warn(f"{a['name']}: wyróżniona praca {w.get('image')} bez stylu albo miejsca na ciele, będzie tylko w pełnej galerii")
+            else:
+                n += 1; wid = f"{slug}-{n}"
+                WORKS.append((wid, slug, w["style"], w["spot"], alt)); WORK_IMG[wid] = base
+        aw = f"{slug}-a{k}"; WORK_IMG[aw] = base
+        ALLW[slug].append((aw, alt, w.get("style") if w.get("style") in STYLE_L else None, bool((w.get("alt") or "").strip())))
     return a
 
 ARTISTS = [person(d) for d in load("artysci.json").get("artists", []) if not d.get("hidden")]
@@ -324,7 +329,8 @@ def lightbox():
     return f"""<dialog class="lb" data-lb aria-label="Podgląd pracy">
   <button class="lb-x" type="button" data-lb-close aria-label="Zamknij podgląd">{icon("x")}</button>
   <button class="lb-nav lb-prev" type="button" data-lb-prev aria-label="Poprzednia praca">{icon("left")}</button>
-  <figure class="lb-fig"><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
+  <figure class="lb-fig"><div class="lb-stage" data-lb-stage><img alt="" data-lb-img draggable="false"></div><figcaption><span data-lb-cap></span><span class="lb-n" data-lb-n></span></figcaption></figure>
+  <div class="lb-bar"><p class="lb-hint">Kliknij zdjęcie, żeby przybliżyć</p><a class="btn btn-sun lb-cta" href="/#kontakt" data-lb-cta hidden><span>Chcę coś w tym stylu</span>{icon("arrow")}</a></div>
   <button class="lb-nav lb-next" type="button" data-lb-next aria-label="Następna praca">{icon("right")}</button>
 </dialog>"""
 
@@ -348,7 +354,7 @@ def work_card(w):
     """Praca bez kadrowania (masonry na profilu artysty)."""
     wid, slug, style, spot, alt = w
     a = BY[slug]
-    return (f'<li class="work"><button class="work-btn" type="button" data-lb-open data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+    return (f'<li class="work"><button class="work-btn" type="button" data-lb-open data-a="{slug}" data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
             f'{pic(fbase(wid), alt, sizes="(min-width: 820px) 25vw, 50vw")}'
             f'<span class="work-cap"><b>{E(a["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
 
@@ -358,7 +364,7 @@ def tile(w, k, eager=False):
     s = PAT[k % len(PAT)]
     sz = "(min-width: 820px) 50vw, 100vw" if s in ("b", "w") else "(min-width: 820px) 25vw, 50vw"
     return (f'<li class="tile s-{s}" data-style="{style}" data-spot="{spot}" data-artist="{slug}">'
-            f'<button class="tile-btn" type="button" data-lb-open data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+            f'<button class="tile-btn" type="button" data-lb-open data-a="{slug}" data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
             f'{pic(fbase(wid), alt, sizes=sz, eager="soft" if eager else False)}'
             f'<span class="tile-cap"><b>{E(BY[slug]["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
 
@@ -611,7 +617,7 @@ def artists_page():
         ig = (f'<a class="ig-pill" href="{igurl(a["ig"])}" target="_blank" rel="noopener">{icon("ig")}@{E(a["ig"])}</a>' if a["ig"]
               else '<span class="ig-pill ig-none">Instagram: [DO UZUPEŁNIENIA]</span>')
         full = f'<p class="ch-full">{E(a["full"])}</p>' if a["full"] != a["name"] else ""
-        nw = len(works_of(a["slug"]))
+        nw = len(ALLW.get(a["slug"]) or works_of(a["slug"]))
         chs += f"""
 <article class="ch{" is-dark" if dark else ""}{" flip" if flip else ""}" id="{a["slug"]}" data-lb-group data-styles="{" ".join(a["styles"])}"{" data-dark" if dark else ""} aria-labelledby="ch-{a["slug"]}">
   <div class="ch-in">
@@ -884,7 +890,19 @@ def artist_page(a, nxt):
     back = ("/goscie/", "Goście") if a.get("guest") else (("/pmu/", "PMU") if a.get("pmu") else ("/artysci/", "Artyści"))
     chips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in a["styles"])
     hero_img = pic(first, f"Praca: {a['name']}", sizes="(min-width: 820px) 50vw, 100vw", eager="soft") if first else f'<div class="ap-noimg">{SUN}<p>Portfolio wkrótce. Zobacz prace na Instagramie.</p></div>'
-    gallery = (f'<section class="ap-works" aria-labelledby="ap-w-h"><h2 id="ap-w-h" class="h2 wrap-x">Prace</h2><ul class="works works-artist">{ws_html}</ul></section>'
+    allw = [] if a.get("pmu") else ALLW.get(a["slug"], [])
+    na = len(allw)
+    full = ""
+    if na > len(ws):
+        cells = "".join(
+            f'<li class="aw" style="--i:{min(k, 23)}"><button class="aw-btn" type="button" data-lb-open data-a="{a["slug"]}" data-full="/img/{fbase(i)}-1200.webp" data-cap="{E(t) + ". " if ha else ""}{E(a["name"])}{" · " + STYLE_L[st] if st else ""}" data-cursor="view">'
+            f'{pic(fbase(i), t, sizes="(min-width: 1280px) 16vw, (min-width: 820px) 20vw, 33vw")}</button></li>'
+            for k, (i, t, st, ha) in enumerate(allw))
+        full = (f'<div class="ap-more wrap-x"><button class="ap-toggle" type="button" aria-expanded="false" aria-controls="ap-all" data-ap-toggle>'
+                f'<span class="ap-toggle-t" data-open-t="Zwiń galerię">Wszystkie prace</span><span class="ap-toggle-n">{na}</span>{icon("arrow")}</button></div>'
+                f'<div class="ap-all" id="ap-all" data-lb-group hidden><ul class="aw-grid">{cells}</ul></div>')
+    gallery = (f'<section class="ap-works" aria-labelledby="ap-w-h"><h2 id="ap-w-h" class="h2 wrap-x">{"Wybrane prace" if full else "Prace"}</h2>'
+               f'<div data-lb-group><ul class="works works-artist">{ws_html}</ul></div>{full}</section>'
                if ws_html else "")
     q = f'?artysta={a["slug"]}'
     title = f"{a['name']}{' (' + a['full'] + ')' if a['full'] != a['name'] else ''}: tatuaż Wrocław | NASZA" if not a.get("pmu") else "Makijaż permanentny Wrocław | Kinga OJ | NASZA"

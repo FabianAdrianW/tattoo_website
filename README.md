@@ -44,12 +44,14 @@ Konfiguracja: `.pages.yml`. Panel edytuje tylko `content/`; wygląd, układ, men
 
 | Zakładka | Plik | Co zmienia |
 |---|---|---|
-| Artyści | `content/artysci.json` | kolejność, opisy, style, Instagram, prace (zdjęcie, styl, miejsce, opis), ukrywanie |
+| Artyści | `content/artysci.json` | kolejność, opisy, style, Instagram, prace (zdjęcie, wyróżniona, styl, miejsce, opis), ukrywanie |
 | Goście | `content/goscie.json` | guest spoty z terminem; pusta lista ukrywa sekcję na stronie głównej |
 | PMU | `content/pmu.json` | opis, zdjęcia przed/po |
 | Strona główna | `content/strona-glowna.json` | pokaz zdjęć na górze, pas zdjęć studia, wybór prac do galerii |
 | FAQ | `content/faq.json` | pytania w 4 kategoriach |
 | Dane studia | `content/studio.json` | godziny, telefon, e-mail, adres, dane firmy |
+
+Prace z zaznaczonym „Wyróżniona” (do 8, muszą mieć styl i miejsce) są na górze profilu, w galerii i na stronie głównej. Wszystkie prace artysty są na profilu pod przyciskiem „Wszystkie prace”. W podglądzie zdjęcia działa przybliżanie (klik, kółko, dwa palce) i przycisk „Chcę coś w tym stylu”, który otwiera formularz z wybranym artystą i linkiem do pracy (`?artysta=…&wzor=…`).
 
 Adres profilu artysty powstaje z pseudonimu (`Si_dyk` → `/artysci/si-dyk/`), więc zmiana pseudonimu zmienia adres.
 
@@ -88,7 +90,6 @@ Formularz: honeypot + minimalny czas wypełnienia (3 s), walidacja w przeglądar
 - [ ] Godziny otwarcia (panel → Dane studia)
 - [ ] Marchewa: opis (60–80 słów), style, Instagram (panel → Artyści)
 - [ ] Kinga OJ: opis i zakres usług PMU, Instagram (panel → PMU)
-- [ ] USMY: 3 zdjęcia z Dysku za duże do pobrania (image00007 2.jpeg, image00011.png, image00013.jpeg) — dodać przez panel albo po zmniejszeniu
 - [ ] Episode_47: daty guest spotu (panel → Goście → Termin)
 - [ ] Zgody artystów na publikację prac i zgody klientów widocznych na zdjęciach
 - [ ] Polityka prywatności (treść od prawnika, szkielet jest w /polityka-prywatnosci/)

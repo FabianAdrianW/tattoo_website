@@ -443,12 +443,38 @@ if (fq) {
   links[0]?.classList.add("is-on");
 }
 
-/* ---------- lightbox */
+/* ---------- lightbox: licznik, przybliżanie (klik, kółko, dwa palce), przesuwanie, CTA */
 const lb = $("[data-lb]");
 if (lb) {
-  const img = $("[data-lb-img]", lb), cap = $("[data-lb-cap]", lb);
-  let set = [], idx = 0;
-  const show = k => { idx = (k + set.length) % set.length; const b = set[idx]; img.src = b.dataset.full; img.alt = b.querySelector("img")?.alt || ""; cap.textContent = b.dataset.cap; };
+  const img = $("[data-lb-img]", lb), cap = $("[data-lb-cap]", lb), num = $("[data-lb-n]", lb), stage = $("[data-lb-stage]", lb), cta = $("[data-lb-cta]", lb);
+  let set = [], idx = 0, z = 1, tx = 0, ty = 0;
+  const apply = (anim = true) => {
+    img.style.transition = anim ? "" : "none";
+    img.style.transform = z > 1 ? `translate(${tx}px,${ty}px) scale(${z})` : "";
+    lb.classList.toggle("is-zoom", z > 1);
+  };
+  const clamp = () => {
+    const r = img.getBoundingClientRect(), lx = (r.width / z) * (z - 1) / 2, ly = (r.height / z) * (z - 1) / 2;
+    tx = Math.max(-lx, Math.min(lx, tx)); ty = Math.max(-ly, Math.min(ly, ty));
+  };
+  const zoomAt = (nz, cx, cy) => {
+    nz = Math.max(1, Math.min(4, nz));
+    const r = stage.getBoundingClientRect(), ox = cx - (r.left + r.width / 2), oy = cy - (r.top + r.height / 2);
+    tx = ox - (ox - tx) * (nz / z); ty = oy - (oy - ty) * (nz / z); z = nz;
+    if (z === 1) tx = ty = 0; else clamp();
+    apply();
+  };
+  const reset = () => { z = 1; tx = ty = 0; apply(false); };
+  const show = k => {
+    idx = (k + set.length) % set.length; const b = set[idx]; reset();
+    img.src = b.dataset.full; img.alt = b.querySelector("img")?.alt || ""; cap.textContent = b.dataset.cap;
+    num.textContent = set.length > 1 ? `${idx + 1} / ${set.length}` : "";
+    if (b.dataset.a) {
+      const u = new URL("/", location.origin); u.searchParams.set("artysta", b.dataset.a);
+      u.searchParams.set("wzor", b.dataset.full.replace(/-1200\.webp$/, "-1200.jpg")); u.hash = "kontakt";
+      cta.href = u.pathname + u.search + u.hash; cta.hidden = false;
+    } else cta.hidden = true;
+  };
   d.addEventListener("click", e => {
     const b = e.target.closest("[data-lb-open]"); if (!b) return;
     const scope = b.closest("[data-lb-group]") || d;
@@ -456,15 +482,61 @@ if (lb) {
     lb.showModal(); d.body.style.overflow = "hidden";
   });
   const close = () => { lb.close(); };
-  lb.addEventListener("close", () => { d.body.style.overflow = ""; });
+  lb.addEventListener("close", () => { d.body.style.overflow = ""; reset(); });
   $("[data-lb-close]", lb).addEventListener("click", close);
   $("[data-lb-prev]", lb).addEventListener("click", () => show(idx - 1));
   $("[data-lb-next]", lb).addEventListener("click", () => show(idx + 1));
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(idx - 1); if (e.key === "ArrowRight") show(idx + 1); });
-  let sx = 0; lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
-  lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); });
+  lb.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") show(idx - 1); if (e.key === "ArrowRight") show(idx + 1);
+    if (e.key === "+" || e.key === "=") { const r = stage.getBoundingClientRect(); zoomAt(z * 1.5, r.left + r.width / 2, r.top + r.height / 2); }
+    if (e.key === "-" || e.key === "0") reset();
+  });
+  stage.addEventListener("wheel", e => { e.preventDefault(); zoomAt(z * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, { passive: false });
+  /* wskaźniki: klik = przybliż/oddal, przeciągnięcie = przesuń, dwa palce = pinch, przesunięcie w bok bez zoomu = następna praca */
+  const pts = new Map(); let moved = false, sx = 0, sy = 0, st = 0, pd = 0, pz = 1;
+  stage.addEventListener("pointerdown", e => {
+    stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved = false; sx = e.clientX; sy = e.clientY; st = Date.now();
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pd = Math.hypot(a.x - b.x, a.y - b.y); pz = z; }
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return;
+    const p = pts.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 6) moved = true;
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()], nd = Math.hypot(a.x - b.x, a.y - b.y);
+      zoomAt(pz * nd / pd, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    } else if (z > 1) { tx += dx; ty += dy; clamp(); apply(false); }
+  });
+  const up = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
+    if (pts.size) return;
+    const dx = e.clientX - sx;
+    if (!moved && Date.now() - st < 400) { z > 1 ? reset() : zoomAt(2.5, e.clientX, e.clientY); }
+    else if (z === 1 && Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+  };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
 }
+
+/* ---------- profil artysty: rozwijana pełna galeria */
+$$("[data-ap-toggle]").forEach(b => {
+  const box = d.getElementById(b.getAttribute("aria-controls")), t = $(".ap-toggle-t", b), t0 = t.textContent;
+  b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(open)); t.textContent = open ? t.dataset.openT : t0;
+    if (open) {
+      box.hidden = false; box.style.height = "0px";
+      requestAnimationFrame(() => { box.style.height = box.scrollHeight + "px"; box.classList.add("is-open"); });
+      box.addEventListener("transitionend", function f(ev) { if (ev.target !== box) return; box.style.height = ""; box.removeEventListener("transitionend", f); });
+    } else {
+      box.style.height = box.scrollHeight + "px"; box.classList.remove("is-open");
+      requestAnimationFrame(() => { box.style.height = "0px"; });
+      box.addEventListener("transitionend", function f(ev) { if (ev.target !== box) return; box.hidden = true; box.style.height = ""; box.removeEventListener("transitionend", f); });
+      b.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    }
+  });
+});
 
 /* ---------- FAQ: płynne otwieranie */
 $$(".qa").forEach(q => {
@@ -530,6 +602,13 @@ const form = $("[data-form]");
 if (form) {
   const q = new URLSearchParams(location.search).get("artysta");
   if (q && form.artist.querySelector(`option[value="${CSS.escape(q)}"]`)) form.artist.value = q;
+  const wz = new URLSearchParams(location.search).get("wzor");
+  if (wz && /^\/img\/[\w.-]+$/.test(wz) && form.idea && !form.idea.value) {
+    form.idea.value = `Podoba mi się ta praca: ${location.origin}${wz}\n\n`;
+    const pv = d.createElement("p"); pv.className = "f-ref";
+    const im = d.createElement("img"); im.src = wz; im.alt = "Wybrana praca"; im.width = 56; im.height = 70;
+    pv.append(im, d.createTextNode("W opisie jest już link do tej pracy. Dopisz, co chcesz zmienić albo dodać.")); form.idea.closest(".f").prepend(pv);
+  }
   $("[data-t]", form).value = Date.now();
   const status = $("[data-status]", form), btn = $("[data-submit]", form), btnT = $("[data-submit-t]", form);
   const ok = $("[data-ok]", form), input = $("#f-files"), drop = $("[data-drop]", form), thumbs = $("[data-thumbs]", form);

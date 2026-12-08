@@ -13,22 +13,65 @@
       "specialty": "fine line, mikrorealizm, black & grey, autorskie projekty, freehand, motywy botaniczne i zwierzęce",
       "works": [
         {
-          "image": "/media/prace/cadi-1.jpg",
-          "style": "fineline",
-          "spot": "tulow",
-          "alt": "Lilia w czarno-białym mikrorealizmie na biodrze"
-        },
-        {
           "image": "/media/prace/cadi-2.jpg",
           "style": "blackwork",
           "spot": "plecy",
-          "alt": "Ornamentalny blackwork na całych plecach"
+          "alt": "Ornamentalny blackwork na całych plecach",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/cadi-1.jpg",
+          "style": "fineline",
+          "spot": "tulow",
+          "alt": "Lilia w czarno-białym mikrorealizmie na biodrze",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/cadi-8.jpg",
+          "style": "fineline",
+          "spot": "plecy",
+          "alt": "Kwiat lilii w cienkiej linii na łopatce",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/cadi-4.jpg",
+          "style": "fineline",
+          "spot": "tulow",
+          "alt": "Lilie w czarno-białym mikrorealizmie na boku",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/cadi-7.jpg",
+          "style": "fineline",
+          "spot": "plecy",
+          "alt": "Czaszka jelenia z porożem na plecach",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/cadi-5.jpg",
+          "style": "fineline",
+          "spot": "noga",
+          "alt": "Pnącze z liśćmi opasające udo",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/cadi-6.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Gałązka kwiatu na barku",
+          "featured": true
         },
         {
           "image": "/media/prace/cadi-3.jpg",
           "style": "blackwork",
           "spot": "plecy",
-          "alt": "Ten sam ornament na plecach w plenerze"
+          "alt": "Ten sam ornament na plecach w plenerze",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/cadi-10.jpg",
+          "alt": "",
+          "featured": false
         }
       ],
       "hidden": false
@@ -45,22 +88,415 @@
       "specialty": "mikrorealizm, fineline, black & grey",
       "works": [
         {
+          "image": "/media/prace/sliwka-30.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Szklany łabędź w mikrorealizmie",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sliwka-43.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Antyczna głowa rzeźby na przedramieniu",
+          "featured": true
+        },
+        {
           "image": "/media/prace/sliwka-1.jpg",
           "style": "fineline",
           "spot": "reka",
-          "alt": "Miniaturowy koń trojański w mikrorealizmie"
+          "alt": "Miniaturowy koń trojański w mikrorealizmie",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sliwka-69.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Karta tarota Wisielec w cienkiej linii",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sliwka-70.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Dudek w czarno-białym mikrorealizmie",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sliwka-23.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Szop z motylimi skrzydłami",
+          "featured": true
         },
         {
           "image": "/media/prace/sliwka-2.jpg",
           "style": "fineline",
           "spot": "reka",
-          "alt": "Pszczoła w czarno-białym mikrorealizmie"
+          "alt": "Pszczoła w czarno-białym mikrorealizmie",
+          "featured": true
         },
         {
           "image": "/media/prace/sliwka-3.jpg",
           "style": "fineline",
           "spot": "reka",
-          "alt": "Pęknięty miecz w cienkiej linii na przedramieniu"
+          "alt": "Pęknięty miecz w cienkiej linii na przedramieniu",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sliwka-4.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-5.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-6.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-7.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-8.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-9.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-10.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-11.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-12.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-13.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-14.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-15.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-16.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-17.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-18.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-19.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-20.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-21.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-22.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-24.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-25.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-26.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-27.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-28.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-29.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-31.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-33.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-34.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-35.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-36.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-37.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-38.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-39.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-40.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-41.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-42.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-45.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-46.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-47.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-48.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-49.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-50.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-51.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-52.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-53.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-54.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-55.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-56.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-57.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-58.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-59.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-60.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-62.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-63.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-64.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-65.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-66.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-67.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-68.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-71.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-72.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-73.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-74.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-75.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-76.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-77.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-78.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-79.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-80.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-81.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sliwka-82.jpg",
+          "alt": "",
+          "featured": false
         }
       ],
       "hidden": false
@@ -81,19 +517,92 @@
           "image": "/media/prace/zlasu-1.jpg",
           "style": "kolor",
           "spot": "noga",
-          "alt": "Kolorowy bukiet polnych kwiatów z trzmielem na łydce"
+          "alt": "Kolorowy bukiet polnych kwiatów z trzmielem na łydce",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/zlasu-14.jpg",
+          "style": "kolor",
+          "spot": "reka",
+          "alt": "Wielka fala w kolorze na przedramieniu",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/zlasu-9.jpg",
+          "style": "kolor",
+          "spot": "plecy",
+          "alt": "Pejzaż z chmurami na łopatce",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/zlasu-5.jpg",
+          "style": "kolor",
+          "spot": "reka",
+          "alt": "Gałązka śliwek w kolorze",
+          "featured": true
         },
         {
           "image": "/media/prace/zlasu-2.jpg",
           "style": "kolor",
           "spot": "reka",
-          "alt": "Kolorowa butelka z płomieniem na ramieniu"
+          "alt": "Kolorowa butelka z płomieniem na ramieniu",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/zlasu-13.jpg",
+          "style": "kolor",
+          "spot": "tulow",
+          "alt": "Opalizująca muszla na biodrze",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/zlasu-12.jpg",
+          "style": "kolor",
+          "spot": "reka",
+          "alt": "Brzoskwinia na ramieniu",
+          "featured": true
         },
         {
           "image": "/media/prace/zlasu-3.jpg",
           "style": "kolor",
           "spot": "reka",
-          "alt": "Stos książek ze świecą i filiżanką w kolorze"
+          "alt": "Stos książek ze świecą i filiżanką w kolorze",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/zlasu-4.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/zlasu-6.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/zlasu-7.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/zlasu-8.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/zlasu-10.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/zlasu-11.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/zlasu-15.jpg",
+          "alt": "",
+          "featured": false
         }
       ],
       "hidden": false
@@ -114,49 +623,76 @@
           "image": "/media/prace/usmy-1.jpg",
           "style": "japan",
           "spot": "reka",
-          "alt": "Dwa rękawy w stylu japońskim: smok z karpiem koi i samuraj z gejszą"
+          "alt": "Dwa rękawy w stylu japońskim: smok z karpiem koi i samuraj z gejszą",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/usmy-10.jpg",
+          "style": "japan",
+          "spot": "klatka",
+          "alt": "Japoński bodysuit: klatka, brzuch i dwa rękawy",
+          "featured": true
         },
         {
           "image": "/media/prace/usmy-2.jpg",
           "style": "japan",
           "spot": "reka",
-          "alt": "Pełny rękaw z karpiem koi i chryzantemami na tle fal"
+          "alt": "Pełny rękaw z karpiem koi i chryzantemami na tle fal",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/usmy-11.jpg",
+          "style": "japan",
+          "spot": "plecy",
+          "alt": "Pełne plecy z maską hannya",
+          "featured": true
         },
         {
           "image": "/media/prace/usmy-3.jpg",
           "style": "japan",
           "spot": "reka",
-          "alt": "Rękaw z maską hannya i wężem w chmurach"
+          "alt": "Rękaw z maską hannya i wężem w chmurach",
+          "featured": true
         },
         {
           "image": "/media/prace/usmy-4.jpg",
           "style": "japan",
           "spot": "reka",
-          "alt": "Rękaw z jastrzębiem, sosną i falami"
-        },
-        {
-          "image": "/media/prace/usmy-5.jpg",
-          "style": "japan",
-          "spot": "plecy",
-          "alt": "Dwa japońskie plecy w trakcie: samuraj w konturze i Kintaro z karpiem w cieniowaniu"
+          "alt": "Rękaw z jastrzębiem, sosną i falami",
+          "featured": true
         },
         {
           "image": "/media/prace/usmy-6.jpg",
           "style": "japan",
           "spot": "reka",
-          "alt": "Kolorowy lew foo na przedramieniu"
+          "alt": "Kolorowy lew foo na przedramieniu",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/usmy-5.jpg",
+          "style": "japan",
+          "spot": "plecy",
+          "alt": "Dwa japońskie plecy w trakcie: samuraj w konturze i Kintaro z karpiem w cieniowaniu",
+          "featured": true
         },
         {
           "image": "/media/prace/usmy-7.jpg",
           "style": "oldschool",
           "spot": "reka",
-          "alt": "Mistrz Roshi na głowie pantery w tradycyjnej kresce"
+          "alt": "Mistrz Roshi na głowie pantery w tradycyjnej kresce",
+          "featured": false
         },
         {
           "image": "/media/prace/usmy-8.jpg",
           "style": "oldschool",
           "spot": "noga",
-          "alt": "Pikachu i Stitch w japońskim stylu na łydce"
+          "alt": "Pikachu i Stitch w japońskim stylu na łydce",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/usmy-9.jpg",
+          "alt": "",
+          "featured": false
         }
       ],
       "hidden": false
@@ -175,22 +711,365 @@
       "specialty": "traditional old school, blackwork, motywy organiczne i graficzne, duże formy, kolorowe akcenty",
       "works": [
         {
-          "image": "/media/prace/nessie-1.jpg",
-          "style": "dotwork",
+          "image": "/media/prace/nessie-14.jpg",
+          "style": "oldschool",
           "spot": "reka",
-          "alt": "Mandala w dotworku z odciskiem łapy"
+          "alt": "Para w sercu z kwiatami w old schoolu",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/nessie-4.jpg",
+          "style": "oldschool",
+          "spot": "reka",
+          "alt": "Sztylet z jeżynami w kolorze",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/nessie-59.jpg",
+          "style": "oldschool",
+          "spot": "noga",
+          "alt": "Sycylijska głowa w koronie z owoców na łydce",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/nessie-38.jpg",
+          "style": "oldschool",
+          "spot": "reka",
+          "alt": "Pantera z perłami w old schoolu",
+          "featured": true
         },
         {
           "image": "/media/prace/nessie-2.jpg",
           "style": "oldschool",
           "spot": "reka",
-          "alt": "Kolorowe słońce z chmurami i napisem"
+          "alt": "Kolorowe słońce z chmurami i napisem",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/nessie-19.jpg",
+          "style": "blackwork",
+          "spot": "klatka",
+          "alt": "Jeździec i konie w blackworku na klatce",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/nessie-1.jpg",
+          "style": "dotwork",
+          "spot": "reka",
+          "alt": "Mandala w dotworku z odciskiem łapy",
+          "featured": true
         },
         {
           "image": "/media/prace/nessie-3.jpg",
           "style": "blackwork",
           "spot": "reka",
-          "alt": "Jednolity blackout na przedramieniu"
+          "alt": "Jednolity blackout na przedramieniu",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/nessie-5.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-6.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-7.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-8.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-9.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-10.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-11.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-12.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-13.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-15.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-16.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-17.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-18.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-20.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-21.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-22.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-23.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-24.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-25.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-26.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-27.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-28.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-29.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-30.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-31.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-32.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-33.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-34.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-35.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-36.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-37.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-39.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-40.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-41.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-42.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-43.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-44.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-45.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-46.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-47.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-48.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-49.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-50.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-51.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-52.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-53.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-54.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-55.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-56.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-57.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-58.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-60.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-61.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-62.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-63.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-64.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-65.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-66.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-67.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-68.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/nessie-69.jpg",
+          "alt": "",
+          "featured": false
         }
       ],
       "hidden": false
@@ -207,22 +1086,80 @@
       "specialty": "blackwork, tatuaż graficzny i szkicowy, dark art, realizm surrealistyczny, fantasy i gothic",
       "works": [
         {
+          "image": "/media/prace/alex-12.jpg",
+          "style": "blackwork",
+          "spot": "reka",
+          "alt": "Rogata postać z czaszką jelenia w blackworku na ramieniu",
+          "featured": true
+        },
+        {
           "image": "/media/prace/alex-1.jpg",
           "style": "blackwork",
           "spot": "reka",
-          "alt": "Motyl z twarzą w skrzydłach na przedramieniu"
+          "alt": "Motyl z twarzą w skrzydłach na przedramieniu",
+          "featured": true
         },
         {
-          "image": "/media/prace/alex-2.jpg",
+          "image": "/media/prace/alex-4.jpg",
           "style": "blackwork",
-          "spot": "noga",
-          "alt": "Chrząszcz i kolczasta kula w blackworku"
+          "spot": "reka",
+          "alt": "Koronkowy motyl w blackworku na ramieniu",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/alex-11.jpg",
+          "style": "blackwork",
+          "spot": "reka",
+          "alt": "Lilie i owady płynące przez bark i ramię",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/alex-7.jpg",
+          "style": "blackwork",
+          "spot": "klatka",
+          "alt": "Ćma w blackworku na mostku",
+          "featured": true
         },
         {
           "image": "/media/prace/alex-3.jpg",
           "style": "blackwork",
           "spot": "reka",
-          "alt": "Mroczne kwiaty płynące przez bark i ramię"
+          "alt": "Mroczne kwiaty płynące przez bark i ramię",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/alex-2.jpg",
+          "style": "blackwork",
+          "spot": "noga",
+          "alt": "Chrząszcz i kolczasta kula w blackworku",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/alex-10.jpg",
+          "style": "blackwork",
+          "spot": "klatka",
+          "alt": "Ozdobne nożyczki w czerni na obojczyku",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/alex-5.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/alex-6.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/alex-8.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/alex-9.jpg",
+          "alt": "",
+          "featured": false
         }
       ],
       "hidden": false
@@ -239,22 +1176,65 @@
       "specialty": "Japanese traditional, irezumi, rękawy, nogawki, kompozycje na klatce",
       "works": [
         {
+          "image": "/media/prace/horo-3.jpg",
+          "style": "japan",
+          "spot": "klatka",
+          "alt": "Dwa rękawy irezumi i klatka piersiowa",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/horo-4.jpg",
+          "style": "japan",
+          "spot": "klatka",
+          "alt": "Rękaw i klatka z piwoniami i falami",
+          "featured": true
+        },
+        {
           "image": "/media/prace/horo-1.jpg",
           "style": "japan",
           "spot": "reka",
-          "alt": "Rękaw irezumi ze smokiem, falami i kwiatami wiśni"
+          "alt": "Rękaw irezumi ze smokiem, falami i kwiatami wiśni",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/horo-5.jpg",
+          "style": "japan",
+          "spot": "reka",
+          "alt": "Rękaw irezumi z karpiem koi",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/horo-7.jpg",
+          "style": "japan",
+          "spot": "reka",
+          "alt": "Rękaw z karpiem w falach i chmurach",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/horo-8.jpg",
+          "style": "japan",
+          "spot": "noga",
+          "alt": "Irezumi na całej nodze",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/horo-6.jpg",
+          "style": "japan",
+          "spot": "noga",
+          "alt": "Piwonia w falach na udzie",
+          "featured": true
         },
         {
           "image": "/media/prace/horo-2.jpg",
           "style": "japan",
           "spot": "klatka",
-          "alt": "Rękaw z maską hannya i kontur drugiego rękawa"
+          "alt": "Rękaw z maską hannya i kontur drugiego rękawa",
+          "featured": true
         },
         {
-          "image": "/media/prace/horo-3.jpg",
-          "style": "japan",
-          "spot": "klatka",
-          "alt": "Dwa rękawy irezumi i klatka piersiowa"
+          "image": "/media/prace/horo-9.jpg",
+          "alt": "",
+          "featured": false
         }
       ],
       "hidden": false
@@ -272,22 +1252,100 @@
       "specialty": "natura, mitologia, dotwork, rycina",
       "works": [
         {
+          "image": "/media/prace/kita-4.jpg",
+          "style": "dotwork",
+          "spot": "noga",
+          "alt": "Stający dęba koń w dotworku na udzie",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/kita-9.jpg",
+          "style": "dotwork",
+          "spot": "reka",
+          "alt": "Wilk w owczej skórze w stylu ryciny",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/kita-10.jpg",
+          "style": "dotwork",
+          "spot": "tulow",
+          "alt": "Czaszka w kwiatach pod biustem",
+          "featured": true
+        },
+        {
           "image": "/media/prace/kita-1.jpg",
           "style": "dotwork",
           "spot": "reka",
-          "alt": "Czaszka kota w dotworku na ramieniu"
+          "alt": "Czaszka kota w dotworku na ramieniu",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/kita-11.jpg",
+          "style": "dotwork",
+          "spot": "noga",
+          "alt": "Krokodyl w dotworku na udzie",
+          "featured": true
         },
         {
           "image": "/media/prace/kita-2.jpg",
           "style": "dotwork",
           "spot": "reka",
-          "alt": "Czaszka przebita strzałami w stylu ryciny"
+          "alt": "Czaszka przebita strzałami w stylu ryciny",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/kita-14.jpg",
+          "style": "dotwork",
+          "spot": "reka",
+          "alt": "Postać z czerwonym balonem na przedramieniu",
+          "featured": true
         },
         {
           "image": "/media/prace/kita-3.jpg",
           "style": "dotwork",
           "spot": "klatka",
-          "alt": "Ptaki i borówki na obojczykach"
+          "alt": "Ptaki i borówki na obojczykach",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/kita-6.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/kita-7.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/kita-8.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/kita-12.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/kita-13.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/kita-15.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/kita-16.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/kita-18.jpg",
+          "alt": "",
+          "featured": false
         }
       ],
       "hidden": false
@@ -306,22 +1364,100 @@
       "specialty": "mikrorealizm, dotwork, motywy zwierzęce i portretowe, liternictwo",
       "works": [
         {
+          "image": "/media/prace/sidyk-9.jpg",
+          "style": "blackwork",
+          "spot": "plecy",
+          "alt": "Czarne skrzydła na plecach",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sidyk-4.jpg",
+          "style": "blackwork",
+          "spot": "noga",
+          "alt": "Aniołek z liternictwem w czerni i szarości",
+          "featured": true
+        },
+        {
           "image": "/media/prace/sidyk-1.jpg",
           "style": "fineline",
           "spot": "reka",
-          "alt": "Sarna w celowniku z gotyckim ornamentem"
+          "alt": "Sarna w celowniku z gotyckim ornamentem",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sidyk-12.jpg",
+          "style": "blackwork",
+          "spot": "reka",
+          "alt": "Surrealistyczna twarz na ramieniu",
+          "featured": true
         },
         {
           "image": "/media/prace/sidyk-2.jpg",
           "style": "blackwork",
           "spot": "noga",
-          "alt": "Szkielet w kapeluszu z kosą na udzie"
+          "alt": "Szkielet w kapeluszu z kosą na udzie",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sidyk-6.jpg",
+          "style": "blackwork",
+          "spot": "noga",
+          "alt": "Portret z dłonią przy twarzy na udzie",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sidyk-10.jpg",
+          "style": "blackwork",
+          "spot": "noga",
+          "alt": "Długi sztylet wzdłuż nogi",
+          "featured": true
         },
         {
           "image": "/media/prace/sidyk-3.jpg",
           "style": "blackwork",
           "spot": "tulow",
-          "alt": "Biegnący pies rozmyty w czerni na biodrze"
+          "alt": "Biegnący pies rozmyty w czerni na biodrze",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/sidyk-5.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sidyk-7.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sidyk-8.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sidyk-11.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sidyk-13.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sidyk-14.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sidyk-15.jpg",
+          "alt": "",
+          "featured": false
+        },
+        {
+          "image": "/media/prace/sidyk-16.jpg",
+          "alt": "",
+          "featured": false
         }
       ],
       "hidden": false
@@ -342,13 +1478,29 @@
           "image": "/media/prace/marchewa-1.jpg",
           "style": "blackwork",
           "spot": "reka",
-          "alt": "Gotycki ornament na barku i ramieniu"
+          "alt": "Gotycki ornament na barku i ramieniu",
+          "featured": true
         },
         {
           "image": "/media/prace/marchewa-2.jpg",
           "style": "fineline",
           "spot": "dlon",
-          "alt": "Drobne róże i gałązki na palcach"
+          "alt": "Drobne róże i gałązki na palcach",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/marchewa-3.jpg",
+          "style": "fineline",
+          "spot": "tulow",
+          "alt": "Drobna róża na żebrach",
+          "featured": true
+        },
+        {
+          "image": "/media/prace/marchewa-4.jpg",
+          "style": "fineline",
+          "spot": "reka",
+          "alt": "Napis w cienkiej linii na przedramieniu",
+          "featured": true
         }
       ],
       "hidden": false

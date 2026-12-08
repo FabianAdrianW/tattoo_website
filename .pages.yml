@@ -44,7 +44,7 @@ content:
     - {name: bio, label: Opis, type: text, description: '60–80 słów. Co robi, z czego czerpie, na co stawia.'}
     - {name: specialty, label: Specjalizacja, type: string}
     - name: works
-      label: Prace
+      label: Prace (wyróżnione pokazują się na górze profilu i w galerii, reszta po kliknięciu „Wszystkie prace”)
       type: object
       list:
         collapsible: {collapsed: true, summary: '{alt}'}
@@ -54,10 +54,11 @@ content:
         type: image
         required: true
         options: {path: content/media/prace}
+      - {name: featured, label: Wyróżniona, type: boolean, default: false, description: 'Do 8 najlepszych. Wyróżniona praca potrzebuje stylu i miejsca na ciele.'}
       - name: style
         label: Styl
         type: select
-        required: true
+        required: false
         options:
           values:
           - {value: fineline, label: Fineline i mikrorealizm}
@@ -69,7 +70,7 @@ content:
       - name: spot
         label: Miejsce na ciele
         type: select
-        required: true
+        required: false
         options:
           values:
           - {value: reka, label: Ręka}
