@@ -1001,3 +1001,11 @@ html.menu-lock{overflow:hidden;background:#0A0B0A}
   .ftr-bot{margin-top:1.25rem;padding-block:1.25rem;font-size:.75rem}
 }
 @media (min-width:820px){.ph-media img{object-position:var(--ph-pos-d,var(--ph-pos))}}
+
+/* intro przy pierwszym wejściu: obracające się logo, znika gdy ruszy wideo (maks. 1,2 s) */
+.intro{display:none}
+html.has-intro .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:96;background:#0A0B0A;transition:transform 650ms var(--ease-in-out)}
+html.has-intro .intro img{width:3.5rem;height:3.5rem;animation:spin 1.6s linear infinite}
+html.intro-out .intro{transform:translateY(-100%)}
+html.has-intro body{overflow:hidden}
+html.has-intro:not(.intro-out) .hero-h .line>*,html.has-intro:not(.intro-out) .hero-p,html.has-intro:not(.intro-out) .hero-ctas{animation-play-state:paused}

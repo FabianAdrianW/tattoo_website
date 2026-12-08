@@ -419,11 +419,16 @@ def index():
     hero_set = ", ".join(f"/img/{hb}-{x}.webp {x}w" for x in (640, 1200, 1920) if ipath(f"{hb}-{x}.webp").exists())
     extra = ('<link rel="preload" as="image" type="image/webp" href="/video/hero-poster.webp" media="(min-width: 1024px)" fetchpriority="high">'
              '<link rel="preload" as="image" type="image/webp" href="/video/hero-m-poster.webp" media="(max-width: 1023px)" fetchpriority="high">'
+             '<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("intro")&&!sessionStorage.getItem("wipe")){'
+             'var h=document.documentElement,x=0;h.classList.add("has-intro");sessionStorage.setItem("intro","1");'
+             'window.__introEnd=function(){if(x)return;x=1;h.classList.add("intro-out");setTimeout(function(){h.classList.remove("has-intro","intro-out")},700)};'
+             'setTimeout(window.__introEnd,1200)}}catch(e){}</script>'
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     h = head("Studio tatuażu Wrocław | NASZA Tattoo Shop",
              "Studio tatuażu we wrocławskiej kamienicy. Fineline, mikrorealizm, blackwork, dotwork, irezumi i old school. Opisz pomysł, a dobierzemy artystę.",
              "/", extra=extra)
     main = f"""
+<div class="intro" aria-hidden="true"><img src="/img/logo-nasza.svg" alt="" width="64" height="64"></div>
 <section class="hero" aria-labelledby="hero-h" data-dark>
   <div class="hero-media">
     {slides}

@@ -167,18 +167,19 @@ if (heroMedia && heroVideo) {
     heroVideo.pause(); heroVideo.removeAttribute("src"); $$("source", heroVideo).forEach(s => s.remove()); heroVideo.load(); heroVideo.remove();
     if (first) { first.classList.add("is-gone"); setTimeout(() => first.remove(), 1700); }
   };
-  if (reduce || saveData) fallback();
+  if (reduce || saveData) { fallback(); if (window.__introEnd) window.__introEnd(); }
   else {
     const onPlay = () => {
       if (videoOn) return;
       videoOn = true; clearInterval(slideTimer);
       heroVideo.classList.add("is-on");
+      if (window.__introEnd) setTimeout(window.__introEnd, Math.max(0, 500 - performance.now()));
       setTimeout(() => heroMedia.classList.add("has-video"), 600);
     };
     if (!heroVideo.paused && heroVideo.currentTime > 0) onPlay();
     heroVideo.addEventListener("playing", onPlay, { once: true });
     const p = heroVideo.play();
-    if (p) p.catch(() => { /* autoplay zablokowany (np. oszczędzanie baterii) */ setTimeout(fallback, 0); });
+    if (p) p.catch(() => { /* autoplay zablokowany (np. oszczędzanie baterii) */ setTimeout(fallback, 0); if (window.__introEnd) window.__introEnd(); });
     setTimeout(() => { if (!videoOn) fallback(); }, 5000);
     d.addEventListener("visibilitychange", () => { if (videoOn && !d.hidden) heroVideo.play().catch(() => {}); });
   }
