@@ -749,7 +749,7 @@ def pmu_page():
              "Makijaż permanentny brwi w studiu NASZA Tattoo Shop we Wrocławiu. Zobacz efekty przed i po, zapytaj o wolny termin.",
              "/pmu/")
     cov = PMU_COVER or (PMU_WORKS[0] if PMU_WORKS else None)
-    top = (person_hero(cov[0], cov[1], "Makijaż permanentny", p["name"], "pmu-h", h="h1", pos="50% 30%", pos_d="50% 40%")
+    top = (person_hero(cov[0], cov[1], "Makijaż permanentny", p["name"], "pmu-h", h="h1", pos="50% 8%", pos_d="50% 6%")
            if cov else f'<h1 class="sr" id="pmu-h">{E(p["name"])}: makijaż permanentny</h1>')
     main = top + f"""
 <section class="gp gp-pmu gp-after" id="{p["slug"]}" data-lb-group aria-label="{E(p["name"])}: opis i efekty">
