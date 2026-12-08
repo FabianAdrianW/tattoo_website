@@ -450,6 +450,8 @@ if (lb) {
   const img = q("[data-lb-img]"), cap = q("[data-lb-cap]"), num = q("[data-lb-n]"), num2 = q("[data-lb-n2]"), stage = q("[data-lb-stage]"), cta = q("[data-lb-cta]");
   const bg = q("[data-lb-bg]"), strip = q("[data-lb-strip]"), stripW = q("[data-lb-stripw]"), side = q("[data-lb-side]");
   const aLink = q("[data-lb-artist]"), aName = q("[data-lb-aname]"), title = q("[data-lb-title]"), style = q("[data-lb-style]");
+  const nexta = q("[data-lb-nexta]"), nextaImg = q("[data-lb-nexta-img]"), nextaName = q("[data-lb-nexta-name]");
+  let ctx = null;
   const more = q("[data-lb-more]"), moreG = q("[data-lb-more-g]"), mName = q("[data-lb-mname]"), prof = q("[data-lb-prof]");
   let names = {}; try { names = JSON.parse(lb.dataset.names || "{}"); } catch (_) {}
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
@@ -482,6 +484,11 @@ if (lb) {
       im.src = thumb(b); im.alt = ""; im.loading = "lazy"; im.decoding = "async";
       bt.append(im); bt.addEventListener("click", () => show(k, k > idx ? 1 : -1)); li.append(bt); strip.append(li);
     });
+    if (ctx) {
+      const li = d.createElement("li"), a = d.createElement("a");
+      a.className = "lb-th lb-th-next"; a.href = ctx.dataset.nextHref; a.setAttribute("aria-label", `Następny artysta: ${ctx.dataset.nextName}`);
+      a.innerHTML = `<span>Dalej</span><b></b>`; a.querySelector("b").textContent = ctx.dataset.nextName; li.append(a); strip.append(li);
+    }
   };
   const syncStrip = () => {
     const ths = $$(".lb-th", strip); ths.forEach((t, k) => t.toggleAttribute("aria-current", k === idx));
@@ -526,7 +533,19 @@ if (lb) {
     renderMore(b); syncStrip(); preload();
   };
   const open = b => {
+    ctx = b.closest("[data-next-href]");
+    if (ctx) {
+      nexta.href = ctx.dataset.nextHref; nextaName.textContent = ctx.dataset.nextName;
+      nextaImg.src = ctx.dataset.nextImg || ""; nextaImg.parentElement.hidden = !ctx.dataset.nextImg;
+    }
+    nexta.hidden = !ctx;
     set = scopeSet(b); if (!set.includes(b)) set = [b];
+    /* z wybranych prac na profilu: podgląd od razu przechodzi przez całą galerię artysty */
+    const full = b.closest(".ap-works")?.querySelector(".ap-all");
+    if (full && !full.contains(b)) {
+      const all = $$("[data-lb-open]", full), m = all.find(x => x.dataset.full === b.dataset.full);
+      if (m) { set = all; b = m; }
+    }
     renderStrip(); show(set.indexOf(b));
     if (!lb.open) { lb.showModal(); d.body.style.overflow = "hidden"; }
   };

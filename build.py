@@ -343,6 +343,7 @@ def lightbox():
     <a class="btn btn-sun lb-cta" href="/#kontakt" data-lb-cta hidden><span>Chcę coś w tym stylu</span>{icon("arrow")}</a>
     <div class="lb-more" data-lb-more hidden><p class="lb-more-h">Więcej od <span data-lb-mname></span></p><ul class="lb-more-g" data-lb-more-g></ul>
       <a class="lnk-arrow lb-prof" href="/artysci/" data-lb-prof>Profil artysty {icon("arrow")}</a></div>
+    <a class="lb-nexta" href="/artysci/" data-lb-nexta hidden><span class="lb-eb">Następny artysta</span><span class="lb-nexta-row"><span class="lb-nexta-img"><img alt="" data-lb-nexta-img></span><b data-lb-nexta-name></b>{icon("arrow")}</span></a>
   </aside>
   <div class="lb-strip" data-lb-stripw><ol class="lb-strip-l" data-lb-strip></ol></div>
 </dialog>"""
@@ -903,6 +904,7 @@ def artist_page(a, nxt):
     back = ("/goscie/", "Goście") if a.get("guest") else (("/pmu/", "PMU") if a.get("pmu") else ("/artysci/", "Artyści"))
     chips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in a["styles"])
     hero_img = pic(first, f"Praca: {a['name']}", sizes="(min-width: 820px) 50vw, 100vw", eager="soft") if first else f'<div class="ap-noimg">{SUN}<p>Portfolio wkrótce. Zobacz prace na Instagramie.</p></div>'
+    nfirst = next((fbase(w[0]) for w in WORKS if w[1] == nxt["slug"]), None)
     allw = [] if a.get("pmu") else ALLW.get(a["slug"], [])
     na = len(allw)
     full = ""
@@ -914,13 +916,14 @@ def artist_page(a, nxt):
         full = (f'<div class="ap-more wrap-x"><button class="ap-toggle" type="button" aria-expanded="false" aria-controls="ap-all" data-ap-toggle>'
                 f'<span class="ap-toggle-t" data-open-t="Zwiń galerię">Wszystkie prace</span><span class="ap-toggle-n">{na}</span>{icon("arrow")}</button></div>'
                 f'<div class="ap-all" id="ap-all" data-lb-group hidden><ul class="aw-grid">{cells}</ul></div>')
-    gallery = (f'<section class="ap-works" aria-labelledby="ap-w-h"><h2 id="ap-w-h" class="h2 wrap-x">{"Wybrane prace" if full else "Prace"}</h2>'
+    nx = (f' data-next-href="/artysci/{nxt["slug"]}/" data-next-name="{E(nxt["name"])}"'
+          + (f' data-next-img="/img/{nfirst}-640.webp"' if nfirst else "")) if not a.get("pmu") else ""
+    gallery = (f'<section class="ap-works"{nx} aria-labelledby="ap-w-h"><h2 id="ap-w-h" class="h2 wrap-x">{"Wybrane prace" if full else "Prace"}</h2>'
                f'<div data-lb-group><ul class="works works-artist">{ws_html}</ul></div>{full}</section>'
                if ws_html else "")
     q = f'?artysta={a["slug"]}'
     title = f"{a['name']}{' (' + a['full'] + ')' if a['full'] != a['name'] else ''}: tatuaż Wrocław | NASZA" if not a.get("pmu") else "Makijaż permanentny Wrocław | Kinga OJ | NASZA"
     desc = (a["bio"][:150].rsplit(" ", 1)[0] + "…") if not a["bio"].startswith("[") else f"{a['name']} w studiu NASZA Tattoo Shop we Wrocławiu."
-    nfirst = next((fbase(w[0]) for w in WORKS if w[1] == nxt["slug"]), None)
     h = head(title, desc, f"/artysci/{a['slug']}/")
     main = f"""
 <section class="ap-hero" data-dark>
