@@ -131,6 +131,11 @@ for i, w in enumerate(_p.get("works") or []):
     if base:
         wid = f"{PMU['slug']}-{len(PMU_WORKS) + 1}"; WORK_IMG[wid] = base
         PMU_WORKS.append((wid, (w.get("alt") or "").strip() or "Makijaż permanentny brwi"))
+# zdjęcie na górze: osobne (np. sama połowa „po” z kolażu przed/po), inaczej pierwsza praca
+PMU_COVER = None
+if (_cb := img(_p.get("cover"))):
+    WORK_IMG[f"{PMU['slug']}-cover"] = _cb
+    PMU_COVER = (f"{PMU['slug']}-cover", (_p.get("cover_alt") or "").strip() or "Makijaż permanentny brwi")
 
 def fbase(work_id):
     return WORK_IMG[work_id]
@@ -240,7 +245,7 @@ def head(title, desc, path, og="/img/og.jpg", extra=""):
 </head>"""
 
 MENU = [("/artysci/", "Artyści", "horo-1"), ("/galeria/", "Galeria", "zlasu-1"), ("/#studio", "Studio", "studio-curiosity"),
-        ("/goscie/", "Goście", "ep47-3"), ("/pmu/", "PMU", "kinga-1"), ("/vouchery/", "Vouchery", "studio-merch"),
+        ("/goscie/", "Goście", "ep47-3"), ("/pmu/", "PMU", WORK_IMG[PMU_COVER[0]] if PMU_COVER else "kinga-1"), ("/vouchery/", "Vouchery", "studio-merch"),
         ("/faq/", "FAQ", "studio-prints"), ("/#kontakt", "Kontakt", "studio-machine")]
 
 def voucher_card(live=False):
@@ -739,12 +744,13 @@ def pmu_page():
     p = PMU
     pw = "".join(
         f'<li class="work"><button class="work-btn" type="button" data-lb-open data-full="/img/{fbase(i)}-1200.webp" data-cap="{E(t)}" data-cursor="view">{pic(fbase(i), t, sizes="(min-width: 820px) 45vw, 100vw")}</button></li>'
-        for i, t in PMU_WORKS[1:])
+        for i, t in (PMU_WORKS if PMU_COVER else PMU_WORKS[1:]))
     h = head("Makijaż permanentny brwi Wrocław | NASZA Tattoo Shop",
              "Makijaż permanentny brwi w studiu NASZA Tattoo Shop we Wrocławiu. Zobacz efekty przed i po, zapytaj o wolny termin.",
              "/pmu/")
-    top = (person_hero(PMU_WORKS[0][0], PMU_WORKS[0][1], "Makijaż permanentny", p["name"], "pmu-h", h="h1", pos="50% 40%", pos_d="50% 74%")
-           if PMU_WORKS else f'<h1 class="sr" id="pmu-h">{E(p["name"])}: makijaż permanentny</h1>')
+    cov = PMU_COVER or (PMU_WORKS[0] if PMU_WORKS else None)
+    top = (person_hero(cov[0], cov[1], "Makijaż permanentny", p["name"], "pmu-h", h="h1", pos="50% 30%", pos_d="50% 40%")
+           if cov else f'<h1 class="sr" id="pmu-h">{E(p["name"])}: makijaż permanentny</h1>')
     main = top + f"""
 <section class="gp gp-pmu gp-after" id="{p["slug"]}" data-lb-group aria-label="{E(p["name"])}: opis i efekty">
   <div class="gp-in wrap-x">

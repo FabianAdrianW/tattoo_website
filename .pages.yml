@@ -165,8 +165,14 @@ content:
   - {name: tags, label: Krótko, type: string, description: Np. makijaż permanentny brwi}
   - {name: bio, label: Opis i zakres usług, type: text}
   - {name: specialty, label: Specjalizacja, type: string}
+  - name: cover
+    label: Duże zdjęcie na górze
+    type: image
+    description: 'Jedno zdjęcie, bez kolażu przed/po (szeroki kadr przetnie kolaż). Puste = pierwszy efekt z listy.'
+    options: {path: content/media/prace}
+  - {name: cover_alt, label: Co jest na dużym zdjęciu, type: string}
   - name: works
-    label: Efekty (pierwsze to duże zdjęcie na górze)
+    label: Efekty przed/po
     type: object
     list:
       collapsible: {collapsed: true, summary: '{alt}'}
