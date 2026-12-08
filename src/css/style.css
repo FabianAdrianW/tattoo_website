@@ -1009,3 +1009,5 @@ html.has-intro .intro img{width:3.5rem;height:3.5rem;animation:spin 1.6s linear 
 html.intro-out .intro{transform:translateY(-100%)}
 html.has-intro body{overflow:hidden}
 html.has-intro:not(.intro-out) .hero-h .line>*,html.has-intro:not(.intro-out) .hero-p,html.has-intro:not(.intro-out) .hero-ctas{animation-play-state:paused}
+/* zielona otoczka (Lamperia z logo) na tytułach i dużych napisach */
+.h2,.huge,.statement,.card-name,.pr-step h3,.pr-num,.tile-more-n,.split-name,.cp-h,.ch-name,.cp-more-t,.g-h,.g-cta-t,.gp-name,.fq-h,.fq-group h2,.fq-cta-t,.ftr-big,.ftr-word,.ap-name,.next-name,.vt-h,.vp-h,.ph-name{-webkit-text-stroke:max(2px,.028em) var(--lamperia);paint-order:stroke fill}
