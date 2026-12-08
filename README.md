@@ -88,7 +88,7 @@ Formularz: honeypot + minimalny czas wypełnienia (3 s), walidacja w przeglądar
 - [ ] Godziny otwarcia (panel → Dane studia)
 - [ ] Marchewa: opis (60–80 słów), style, Instagram (panel → Artyści)
 - [ ] Kinga OJ: opis i zakres usług PMU, Instagram (panel → PMU)
-- [ ] USMY: zdjęcia prac (folder na Dysku jest pusty)
+- [ ] USMY: 3 zdjęcia z Dysku za duże do pobrania (image00007 2.jpeg, image00011.png, image00013.jpeg) — dodać przez panel albo po zmniejszeniu
 - [ ] Episode_47: daty guest spotu (panel → Goście → Termin)
 - [ ] Zgody artystów na publikację prac i zgody klientów widocznych na zdjęciach
 - [ ] Polityka prywatności (treść od prawnika, szkielet jest w /polityka-prywatnosci/)

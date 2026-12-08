@@ -109,7 +109,56 @@
       "tags": "old school · motywy japońskie · rękawy",
       "bio": "Robi wyraziste tatuaże w klasycznym duchu old schoolu oraz motywy z japońskiej tradycji i popkultury. Dobrze czuje się w małych projektach i w dużych, spójnych formach. Rękawy i rozbudowane kompozycje na tułowiu i plecach to jego specjalność.",
       "specialty": "traditional / old school, motywy japońskie, duże formy",
-      "works": [],
+      "works": [
+        {
+          "image": "/media/prace/usmy-1.jpg",
+          "style": "japan",
+          "spot": "reka",
+          "alt": "Dwa rękawy w stylu japońskim: smok z karpiem koi i samuraj z gejszą"
+        },
+        {
+          "image": "/media/prace/usmy-2.jpg",
+          "style": "japan",
+          "spot": "reka",
+          "alt": "Pełny rękaw z karpiem koi i chryzantemami na tle fal"
+        },
+        {
+          "image": "/media/prace/usmy-3.jpg",
+          "style": "japan",
+          "spot": "reka",
+          "alt": "Rękaw z maską hannya i wężem w chmurach"
+        },
+        {
+          "image": "/media/prace/usmy-4.jpg",
+          "style": "japan",
+          "spot": "reka",
+          "alt": "Rękaw z jastrzębiem, sosną i falami"
+        },
+        {
+          "image": "/media/prace/usmy-5.jpg",
+          "style": "japan",
+          "spot": "plecy",
+          "alt": "Dwa japońskie plecy w trakcie: samuraj w konturze i Kintaro z karpiem w cieniowaniu"
+        },
+        {
+          "image": "/media/prace/usmy-6.jpg",
+          "style": "japan",
+          "spot": "reka",
+          "alt": "Kolorowy lew foo na przedramieniu"
+        },
+        {
+          "image": "/media/prace/usmy-7.jpg",
+          "style": "oldschool",
+          "spot": "reka",
+          "alt": "Mistrz Roshi na głowie pantery w tradycyjnej kresce"
+        },
+        {
+          "image": "/media/prace/usmy-8.jpg",
+          "style": "oldschool",
+          "spot": "noga",
+          "alt": "Pikachu i Stitch w japońskim stylu na łydce"
+        }
+      ],
       "hidden": false
     },
     {
