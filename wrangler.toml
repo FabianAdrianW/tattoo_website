@@ -2,6 +2,10 @@ name = "nasza-tattoo-shop"
 main = "worker/index.js"
 compatibility_date = "2026-11-01"
 
+# dist/ nie jest w repo: wrangler deploy (lokalnie i w Cloudflare Workers Builds) najpierw buduje stronę.
+[build]
+command = "python3 -m pip install -q -r requirements.txt || python3 -m pip install -q --break-system-packages -r requirements.txt; python3 build.py"
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
