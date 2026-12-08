@@ -696,4 +696,17 @@ if (!fine && !reduce) {
   }), { threshold: 0.6 });
   $$("[data-strip]").forEach(t => hint.observe(t));
 }
+
+/* ---------- zielona otoczka tylko na jasnych tytułach (białe, różowe), nie na ciemnych */
+const OL_SEL = ".h2,.huge,.statement,.card-name,.pr-step h3,.pr-num,.tile-more-n,.split-name,.cp-h,.ch-name,.cp-more-t,.g-h,.g-cta-t,.gp-name,.fq-h,.fq-group h2,.fq-cta-t,.ftr-big,.ftr-word,.ap-name,.next-name,.vt-h,.vp-h,.ph-name";
+const isLight = el => { const m = getComputedStyle(el).color.match(/[\d.]+/g); if (!m) return false;
+  const [r, g, b] = m.map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  return .2126 * r + .7152 * g + .0722 * b > .35; };
+const outline = () => $$(OL_SEL).forEach(el => {
+  el.classList.remove("ol"); $$(".ol", el).forEach(c => c.classList.remove("ol"));
+  if (isLight(el)) el.classList.add("ol");
+  else $$("em, i, span", el).forEach(c => { if (isLight(c)) c.classList.add("ol"); });
+});
+outline();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", outline);
 }
