@@ -155,27 +155,33 @@ if (slides.length > 1) {
   d.addEventListener("visibilitychange", () => { clearInterval(slideTimer); if (!d.hidden) start(); });
 }
 
-/* ---------- wideo w hero: tylko komputer, po załadowaniu strony, bez oszczędzania danych */
+/* ---------- wideo w hero: jest w HTML, rusza od razu; pod spodem pierwsza klatka jako zdjęcie.
+   Przy ograniczeniu ruchu, oszczędzaniu danych albo zablokowanym autoplay zostaje pokaz zdjęć. */
 const heroMedia = $(".hero-media");
+const heroVideo = $(".hero-video");
 const saveData = navigator.connection && navigator.connection.saveData;
-const wide = matchMedia("(min-width: 1024px)").matches;
-if (heroMedia && !reduce && !saveData) {
-  const onPlaying = el => { el.classList.add("is-on"); videoOn = true; clearInterval(slideTimer); setTimeout(() => heroMedia.classList.add("has-video"), 1500); };
-  const startVideo = () => setTimeout(() => {
-    const v = d.createElement("video");
-    Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto" });
-    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-    v.className = "hero-video"; v.src = `${B}video/${wide ? "hero" : "hero-m"}.mp4`;
-    let ok = false, done = false;
-    const check = () => { if (!ok && !done && v.currentTime > 0.15) { ok = true; v.removeEventListener("timeupdate", check); onPlaying(v); } };
-    v.addEventListener("timeupdate", check);
-    const fail = () => { if (ok || done) return; done = true; v.pause(); v.remove(); /* zostaje płynny pokaz zdjęć */ };
-    heroMedia.appendChild(v);
-    const p = v.play();
-    if (p) p.catch(fail);
-    setTimeout(() => { if (!ok && v.currentTime === 0) fail(); }, 3000);
-  }, 200);
-  if (d.readyState === "complete") startVideo(); else addEventListener("DOMContentLoaded", startVideo);
+if (heroMedia && heroVideo) {
+  const first = $(".hero-first");
+  const fallback = () => {
+    if (videoOn) return;
+    heroVideo.pause(); heroVideo.removeAttribute("src"); $$("source", heroVideo).forEach(s => s.remove()); heroVideo.load(); heroVideo.remove();
+    if (first) { first.classList.add("is-gone"); setTimeout(() => first.remove(), 1700); }
+  };
+  if (reduce || saveData) fallback();
+  else {
+    const onPlay = () => {
+      if (videoOn) return;
+      videoOn = true; clearInterval(slideTimer);
+      heroVideo.classList.add("is-on");
+      setTimeout(() => heroMedia.classList.add("has-video"), 600);
+    };
+    if (!heroVideo.paused && heroVideo.currentTime > 0) onPlay();
+    heroVideo.addEventListener("playing", onPlay, { once: true });
+    const p = heroVideo.play();
+    if (p) p.catch(() => { /* autoplay zablokowany (np. oszczędzanie baterii) */ setTimeout(fallback, 0); });
+    setTimeout(() => { if (!videoOn) fallback(); }, 5000);
+    d.addEventListener("visibilitychange", () => { if (videoOn && !d.hidden) heroVideo.play().catch(() => {}); });
+  }
 }
 
 /* ---------- wejścia przy przewijaniu */

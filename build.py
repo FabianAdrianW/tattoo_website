@@ -363,7 +363,7 @@ def qa(q, a):
 # ---------------------------------------------------------------- index
 def index():
     slides = "".join(
-        f'<div class="hero-slide{" is-on" if i == 0 else ""}" data-slide>{pic(b, c, sizes="100vw", eager=(i == 0), cls="hero-pic")}</div>'
+        f'<div class="hero-slide{" is-on" if i == 0 else ""}" data-slide>{pic(b, c, sizes="100vw", eager=("soft" if i == 0 else False), cls="hero-pic")}</div>'
         for i, (b, c) in enumerate(HERO))
 
     strip = "".join(f'<li class="ss">{pic(b, t, sizes="(min-width: 820px) 25vw, 70vw")}</li>' for b, t in STRIP)
@@ -417,14 +417,19 @@ def index():
     }
     hb = HERO[0][0]
     hero_set = ", ".join(f"/img/{hb}-{x}.webp {x}w" for x in (640, 1200, 1920) if ipath(f"{hb}-{x}.webp").exists())
-    extra = (f'<link rel="preload" as="image" type="image/webp" imagesrcset="{hero_set}" imagesizes="100vw">'
+    extra = ('<link rel="preload" as="image" type="image/webp" href="/video/hero-poster.webp" media="(min-width: 1024px)" fetchpriority="high">'
+             '<link rel="preload" as="image" type="image/webp" href="/video/hero-m-poster.webp" media="(max-width: 1023px)" fetchpriority="high">'
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
     h = head("Studio tatuażu Wrocław | NASZA Tattoo Shop",
              "Studio tatuażu we wrocławskiej kamienicy. Fineline, mikrorealizm, blackwork, dotwork, irezumi i old school. Opisz pomysł, a dobierzemy artystę.",
              "/", extra=extra)
     main = f"""
 <section class="hero" aria-labelledby="hero-h" data-dark>
-  <div class="hero-media">{slides}</div>
+  <div class="hero-media">
+    {slides}
+    <picture class="hero-first" aria-hidden="true"><source media="(min-width: 1024px)" type="image/webp" srcset="/video/hero-poster.webp" width="1280" height="720"><source type="image/webp" srcset="/video/hero-m-poster.webp"><img src="/video/hero-m-poster.jpg" alt="" width="540" height="960" fetchpriority="high"></picture>
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture><source media="(min-width: 1024px)" src="/video/hero.mp4" type="video/mp4"><source src="/video/hero-m.mp4" type="video/mp4"></video>
+  </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-in wrap-x">
     <p class="eyebrow eyebrow-light hero-eye"><span class="dot"></span>Studio tatuażu · Wrocław</p>

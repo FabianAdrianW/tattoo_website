@@ -142,11 +142,12 @@ p{text-wrap:pretty}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,23,17,.78) 0%,rgba(14,23,17,.45) 45%,rgba(14,23,17,.05) 80%),linear-gradient(180deg,rgba(14,23,17,.6) 0%,rgba(14,23,17,0) 25%,rgba(14,23,17,.2) 55%,rgba(14,23,17,.9) 100%)}
 .hero-in{position:relative;padding-top:calc(var(--hdr) + 3rem);padding-bottom:6.5rem}
 .hero-eye{margin-bottom:1.5rem}
-.hero-h{font-family:var(--display);font-weight:400;font-size:clamp(3.25rem,1rem + 8.5vw,10rem);line-height:.92;letter-spacing:-.035em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+.hero-h{font-family:var(--display);font-weight:400;font-size:clamp(2.75rem,1rem + 5.6vw,7rem);line-height:.92;letter-spacing:-.035em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
 .hero-h .line{display:block;overflow:hidden;padding-bottom:.24em;margin-bottom:-.2em}
 .hero-h .line>*{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
 .hero-h .line:nth-child(2)>*{animation-delay:.12s}
-.hero-h em{color:var(--slonce);font-style:italic}
+.hero-h em{color:var(--slonce);font-style:normal}
+.hero-h .line>*{-webkit-text-stroke:3px var(--lamperia);paint-order:stroke fill;text-shadow:0 0 18px rgba(36,90,40,.45)}
 @keyframes rise{to{transform:none}}
 .hero-p{max-width:42ch;margin-top:1.75rem;font-size:clamp(1.0625rem,1rem + .35vw,1.3125rem);color:rgba(244,239,230,.9);animation:lift .9s var(--ease) .3s both}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.25rem;animation:lift .9s var(--ease) .45s both}
@@ -748,7 +749,13 @@ p{text-wrap:pretty}
 @media (hover:hover){.ss:hover img{transform:scale(1.05)}}
 .studio{padding-bottom:clamp(4rem,8vw,7rem)}
 .studio-strip{cursor:grab;-webkit-user-select:none;user-select:none}.studio-strip.is-drag{cursor:grabbing;scroll-snap-type:none}.ss img{-webkit-user-drag:none}
-.hero-media.has-video .hero-slide{display:none}
+.hero-media.has-video .hero-slide,.hero-media.has-video .hero-first{display:none}
+.hero-media{z-index:0}
+.hero-first,.hero-first img,.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-first{z-index:1;transition:opacity 1.6s var(--ease-in-out)}
+.hero-first.is-gone{opacity:0}
+.hero-video{z-index:2;opacity:0;transition:opacity .3s linear}
+.hero-video.is-on{opacity:1}
 /* menu: kurtyna z góry zamiast koła (płynne także na telefonie) */
 .menu,.menu.is-done{clip-path:none;transform:translateY(-100%);transition:transform 650ms cubic-bezier(.7,0,.2,1),visibility 0s 650ms;will-change:transform}
 .menu.is-open,.menu.is-open.is-done{transform:none;transition:transform 650ms cubic-bezier(.7,0,.2,1)}
