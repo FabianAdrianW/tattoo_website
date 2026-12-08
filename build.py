@@ -326,12 +326,25 @@ def footer():
 <div class="wipe" aria-hidden="true"><img src="/img/logo-nasza.svg" alt="" width="64" height="64"></div>"""
 
 def lightbox():
-    return f"""<dialog class="lb" data-lb aria-label="Podgląd pracy">
+    names = E(json.dumps({a["slug"]: a["name"] for a in ALL}, ensure_ascii=False))
+    return f"""<dialog class="lb" data-lb data-names="{names}" aria-label="Podgląd pracy">
+  <div class="lb-bg" aria-hidden="true"><img alt="" data-lb-bg></div>
   <button class="lb-x" type="button" data-lb-close aria-label="Zamknij podgląd">{icon("x")}</button>
-  <button class="lb-nav lb-prev" type="button" data-lb-prev aria-label="Poprzednia praca">{icon("left")}</button>
-  <figure class="lb-fig"><div class="lb-stage" data-lb-stage><img alt="" data-lb-img draggable="false"></div><figcaption><span data-lb-cap></span><span class="lb-n" data-lb-n></span></figcaption></figure>
-  <div class="lb-bar"><p class="lb-hint">Kliknij zdjęcie, żeby przybliżyć</p><a class="btn btn-sun lb-cta" href="/#kontakt" data-lb-cta hidden><span>Chcę coś w tym stylu</span>{icon("arrow")}</a></div>
-  <button class="lb-nav lb-next" type="button" data-lb-next aria-label="Następna praca">{icon("right")}</button>
+  <div class="lb-main">
+    <button class="lb-nav lb-prev" type="button" data-lb-prev aria-label="Poprzednia praca">{icon("left")}</button>
+    <figure class="lb-fig"><div class="lb-stage" data-lb-stage><img alt="" data-lb-img draggable="false"></div><figcaption><span data-lb-cap></span><span class="lb-n" data-lb-n></span></figcaption></figure>
+    <button class="lb-nav lb-next" type="button" data-lb-next aria-label="Następna praca">{icon("right")}</button>
+    <p class="lb-hint">Kliknij zdjęcie, żeby przybliżyć</p>
+  </div>
+  <aside class="lb-side" data-lb-side>
+    <a class="lb-artist" href="/artysci/" data-lb-artist><span class="lb-eb">Artysta</span><b data-lb-aname></b></a>
+    <p class="lb-title" data-lb-title></p>
+    <p class="lb-meta"><span data-lb-style></span><span class="lb-n" data-lb-n2></span></p>
+    <a class="btn btn-sun lb-cta" href="/#kontakt" data-lb-cta hidden><span>Chcę coś w tym stylu</span>{icon("arrow")}</a>
+    <div class="lb-more" data-lb-more hidden><p class="lb-more-h">Więcej od <span data-lb-mname></span></p><ul class="lb-more-g" data-lb-more-g></ul>
+      <a class="lnk-arrow lb-prof" href="/artysci/" data-lb-prof>Profil artysty {icon("arrow")}</a></div>
+  </aside>
+  <div class="lb-strip" data-lb-stripw><ol class="lb-strip-l" data-lb-strip></ol></div>
 </dialog>"""
 
 def page(body_cls, h, main, cur="", lb=True):
@@ -354,7 +367,7 @@ def work_card(w):
     """Praca bez kadrowania (masonry na profilu artysty)."""
     wid, slug, style, spot, alt = w
     a = BY[slug]
-    return (f'<li class="work"><button class="work-btn" type="button" data-lb-open data-a="{slug}" data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+    return (f'<li class="work"><button class="work-btn" type="button" data-lb-open data-a="{slug}" data-t="{E(alt)}" data-s="{STYLE_L[style]}" data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
             f'{pic(fbase(wid), alt, sizes="(min-width: 820px) 25vw, 50vw")}'
             f'<span class="work-cap"><b>{E(a["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
 
@@ -364,7 +377,7 @@ def tile(w, k, eager=False):
     s = PAT[k % len(PAT)]
     sz = "(min-width: 820px) 50vw, 100vw" if s in ("b", "w") else "(min-width: 820px) 25vw, 50vw"
     return (f'<li class="tile s-{s}" data-style="{style}" data-spot="{spot}" data-artist="{slug}">'
-            f'<button class="tile-btn" type="button" data-lb-open data-a="{slug}" data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+            f'<button class="tile-btn" type="button" data-lb-open data-a="{slug}" data-t="{E(alt)}" data-s="{STYLE_L[style]}" data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
             f'{pic(fbase(wid), alt, sizes=sz, eager="soft" if eager else False)}'
             f'<span class="tile-cap"><b>{E(BY[slug]["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
 
@@ -895,7 +908,7 @@ def artist_page(a, nxt):
     full = ""
     if na > len(ws):
         cells = "".join(
-            f'<li class="aw" style="--i:{min(k, 23)}"><button class="aw-btn" type="button" data-lb-open data-a="{a["slug"]}" data-full="/img/{fbase(i)}-1200.webp" data-cap="{E(t) + ". " if ha else ""}{E(a["name"])}{" · " + STYLE_L[st] if st else ""}" data-cursor="view">'
+            f'<li class="aw" style="--i:{min(k, 23)}"><button class="aw-btn" type="button" data-lb-open data-a="{a["slug"]}" data-t="{E(t) if ha else ''}" data-s="{STYLE_L[st] if st else ''}" data-full="/img/{fbase(i)}-1200.webp" data-cap="{E(t) + ". " if ha else ""}{E(a["name"])}{" · " + STYLE_L[st] if st else ""}" data-cursor="view">'
             f'{pic(fbase(i), t, sizes="(min-width: 1280px) 16vw, (min-width: 820px) 20vw, 33vw")}</button></li>'
             for k, (i, t, st, ha) in enumerate(allw))
         full = (f'<div class="ap-more wrap-x"><button class="ap-toggle" type="button" aria-expanded="false" aria-controls="ap-all" data-ap-toggle>'

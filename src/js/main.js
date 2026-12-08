@@ -443,10 +443,17 @@ if (fq) {
   links[0]?.classList.add("is-on");
 }
 
-/* ---------- lightbox: licznik, przybliżanie (klik, kółko, dwa palce), przesuwanie, CTA */
+/* ---------- lightbox: panel artysty, pasek miniatur, tło z rozmytego zdjęcia, przejścia, przybliżanie */
 const lb = $("[data-lb]");
 if (lb) {
-  const img = $("[data-lb-img]", lb), cap = $("[data-lb-cap]", lb), num = $("[data-lb-n]", lb), stage = $("[data-lb-stage]", lb), cta = $("[data-lb-cta]", lb);
+  const q = sel => $(sel, lb);
+  const img = q("[data-lb-img]"), cap = q("[data-lb-cap]"), num = q("[data-lb-n]"), num2 = q("[data-lb-n2]"), stage = q("[data-lb-stage]"), cta = q("[data-lb-cta]");
+  const bg = q("[data-lb-bg]"), strip = q("[data-lb-strip]"), stripW = q("[data-lb-stripw]"), side = q("[data-lb-side]");
+  const aLink = q("[data-lb-artist]"), aName = q("[data-lb-aname]"), title = q("[data-lb-title]"), style = q("[data-lb-style]");
+  const more = q("[data-lb-more]"), moreG = q("[data-lb-more-g]"), mName = q("[data-lb-mname]"), prof = q("[data-lb-prof]");
+  let names = {}; try { names = JSON.parse(lb.dataset.names || "{}"); } catch (_) {}
+  const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  const thumb = b => b.dataset.full.replace(/-1200\.webp$/, "-640.webp");
   let set = [], idx = 0, z = 1, tx = 0, ty = 0;
   const apply = (anim = true) => {
     img.style.transition = anim ? "" : "none";
@@ -465,35 +472,77 @@ if (lb) {
     apply();
   };
   const reset = () => { z = 1; tx = ty = 0; apply(false); };
-  const show = k => {
-    idx = (k + set.length) % set.length; const b = set[idx]; reset();
-    img.src = b.dataset.full; img.alt = b.querySelector("img")?.alt || ""; cap.textContent = b.dataset.cap;
-    num.textContent = set.length > 1 ? `${idx + 1} / ${set.length}` : "";
-    if (b.dataset.a) {
-      const u = new URL("/", location.origin); u.searchParams.set("artysta", b.dataset.a);
-      u.searchParams.set("wzor", b.dataset.full.replace(/-1200\.webp$/, "-1200.jpg")); u.hash = "kontakt";
-      cta.href = u.pathname + u.search + u.hash; cta.hidden = false;
-    } else cta.hidden = true;
+  const scopeSet = b => { const sc = b.closest("[data-lb-group]") || d; return $$("[data-lb-open]", sc).filter(x => !x.closest("[hidden]") && !lb.contains(x)); };
+
+  const renderStrip = () => {
+    strip.innerHTML = ""; stripW.hidden = set.length < 2;
+    set.forEach((b, k) => {
+      const li = d.createElement("li"), bt = d.createElement("button"), im = d.createElement("img");
+      bt.type = "button"; bt.className = "lb-th"; bt.setAttribute("aria-label", `Praca ${k + 1} z ${set.length}`);
+      im.src = thumb(b); im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+      bt.append(im); bt.addEventListener("click", () => show(k, k > idx ? 1 : -1)); li.append(bt); strip.append(li);
+    });
   };
-  d.addEventListener("click", e => {
-    const b = e.target.closest("[data-lb-open]"); if (!b) return;
-    const scope = b.closest("[data-lb-group]") || d;
-    set = $$("[data-lb-open]", scope).filter(x => !x.closest("[hidden]")); show(set.indexOf(b));
-    lb.showModal(); d.body.style.overflow = "hidden";
-  });
+  const syncStrip = () => {
+    const ths = $$(".lb-th", strip); ths.forEach((t, k) => t.toggleAttribute("aria-current", k === idx));
+    const t = ths[idx]; if (!t) return;
+    const left = t.offsetLeft - (stripW.clientWidth - t.offsetWidth) / 2;
+    stripW.scrollTo({ left, behavior: RM.matches ? "auto" : "smooth" });
+  };
+  const renderMore = b => {
+    const a = b.dataset.a; moreG.innerHTML = "";
+    if (!a) { more.hidden = true; return; }
+    const seen = new Set(), pool = [];
+    $$(`[data-lb-open][data-a="${CSS.escape(a)}"]`).forEach(x => { if (lb.contains(x) || seen.has(x.dataset.full)) return; seen.add(x.dataset.full); pool.push(x); });
+    const at = pool.findIndex(x => x.dataset.full === b.dataset.full);
+    const pick = []; for (let k = 1; k < pool.length && pick.length < 6; k++) pick.push(pool[(at + k + pool.length) % pool.length]);
+    pick.forEach(x => {
+      const li = d.createElement("li"), bt = d.createElement("button"), im = d.createElement("img");
+      bt.type = "button"; bt.className = "lb-mo"; im.src = thumb(x); im.alt = x.dataset.t || `Praca: ${names[a] || ""}`; im.loading = "lazy";
+      bt.append(im); bt.addEventListener("click", () => open(x)); li.append(bt); moreG.append(li);
+    });
+    mName.textContent = names[a] || ""; more.hidden = !pick.length;
+  };
+  const preload = () => [1, -1].forEach(k => { const b = set[(idx + k + set.length) % set.length]; if (b) { const i = new Image(); i.src = b.dataset.full; } });
+
+  const show = (k, dir = 0) => {
+    idx = (k + set.length) % set.length; const b = set[idx]; reset();
+    const src = b.dataset.full, a = b.dataset.a;
+    img.src = src; img.alt = b.querySelector("img")?.alt || "";
+    const anim = () => { if (RM.matches || !dir) return; stage.animate([{ opacity: 0, transform: `translateX(${dir * 36}px)` }, { opacity: 1, transform: "none" }], { duration: 460, easing: "cubic-bezier(.2,.7,.2,1)" }); };
+    (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(anim);
+    bg.src = thumb(b); if (!RM.matches) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600 });
+    cap.textContent = b.dataset.cap;
+    const n = set.length > 1 ? `${idx + 1} / ${set.length}` : ""; num.textContent = n; num2.textContent = n;
+    side.classList.toggle("is-plain", !a);
+    if (a) {
+      aName.textContent = names[a] || ""; aLink.href = prof.href = `/artysci/${a}/`;
+      title.textContent = b.dataset.t || ""; title.hidden = !b.dataset.t; style.textContent = b.dataset.s || "";
+      const u = new URL("/", location.origin); u.searchParams.set("artysta", a);
+      u.searchParams.set("wzor", src.replace(/-1200\.webp$/, "-1200.jpg")); u.hash = "kontakt";
+      cta.href = u.pathname + u.search + u.hash; cta.hidden = false;
+      prof.hidden = location.pathname === `/artysci/${a}/`;
+    } else { cta.hidden = true; title.textContent = b.dataset.cap || ""; style.textContent = ""; }
+    renderMore(b); syncStrip(); preload();
+  };
+  const open = b => {
+    set = scopeSet(b); if (!set.includes(b)) set = [b];
+    renderStrip(); show(set.indexOf(b));
+    if (!lb.open) { lb.showModal(); d.body.style.overflow = "hidden"; }
+  };
+  d.addEventListener("click", e => { const b = e.target.closest("[data-lb-open]"); if (!b || lb.contains(b)) return; open(b); });
   const close = () => { lb.close(); };
   lb.addEventListener("close", () => { d.body.style.overflow = ""; reset(); });
-  $("[data-lb-close]", lb).addEventListener("click", close);
-  $("[data-lb-prev]", lb).addEventListener("click", () => show(idx - 1));
-  $("[data-lb-next]", lb).addEventListener("click", () => show(idx + 1));
-  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  q("[data-lb-close]").addEventListener("click", close);
+  q("[data-lb-prev]").addEventListener("click", () => show(idx - 1, -1));
+  q("[data-lb-next]").addEventListener("click", () => show(idx + 1, 1));
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-main")) close(); });
   lb.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") show(idx - 1); if (e.key === "ArrowRight") show(idx + 1);
+    if (e.key === "ArrowLeft") show(idx - 1, -1); if (e.key === "ArrowRight") show(idx + 1, 1);
     if (e.key === "+" || e.key === "=") { const r = stage.getBoundingClientRect(); zoomAt(z * 1.5, r.left + r.width / 2, r.top + r.height / 2); }
     if (e.key === "-" || e.key === "0") reset();
   });
   stage.addEventListener("wheel", e => { e.preventDefault(); zoomAt(z * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, { passive: false });
-  /* wskaźniki: klik = przybliż/oddal, przeciągnięcie = przesuń, dwa palce = pinch, przesunięcie w bok bez zoomu = następna praca */
   const pts = new Map(); let moved = false, sx = 0, sy = 0, st = 0, pd = 0, pz = 1;
   stage.addEventListener("pointerdown", e => {
     stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -514,7 +563,7 @@ if (lb) {
     if (pts.size) return;
     const dx = e.clientX - sx;
     if (!moved && Date.now() - st < 400) { z > 1 ? reset() : zoomAt(2.5, e.clientX, e.clientY); }
-    else if (z === 1 && Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    else if (z === 1 && Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
   };
   stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
 }
