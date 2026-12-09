@@ -455,7 +455,17 @@ if (lb) {
   const more = q("[data-lb-more]"), moreG = q("[data-lb-more-g]"), mName = q("[data-lb-mname]"), prof = q("[data-lb-prof]");
   let names = {}; try { names = JSON.parse(lb.dataset.names || "{}"); } catch (_) {}
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
-  const thumb = b => b.dataset.full.replace(/-1200\.webp$/, "-640.webp");
+  const thumb = f => f.replace(/-1200\.webp$/, "-640.webp");
+  /* praca w podglądzie: z przycisku na stronie albo z listy w <script data-lb-data> (cała galeria / wszystkie prace artysty) */
+  let DATA = {}; try { DATA = JSON.parse(q("[data-lb-data]")?.textContent || "{}"); } catch (_) {}
+  const toItem = b => ({ full: b.dataset.full, a: b.dataset.a || "", t: b.dataset.t || "", s: b.dataset.s || "", cap: b.dataset.cap || "", alt: b.querySelector("img")?.alt || "" });
+  const fromData = r => ({ full: r[0], a: r[1], t: r[2], s: r[3], cap: r[4], alt: r[2] || `Praca: ${names[r[1]] || ""}` });
+  const artistPool = a => {
+    if (DATA.a?.[a]) return DATA.a[a].map(fromData);
+    const seen = new Set(), pool = [];
+    $$(`[data-lb-open][data-a="${CSS.escape(a)}"]`).forEach(x => { if (lb.contains(x) || seen.has(x.dataset.full)) return; seen.add(x.dataset.full); pool.push(toItem(x)); });
+    return pool;
+  };
   let set = [], idx = 0, z = 1, tx = 0, ty = 0;
   const apply = (anim = true) => {
     img.style.transition = anim ? "" : "none";
@@ -481,7 +491,7 @@ if (lb) {
     set.forEach((b, k) => {
       const li = d.createElement("li"), bt = d.createElement("button"), im = d.createElement("img");
       bt.type = "button"; bt.className = "lb-th"; bt.setAttribute("aria-label", `Praca ${k + 1} z ${set.length}`);
-      im.src = thumb(b); im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+      im.src = thumb(b.full); im.alt = ""; im.loading = "lazy"; im.decoding = "async";
       bt.append(im); bt.addEventListener("click", () => show(k, k > idx ? 1 : -1)); li.append(bt); strip.append(li);
     });
     if (ctx) {
@@ -497,39 +507,38 @@ if (lb) {
     stripW.scrollTo({ left, behavior: RM.matches ? "auto" : "smooth" });
   };
   const renderMore = b => {
-    const a = b.dataset.a; moreG.innerHTML = "";
+    const a = b.a; moreG.innerHTML = "";
     if (!a) { more.hidden = true; return; }
-    const seen = new Set(), pool = [];
-    $$(`[data-lb-open][data-a="${CSS.escape(a)}"]`).forEach(x => { if (lb.contains(x) || seen.has(x.dataset.full)) return; seen.add(x.dataset.full); pool.push(x); });
-    const at = pool.findIndex(x => x.dataset.full === b.dataset.full);
+    const pool = artistPool(a);
+    const at = pool.findIndex(x => x.full === b.full);
     const pick = []; for (let k = 1; k < pool.length && pick.length < 6; k++) pick.push(pool[(at + k + pool.length) % pool.length]);
     pick.forEach(x => {
       const li = d.createElement("li"), bt = d.createElement("button"), im = d.createElement("img");
-      bt.type = "button"; bt.className = "lb-mo"; im.src = thumb(x); im.alt = x.dataset.t || `Praca: ${names[a] || ""}`; im.loading = "lazy";
-      bt.append(im); bt.addEventListener("click", () => open(x)); li.append(bt); moreG.append(li);
+      bt.type = "button"; bt.className = "lb-mo"; im.src = thumb(x.full); im.alt = x.t || `Praca: ${names[a] || ""}`; im.loading = "lazy";
+      bt.append(im); bt.addEventListener("click", () => openAt(pool, pool.indexOf(x))); li.append(bt); moreG.append(li);
     });
     mName.textContent = names[a] || ""; more.hidden = !pick.length;
   };
-  const preload = () => [1, -1].forEach(k => { const b = set[(idx + k + set.length) % set.length]; if (b) { const i = new Image(); i.src = b.dataset.full; } });
+  const preload = () => [1, -1].forEach(k => { const b = set[(idx + k + set.length) % set.length]; if (b) { const i = new Image(); i.src = b.full; } });
 
   const show = (k, dir = 0) => {
     idx = (k + set.length) % set.length; const b = set[idx]; reset();
-    const src = b.dataset.full, a = b.dataset.a;
-    img.src = src; img.alt = b.querySelector("img")?.alt || "";
+    const src = b.full, a = b.a;
+    img.src = src; img.alt = b.alt;
     const anim = () => { if (RM.matches || !dir) return; stage.animate([{ opacity: 0, transform: `translateX(${dir * 36}px)` }, { opacity: 1, transform: "none" }], { duration: 460, easing: "cubic-bezier(.2,.7,.2,1)" }); };
     (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(anim);
-    bg.src = thumb(b); if (!RM.matches) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600 });
-    cap.textContent = b.dataset.cap;
+    bg.src = thumb(src); if (!RM.matches) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600 });
+    cap.textContent = b.cap;
     const n = set.length > 1 ? `${idx + 1} / ${set.length}` : ""; num.textContent = n; num2.textContent = n;
     side.classList.toggle("is-plain", !a);
     if (a) {
       aName.textContent = names[a] || ""; aLink.href = prof.href = `/artysci/${a}/`;
-      title.textContent = b.dataset.t || ""; title.hidden = !b.dataset.t; style.textContent = b.dataset.s || "";
+      title.textContent = b.t; title.hidden = !b.t; style.textContent = b.s;
       const u = new URL("/", location.origin); u.searchParams.set("artysta", a);
       u.searchParams.set("wzor", src.replace(/-1200\.webp$/, "-1200.jpg")); u.hash = "kontakt";
       cta.href = u.pathname + u.search + u.hash; cta.hidden = false;
       prof.hidden = location.pathname === `/artysci/${a}/`;
-    } else { cta.hidden = true; title.textContent = b.dataset.cap || ""; style.textContent = ""; }
+    } else { cta.hidden = true; title.textContent = b.cap; title.hidden = !b.cap; style.textContent = ""; }
     renderMore(b); syncStrip(); preload();
   };
   const open = b => {
@@ -539,14 +548,22 @@ if (lb) {
       nextaImg.src = ctx.dataset.nextImg || ""; nextaImg.parentElement.hidden = !ctx.dataset.nextImg;
     }
     nexta.hidden = !ctx;
-    set = scopeSet(b); if (!set.includes(b)) set = [b];
-    /* z wybranych prac na profilu: podgląd od razu przechodzi przez całą galerię artysty */
-    const full = b.closest(".ap-works")?.querySelector(".ap-all");
-    if (full && !full.contains(b)) {
-      const all = $$("[data-lb-open]", full), m = all.find(x => x.dataset.full === b.dataset.full);
-      if (m) { set = all; b = m; }
+    const it = toItem(b), key = b.dataset.lbSet;
+    let s;
+    if (key === "g" && DATA.g) s = DATA.g.map(fromData);          /* fragment galerii: cała galeria */
+    else if (key === "a" && it.a) s = artistPool(it.a);            /* kolaż artysty: wszystkie jego prace */
+    else {
+      s = scopeSet(b).map(toItem);
+      /* z wybranych prac na profilu: podgląd od razu przechodzi przez całą galerię artysty */
+      const full = b.closest(".ap-works")?.querySelector(".ap-all");
+      if (full && !full.contains(b)) { const all = $$("[data-lb-open]", full).map(toItem); if (all.some(x => x.full === it.full)) s = all; }
     }
-    renderStrip(); show(set.indexOf(b));
+    let k = s.findIndex(x => x.full === it.full);
+    if (k < 0) { s = [it]; k = 0; }
+    openAt(s, k);
+  };
+  const openAt = (s, k) => {
+    set = s; renderStrip(); show(k);
     if (!lb.open) { lb.showModal(); d.body.style.overflow = "hidden"; }
   };
   d.addEventListener("click", e => { const b = e.target.closest("[data-lb-open]"); if (!b || lb.contains(b)) return; open(b); });

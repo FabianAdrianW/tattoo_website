@@ -325,9 +325,26 @@ def footer():
 <div class="cursor" aria-hidden="true"><span>Zobacz</span></div>
 <div class="wipe" aria-hidden="true"><img src="/img/logo-nasza.svg" alt="" width="64" height="64"></div>"""
 
-def lightbox():
+def gallery_order():
+    order = {a["slug"]: i for i, a in enumerate(ALL)}
+    return sorted(WORKS, key=lambda w: (int(w[0].rsplit("-", 1)[1]), order[w[1]]))
+
+def lb_data(keys):
+    """Lista prac dla podglądu, gdy na stronie widać tylko część: g = cała galeria, a = wszystkie prace każdego artysty."""
+    out = {}
+    if "g" in keys:
+        out["g"] = [[f"/img/{fbase(w[0])}-1200.webp", w[1], w[4], STYLE_L[w[2]], cap_of(w)] for w in gallery_order()]
+    if "a" in keys:
+        out["a"] = {slug: [[f"/img/{fbase(i)}-1200.webp", slug, t if ha else "", STYLE_L[st] if st else "",
+                            (t + ". " if ha else "") + BY[slug]["name"] + (" · " + STYLE_L[st] if st else "")]
+                           for i, t, st, ha in ws] for slug, ws in ALLW.items() if ws}
+    if not out: return ""
+    js = json.dumps(out, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/json" data-lb-data>{js}</script>'
+
+def lightbox(data=""):
     names = E(json.dumps({a["slug"]: a["name"] for a in ALL}, ensure_ascii=False))
-    return f"""<dialog class="lb" data-lb data-names="{names}" aria-label="Podgląd pracy">
+    return f"""<dialog class="lb" data-lb data-names="{names}" aria-label="Podgląd pracy">{data}
   <div class="lb-bg" aria-hidden="true"><img alt="" data-lb-bg></div>
   <button class="lb-x" type="button" data-lb-close aria-label="Zamknij podgląd">{icon("x")}</button>
   <div class="lb-main">
@@ -348,14 +365,14 @@ def lightbox():
   <div class="lb-strip" data-lb-stripw><ol class="lb-strip-l" data-lb-strip></ol></div>
 </dialog>"""
 
-def page(body_cls, h, main, cur="", lb=True):
+def page(body_cls, h, main, cur="", lb=True, lbdata=()):
     return f"""{h}
 <body class="{body_cls}">
 {header(cur)}
 <main id="tresc">
 {main}
 </main>
-{lightbox() if lb else ""}
+{lightbox(lb_data(lbdata)) if lb else ""}
 {footer()}
 </body>
 </html>"""
@@ -372,13 +389,13 @@ def work_card(w):
             f'{pic(fbase(wid), alt, sizes="(min-width: 820px) 25vw, 50vw")}'
             f'<span class="work-cap"><b>{E(a["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
 
-def tile(w, k, eager=False):
+def tile(w, k, eager=False, lbset=""):
     """Kafel mozaiki (galeria pełnej szerokości)."""
     wid, slug, style, spot, alt = w
     s = PAT[k % len(PAT)]
     sz = "(min-width: 820px) 50vw, 100vw" if s in ("b", "w") else "(min-width: 820px) 25vw, 50vw"
     return (f'<li class="tile s-{s}" data-style="{style}" data-spot="{spot}" data-artist="{slug}">'
-            f'<button class="tile-btn" type="button" data-lb-open data-a="{slug}" data-t="{E(alt)}" data-s="{STYLE_L[style]}" data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+            f'<button class="tile-btn" type="button" data-lb-open{f' data-lb-set="{lbset}"' if lbset else ""} data-a="{slug}" data-t="{E(alt)}" data-s="{STYLE_L[style]}" data-full="/img/{fbase(wid)}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
             f'{pic(fbase(wid), alt, sizes=sz, eager="soft" if eager else False)}'
             f'<span class="tile-cap"><b>{E(BY[slug]["name"])}</b><span>{STYLE_L[style]} · {SPOT_L[spot]}</span></span></button></li>')
 
@@ -391,7 +408,8 @@ def index():
         f'<div class="hero-slide{" is-on" if i == 0 else ""}" data-slide>{pic(b, c, sizes="100vw", eager=("soft" if i == 0 else False), cls="hero-pic")}</div>'
         for i, (b, c) in enumerate(HERO))
 
-    strip = "".join(f'<li class="ss">{pic(b, t, sizes="(min-width: 820px) 25vw, 70vw")}</li>' for b, t in STRIP)
+    strip = (f'<li class="ss ss-room">{pic("studio-room", "Jasna sala w kamienicy: tatuatorka przy oknie, ściana z grafikami i deskorolkami", sizes="(min-width: 820px) 25vw, 70vw")}</li>'
+             + "".join(f'<li class="ss">{pic(b, t, sizes="(min-width: 820px) 25vw, 70vw")}</li>' for b, t in STRIP))
     cards = ""
     for i, a in enumerate(ARTISTS):
         ws = [fbase(w[0]) for w in works_of(a["slug"])]
@@ -409,7 +427,7 @@ def index():
               f'<span class="card-tags">Opisz pomysł, dobierzemy osobę za Ciebie.</span></span><span class="card-go" aria-hidden="true">{icon("arrow")}</span></a></li>')
 
 
-    teaser = "".join(tile(WBY[w], k, eager=True) for k, w in enumerate(TEASER))
+    teaser = "".join(tile(WBY[w], k, eager=True, lbset="g") for k, w in enumerate(TEASER))
     teaser += (f'<li class="tile s-n tile-more"><a href="/galeria/" class="tile-more-a"><span class="tile-more-n">Cała galeria</span>{icon("arrow")}</a></li>')
 
     opts = "".join(f'<option value="{a["slug"]}">{E(a["name"])}</option>' for a in ARTISTS + GUESTS) + \
@@ -602,7 +620,7 @@ def index():
   </div>
 </section>
 """
-    return page("home", h, main, cur="/")
+    return page("home", h, main, cur="/", lbdata=("g", "a"))
 
 # ---------------------------------------------------------------- /artysci/
 def collage(a, flip):
@@ -613,7 +631,7 @@ def collage(a, flip):
     sizes = ["(min-width: 820px) 40vw, 70vw", "(min-width: 820px) 26vw, 45vw", "(min-width: 820px) 18vw, 35vw"]
     figs = ""
     for k, w in enumerate(ws):
-        figs += (f'<figure class="m m{k+1}" data-parallax="{[0, 0.06, -0.05][k]}"><button type="button" data-lb-open data-full="/img/{fbase(w[0])}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
+        figs += (f'<figure class="m m{k+1}" data-parallax="{[0, 0.06, -0.05][k]}"><button type="button" data-lb-open data-lb-set="a" data-a="{w[1]}" data-t="{E(w[4])}" data-s="{STYLE_L[w[2]]}" data-full="/img/{fbase(w[0])}-1200.webp" data-cap="{E(cap_of(w))}" data-cursor="view">'
                  f'{pic(fbase(w[0]), w[4], sizes=sizes[k])}</button></figure>')
     return f'<div class="collage n{len(ws)}">{figs}</div>'
 
@@ -672,12 +690,11 @@ def artists_page():
   </a>
 </section>
 """
-    return page("crew-page", h, main, cur="/artysci/")
+    return page("crew-page", h, main, cur="/artysci/", lbdata=("a",))
 
 # ---------------------------------------------------------------- /galeria/
 def gallery_page():
-    order = {a["slug"]: i for i, a in enumerate(ALL)}
-    ws = sorted(WORKS, key=lambda w: (int(w[0].rsplit("-", 1)[1]), order[w[1]]))
+    ws = gallery_order()
     tiles = "".join(tile(w, k, eager=k < 8) for k, w in enumerate(ws))
     n, na = len(WORKS), len({w[1] for w in WORKS})
     fs = '<button type="button" class="pill is-on" aria-pressed="true" data-g="style" data-v="all">Każdy styl</button>' + "".join(

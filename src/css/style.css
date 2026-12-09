@@ -1125,3 +1125,50 @@ html.has-intro:not(.intro-out) .hero-h .line>*,html.has-intro:not(.intro-out) .h
 .lb-prof[hidden]{display:none}
 @media (max-width:1023px){.lb-nexta,.lb-nexta:not([hidden]){display:none}}
 @media (max-width:600px){.lb-nav{top:42%;bottom:auto;transform:translateY(-50%)}.lb-side{padding-inline:1rem}}
+
+/* ---------- strona główna: każda sekcja (poza galerią) mieści się w jednym kadrze na komputerze */
+.ss-room{display:none}
+@media (min-width:820px){
+  .home .studio,.home .crew,.home .also,.home .contact{min-height:100svh;padding-top:calc(var(--hdr) + 1.25rem);padding-bottom:clamp(1.5rem,3svh,2.5rem)}
+
+  /* studio: tekst po lewej, pas zdjęć po prawej (pierwsze zdjęcie = sala) */
+  .home .studio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;column-gap:clamp(2rem,4vw,5rem);align-items:start}
+  .home .studio>.wrap-x{grid-column:1;grid-row:1;max-width:none;padding-right:0;padding-top:clamp(.5rem,3svh,2.5rem)}
+  .home .studio-grid{display:contents}
+  .home .studio-a,.home .studio-b{display:none}
+  .home .studio-txt{grid-column:1;grid-row:2;padding:clamp(1rem,2.5svh,2rem) 0 0 var(--pad)}
+  .home .studio .statement{font-size:clamp(2rem,.6rem + 2.6vw,3.6rem);max-width:17ch}
+  .home .studio .lead{font-size:clamp(1rem,.9rem + .3vw,1.2rem)}
+  .home .facts{margin-top:clamp(1rem,2.5svh,2rem);gap:clamp(.6rem,1.6svh,1.25rem)}
+  .home .facts li{padding-top:clamp(.6rem,1.4svh,1rem)}
+  .home .facts h3{font-size:clamp(1.15rem,1rem + .4vw,1.4rem);margin-bottom:.2rem}
+  .home .ss-room{display:block}
+  .home .ss-wrap{grid-column:2;grid-row:1/3;align-self:center;margin-top:0;min-width:0;--ssw:min(24vw,calc((100svh - var(--hdr) - 7rem) * .8))}
+  .home .studio-strip{padding-left:0}
+  .home .ss-wrap::before{display:none}
+  .home .ss-wrap .edge-prev{left:1rem}
+  .home .ss-bar{margin-left:0}
+
+  /* artyści: mniejszy nagłówek, karuzela dopasowana do wysokości ekranu */
+  .home .crew{display:flex;flex-direction:column}
+  .home .crew-head{margin-bottom:clamp(1.25rem,3svh,2.5rem)}
+  .home .crew-head .huge{font-size:clamp(3.5rem,1.5rem + 5vw,8rem)}
+  .home .crew-head .eyebrow{margin-bottom:.75rem}
+  .home .cf{--cw:min(27vw,calc((100svh - var(--hdr) - 17rem) * .7));margin-block:auto 3.5rem}
+
+  /* goście i PMU: nagłówek + zdjęcie na resztę ekranu */
+  .home .also{display:flex;flex-direction:column}
+  .home .also-head{margin-bottom:clamp(1rem,2.5svh,2rem)}
+  .home .also-head .eyebrow{margin-bottom:.6rem}
+  .home .split-home{flex:1 1 auto;min-height:0}
+  .home .split-home .split-p{min-height:0}
+
+  /* kontakt: ciaśniejszy formularz */
+  .home .contact{display:flex;align-items:center}
+  .home .contact-grid{width:100%}
+  .home .contact-list{margin-top:1.5rem;gap:.85rem}
+  .home .form{gap:clamp(.7rem,1.6svh,1.1rem);padding:clamp(1.25rem,3svh,2.25rem)}
+  .home .f-row{gap:clamp(.7rem,1.6svh,1.1rem)}
+  .home .f input:not([type=checkbox]),.home .f select{min-height:0;height:2.9rem;padding-block:.5rem}
+  .home .f textarea{min-height:5.5rem;height:clamp(5.5rem,14svh,8rem)}
+}
