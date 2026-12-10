@@ -88,8 +88,8 @@ Formularz: honeypot + minimalny czas wypełnienia (3 s), walidacja w przeglądar
 - [ ] Vouchery: czy telefon i e-mail w formularzu to dane kupującego (tak założono), minimalna kwota, ważność, koszt wysyłki papierowego
 - [ ] Domena: potwierdzić `naszatattooshop.pl` (stała `SITE` w build.py, `MAIL_FROM` w wrangler.toml)
 - [ ] Godziny otwarcia (panel → Dane studia)
-- [ ] Marchewa: opis (60–80 słów), style, Instagram (panel → Artyści)
-- [ ] Kinga OJ: opis i zakres usług PMU, Instagram (panel → PMU)
+- [x] Marchewa: opis, Instagram (z Dysku, PMU/„Opisy PMU”)
+- [x] Kinga OJ: opis, Instagram (z Dysku, PMU/„Opisy PMU”)
 - [ ] Episode_47: daty guest spotu (panel → Goście → Termin)
 - [ ] Zgody artystów na publikację prac i zgody klientów widocznych na zdjęciach
 - [ ] Polityka prywatności (treść od prawnika, szkielet jest w /polityka-prywatnosci/)

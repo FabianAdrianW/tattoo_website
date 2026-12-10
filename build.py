@@ -911,7 +911,7 @@ def artist_page(a, nxt):
         ws_html = "".join(
             f'<li class="work"><button class="work-btn" type="button" data-lb-open data-full="/img/{fbase(i)}-1200.webp" data-cap="{E(t)}" data-cursor="view">{pic(fbase(i), t, sizes="(min-width: 820px) 40vw, 92vw")}</button></li>'
             for i, t in PMU_WORKS)
-        first = fbase(PMU_WORKS[0][0])
+        first = fbase(PMU_COVER[0]) if PMU_COVER else fbase(PMU_WORKS[0][0])  # zdjęcie "po": brwi na pierwszym planie
     else:
         ws_html = "".join(work_card(w) for w in ws)
         first = fbase(ws[0][0]) if ws else None
@@ -954,7 +954,7 @@ def artist_page(a, nxt):
     <p class="ap-spec"><b>Specjalizacja:</b> {E(a['spec'])}</p>
     <a class="btn btn-sun" href="/{q}#kontakt" data-magnetic><span>Zapytaj o termin</span>{icon("arrow")}</a>
   </div>
-  <figure class="ap-r">{hero_img}</figure>
+  <figure class="ap-r{' ap-r-pmu' if a.get('pmu') else ''}">{hero_img}</figure>
 </section>
 {gallery}
 <a class="next wrap-x" href="/artysci/{nxt['slug']}/" data-cursor="view">
