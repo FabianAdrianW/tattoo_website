@@ -412,10 +412,10 @@ def index():
              + "".join(f'<li class="ss">{pic(b, t, sizes="(min-width: 820px) 25vw, 70vw")}</li>' for b, t in STRIP))
     cards = ""
     for i, a in enumerate(ARTISTS):
-        ws = [fbase(w[0]) for w in works_of(a["slug"])]
+        ws = [(fbase(w[0]), w[4] if a["name"] in w[4] else f'{w[4]} – {a["name"]}') for w in works_of(a["slug"])]
         if ws:
-            media = pic(ws[0], "", sizes="(min-width: 820px) 26vw, 75vw")
-            if len(ws) > 1: media += pic(ws[1], "", sizes="(min-width: 820px) 26vw, 75vw", cls="card-alt")
+            media = pic(*ws[0], sizes="(min-width: 820px) 26vw, 75vw")
+            if len(ws) > 1: media += pic(*ws[1], sizes="(min-width: 820px) 26vw, 75vw", cls="card-alt")
         else:
             media = f'<span class="card-sun">{SUN}</span>'
         cards += (f'<li class="card cf-card" data-name="{E(a["name"])}"><a class="card-a" href="/artysci/{a["slug"]}/" data-cursor="view" data-cursor-t="Profil">'
@@ -437,11 +437,12 @@ def index():
     guest_home = ""
     if GUEST:
         gimg = GUEST["home_image"] or next((fbase(w[0]) for w in works_of(GUEST["slug"])), None)
+        galt = next((w[4] for w in works_of(GUEST["slug"]) if fbase(w[0]) == gimg), "Tatuaż")
         guest_home = f"""<section class="also also-guest" aria-labelledby="also-g-h">
   <div class="also-head wrap-x"><h2 id="also-g-h" class="h2 reveal">Goście</h2></div>
   <div class="split split-home split-one">
     <a class="split-p" href="/goscie/" data-cursor="view">
-      {pic(gimg, "", sizes="100vw") if gimg else ""}
+      {pic(gimg, f'{galt} – {GUEST["name"]}', sizes="100vw") if gimg else ""}
       
       <span class="split-name">{E(GUEST["name"])}</span>
       <span class="split-line">{E(GUEST["home_line"])}</span>
@@ -558,7 +559,7 @@ def index():
   <div class="also-head wrap-x"><h2 id="also-p-h" class="h2 reveal">PMU</h2></div>
   <div class="split split-home split-one">
     <a class="split-p split-pmu" href="/pmu/" data-cursor="view">
-      {pic(fbase(PMU_COVER[0] if PMU_COVER else PMU_WORKS[0][0]), "", sizes="100vw") if PMU_WORKS or PMU_COVER else ""}
+      {pic(fbase((PMU_COVER or PMU_WORKS[0])[0]), f'{(PMU_COVER or PMU_WORKS[0])[1]} – {PMU["name"]}', sizes="100vw") if PMU_WORKS or PMU_COVER else ""}
       
       <span class="split-name">{E(PMU["name"])}</span>
       <span class="split-line">{E(PMU["tags"][:1].upper() + PMU["tags"][1:].rstrip("."))}.</span>
@@ -984,6 +985,38 @@ def notfound():
     main = f'<div class="doc wrap-x nf"><span class="nf-sun">{SUN}</span><h1 class="h2">Tej strony tu nie ma.</h1><p>Może adres się zmienił. Wróć na stronę główną albo zobacz artystów.</p><p><a class="btn btn-sun" href="/"><span>Strona główna</span>{icon("arrow")}</a> <a class="btn btn-line" href="/artysci/"><span>Artyści</span></a></p></div>'
     return page("doc-page", h, main, lb=False)
 
+# ---------------------------------------------------------------- /llms.txt
+def llms_txt():
+    """Opis studia dla asystentów AI, składany z content/*.json. Pola z [DO UZUPEŁNIENIA] są pomijane."""
+    S = STUDIO
+    ok = lambda t: bool(t) and "[DO UZUPE" not in t
+    def artist(a):
+        styles = ", ".join(STYLE_L[s] for s in a["styles"])
+        desc = ". ".join(x.rstrip(". ") for x in (a["spec"] or a["tags"], f"Style: {styles}" if styles else "") if x)
+        full = f' ({a["full"]})' if a["full"] != a["name"] else ""
+        return f'- [{a["name"]}{full}]({SITE}/artysci/{a["slug"]}/): {desc}.'
+    out = [f'# {S["name"]}', "",
+           f'> Studio tatuażu we Wrocławiu. Fineline i mikrorealizm, blackwork, dotwork, irezumi, old school i tatuaż w kolorze, a także makijaż permanentny brwi i vouchery. Studio przyjazne także osobom LGBTQ+.', "",
+           "Każdy projekt zaczyna się od rozmowy. Można opisać pomysł w formularzu na stronie, a studio dobierze artystę.", "",
+           "## Kontakt", "",
+           f'- Adres: {S["street"]}, {S["postal"]} {S["city"]}',
+           f'- Telefon: {S["phone"]}', f'- E-mail: {S["email"]}',
+           f'- Instagram: {igurl(S["ig"])}', f'- Zapytanie o termin: {SITE}/#kontakt']
+    if ok(S["hours"]): out.append(f'- Godziny otwarcia: {S["hours"].strip()}')
+    out += [f'- Firma: {S["company"]}, NIP {S["nip"]}', "", "## Artyści", ""] + [artist(a) for a in ARTISTS]
+    if GUESTS: out += ["", "## Goście (guest spot)", ""] + [artist(a) for a in GUESTS]
+    out += ["", "## Strony", "",
+            f"- [Artyści]({SITE}/artysci/): prace i opisy osób tatuujących w studiu",
+            f"- [Galeria]({SITE}/galeria/): prace z filtrami po stylu, miejscu na ciele i artyście",
+            f'- [Makijaż permanentny]({SITE}/pmu/): {PMU["name"]}, {PMU["tags"].rstrip(".")}',
+            f"- [Vouchery]({SITE}/vouchery/): voucher na tatuaż, elektroniczny albo papierowy",
+            f"- [FAQ]({SITE}/faq/): umawianie, cena i płatność, sesja, pielęgnacja"]
+    for k, t in FAQ_GROUPS:
+        items = [(q, a) for g, q, a in FAQ if g == k and ok(a)]
+        if not items: continue
+        out += ["", f"## FAQ: {t}", ""] + [f"- **{q}** {a}" for q, a in items]
+    return "\n".join(out) + "\n"
+
 # ---------------------------------------------------------------- build
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
 def write(rel, html_):
@@ -1016,6 +1049,7 @@ def build():
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>\n")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {SITE}/sitemap.xml\n")
+    write("llms.txt", llms_txt())
     print("ok:", len(urls), "stron")
 
 def preview():
