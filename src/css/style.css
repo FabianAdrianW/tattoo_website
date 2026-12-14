@@ -649,7 +649,7 @@ p{text-wrap:pretty}
 /* poprawki po QA */
 .cp-h,.g-h,.fq-h{padding-bottom:.14em}
 .ch.is-dark{--fg:var(--wapno)}
-.split-pmu>picture img{object-position:50% 75%}
+.split-pmu>picture img{object-position:50% 12%}
 .cp-filter .pill,.fq-nav li{flex:none}
 
 /* poprawki 2 */
@@ -956,7 +956,7 @@ html.menu-lock{overflow:hidden;background:#0A0B0A}
 .ph-name{font-family:var(--display);font-weight:400;font-size:clamp(3.5rem,1rem + 9vw,10rem);line-height:.86;letter-spacing:-.045em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;overflow-wrap:anywhere;margin-top:.5rem}
 .ph-full{display:flex;align-items:center;gap:.9rem;margin-top:1rem;font-family:var(--display);font-style:italic;font-size:clamp(1.125rem,1rem + .5vw,1.5rem);color:rgba(244,239,230,.9)}
 .ph-full::before{content:"";width:2.5rem;height:2px;background:var(--slonce);flex:none}
-@media (min-width:820px){.ph{min-height:88svh}}
+@media (min-width:820px){.ph{min-height:100svh}}
 @media (prefers-reduced-motion:reduce){.ph-media img{animation:none;transform:none}}
 .gp-after{padding-top:clamp(2.5rem,6vw,5rem)}
 .gp-bio-1{margin-top:0}

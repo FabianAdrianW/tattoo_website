@@ -558,7 +558,7 @@ def index():
   <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Makijaż permanentny</p><h2 id="also-p-h" class="h2 reveal">PMU</h2></div>
   <div class="split split-home split-one">
     <a class="split-p split-pmu" href="/pmu/" data-cursor="view">
-      {pic(fbase(PMU_WORKS[0][0]), "", sizes="100vw") if PMU_WORKS else ""}
+      {pic(fbase(PMU_COVER[0] if PMU_COVER else PMU_WORKS[0][0]), "", sizes="100vw") if PMU_WORKS or PMU_COVER else ""}
       <span class="eyebrow eyebrow-light">Makijaż permanentny</span>
       <span class="split-name">{E(PMU["name"])}</span>
       <span class="split-line">{E(PMU["tags"][:1].upper() + PMU["tags"][1:].rstrip("."))}.</span>
@@ -786,7 +786,7 @@ def pmu_page():
              "Makijaż permanentny brwi w studiu NASZA Tattoo Shop we Wrocławiu. Zobacz efekty przed i po, zapytaj o wolny termin.",
              "/pmu/")
     cov = PMU_COVER or (PMU_WORKS[0] if PMU_WORKS else None)
-    top = (person_hero(cov[0], cov[1], "Makijaż permanentny", p["name"], "pmu-h", h="h1", pos="50% 8%", pos_d="50% 6%")
+    top = (person_hero(cov[0], cov[1], "Makijaż permanentny", p["name"], "pmu-h", h="h1", pos="50% 14%", pos_d="50% 12%")
            if cov else f'<h1 class="sr" id="pmu-h">{E(p["name"])}: makijaż permanentny</h1>')
     main = top + f"""
 <section class="gp gp-pmu gp-after" id="{p["slug"]}" data-lb-group aria-label="{E(p["name"])}: opis i efekty">
