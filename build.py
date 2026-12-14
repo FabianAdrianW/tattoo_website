@@ -298,7 +298,7 @@ def footer():
     return f"""<footer class="ftr">
   <div class="ftr-top wrap-x">
     <div class="ftr-cta">
-      <p class="eyebrow eyebrow-light">Masz pomysł?</p>
+      
       <p class="ftr-big">Napisz, co chcesz zrobić. <em>Dobierzemy artystę.</em></p>
       <a class="btn btn-sun" href="/#kontakt" data-magnetic><span>Opisz swój pomysł</span>{icon("arrow")}</a>
     </div>
@@ -438,11 +438,11 @@ def index():
     if GUEST:
         gimg = GUEST["home_image"] or next((fbase(w[0]) for w in works_of(GUEST["slug"])), None)
         guest_home = f"""<section class="also also-guest" aria-labelledby="also-g-h">
-  <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Guest spot</p><h2 id="also-g-h" class="h2 reveal">Goście</h2></div>
+  <div class="also-head wrap-x"><h2 id="also-g-h" class="h2 reveal">Goście</h2></div>
   <div class="split split-home split-one">
     <a class="split-p" href="/goscie/" data-cursor="view">
       {pic(gimg, "", sizes="100vw") if gimg else ""}
-      <span class="eyebrow eyebrow-light">Guest spot</span>
+      
       <span class="split-name">{E(GUEST["name"])}</span>
       <span class="split-line">{E(GUEST["home_line"])}</span>
       <span class="lnk-arrow split-go">Goście studia {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
@@ -480,7 +480,7 @@ def index():
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-in wrap-x">
-    <p class="eyebrow eyebrow-light hero-eye"><span class="dot"></span>Studio tatuażu · Wrocław</p>
+    
     <h1 id="hero-h" class="hero-h"><span class="line"><span>Twój wzór.</span></span><span class="line"><em>Nasze miejsce.</em></span></h1>
     <p class="hero-p">Kamienica z wysokimi sufitami i kilkunastu artystów: od cienkiej linii po irezumi. Opisz pomysł, a my dobierzemy osobę, która zrobi go najlepiej.</p>
     <div class="hero-ctas">
@@ -492,7 +492,7 @@ def index():
 
 <section class="studio" id="studio" aria-labelledby="studio-h">
   <div class="wrap-x">
-    <p class="eyebrow reveal"><span class="dot"></span>Studio</p>
+    
     <h2 id="studio-h" class="statement reveal-words">Tworzą nas ludzie, dla których liczy się sztuka, swoboda i druga osoba na fotelu.</h2>
   </div>
   <div class="studio-grid">
@@ -517,7 +517,7 @@ def index():
 <section class="crew" id="artysci" aria-labelledby="artysci-h" data-dark>
   <div class="crew-head wrap-x">
     <div>
-      <p class="eyebrow eyebrow-light reveal"><span class="dot"></span>Ludzie studia</p>
+      
       <h2 id="artysci-h" class="huge reveal">Artyści</h2>
     </div>
     <div class="crew-ctrl reveal">
@@ -535,7 +535,7 @@ def index():
 
 <section class="gal" aria-labelledby="gal-h">
   <div class="gal-head wrap-x">
-    <div><p class="eyebrow reveal"><span class="dot"></span>Galeria</p>
+    <div>
     <h2 id="gal-h" class="h2 reveal">Prace z naszych foteli.</h2></div>
     <a class="btn btn-line reveal" href="/galeria/"><span>Cała galeria</span>{icon("arrow")}</a>
   </div>
@@ -545,7 +545,7 @@ def index():
 <section class="vt" aria-labelledby="vt-h" data-dark>
   <div class="vt-in wrap-x">
     <div class="vt-txt">
-      <p class="eyebrow eyebrow-light reveal"><span class="dot"></span>Na prezent</p>
+      
       <h2 id="vt-h" class="vt-h reveal">Voucher na <em>tatuaż.</em></h2>
       <a class="btn btn-sun reveal" href="/vouchery/" data-magnetic><span>Kup voucher</span>{icon("arrow")}</a>
     </div>
@@ -555,11 +555,11 @@ def index():
 
 {guest_home}
 <section class="also also-pmu" aria-labelledby="also-p-h">
-  <div class="also-head wrap-x"><p class="eyebrow reveal"><span class="dot"></span>Makijaż permanentny</p><h2 id="also-p-h" class="h2 reveal">PMU</h2></div>
+  <div class="also-head wrap-x"><h2 id="also-p-h" class="h2 reveal">PMU</h2></div>
   <div class="split split-home split-one">
     <a class="split-p split-pmu" href="/pmu/" data-cursor="view">
       {pic(fbase(PMU_COVER[0] if PMU_COVER else PMU_WORKS[0][0]), "", sizes="100vw") if PMU_WORKS or PMU_COVER else ""}
-      <span class="eyebrow eyebrow-light">Makijaż permanentny</span>
+      
       <span class="split-name">{E(PMU["name"])}</span>
       <span class="split-line">{E(PMU["tags"][:1].upper() + PMU["tags"][1:].rstrip("."))}.</span>
       <span class="lnk-arrow split-go">Zobacz efekty {icon("arrow")}</span><span class="split-btn" aria-hidden="true">{icon("arrow-ur")}</span>
@@ -570,7 +570,7 @@ def index():
 <section class="contact" id="kontakt" aria-labelledby="kontakt-h" data-dark>
   <div class="wrap-x contact-grid">
     <div class="contact-side">
-      <p class="eyebrow eyebrow-light reveal"><span class="dot"></span>Kontakt</p>
+      
       <h2 id="kontakt-h" class="h2 h2-light reveal">Opisz swój pomysł.</h2>
       <ul class="contact-list">
         <li>{icon("pin")}<span>{S['street']}<br>{S['postal']} {S['city']}<br><a class="lnk lnk-l" href="{S['maps']}" target="_blank" rel="noopener">Mapy Google{icon("arrow-ur","i i-s")}</a></span></li>
@@ -674,7 +674,7 @@ def artists_page():
     main = f"""
 <section class="cp-hero" data-dark aria-labelledby="cp-h">
   <div class="wrap-x">
-    <p class="eyebrow eyebrow-light"><span class="dot"></span>nasza / artyści</p>
+    
     <h1 class="cp-h" id="cp-h">Artyści</h1>
     <nav class="ix" aria-label="Lista artystów"><ol>{ix}</ol></nav>
   </div>
@@ -685,7 +685,7 @@ def artists_page():
 <p class="cp-empty wrap-x" data-cp-empty hidden>Nikt nie pasuje do tego filtra. Wybierz inny styl.</p>
 <section class="cp-more">
   <a class="cp-more-a" href="/goscie/" data-cursor="view">
-    <span class="eyebrow">Też u nas</span>
+    
     <span class="cp-more-t">Goście studia {icon("arrow")}</span>
   </a>
 </section>
@@ -707,7 +707,7 @@ def gallery_page():
     main = f"""
 <div data-dark>
 <section class="g-hero" aria-labelledby="g-h">
-  <p class="eyebrow eyebrow-light"><span class="dot"></span>nasza / galeria</p>
+  
   <h1 class="g-h" id="g-h">Galeria</h1>
   <p class="g-meta"><span data-g-count>{n} {pl(n, "praca", "prace", "prac")}</span> · {na} {pl(na, "osoba", "osoby", "osób")}</p>
 </section>
@@ -733,7 +733,7 @@ def person_hero(cover, alt, eyebrow, name, hid, full="", h="h2", pos="50% 30%", 
     fl = f'<p class="ph-full">{E(full)}</p>' if full and full != name else ""  # u gości: pełne imię · termin
     return (f'<section class="ph" data-dark aria-labelledby="{hid}" style="--ph-pos:{pos};--ph-pos-d:{pos_d or pos}">'
             f'<div class="ph-media">{pic(fbase(cover), alt, sizes="100vw", eager=True if first else False)}</div>'
-            f'<div class="ph-cap wrap-x"><p class="eyebrow eyebrow-light"><span class="dot"></span>{eyebrow}</p>'
+            f'<div class="ph-cap wrap-x">'
             f'<{h} class="ph-name" id="{hid}">{E(name)}</{h}>{fl}</div></section>')
 
 def guests_page():
@@ -770,7 +770,7 @@ def guests_page():
     main = '<h1 class="sr">Goście studia: guest spot</h1>' + secs + """
 <section class="cp-more">
   <a class="cp-more-a" href="/artysci/" data-cursor="view">
-    <span class="eyebrow">Na stałe u nas</span>
+    
     <span class="cp-more-t">Artyści studia """ + icon("arrow") + """</span>
   </a>
 </section>
@@ -814,7 +814,7 @@ def vouchers_page():
 <section class="vp" data-dark aria-labelledby="vp-h">
   <div class="vp-in wrap-x">
     <div class="vp-side">
-      <p class="eyebrow eyebrow-light"><span class="dot"></span>nasza / vouchery</p>
+      
       <h1 class="vp-h" id="vp-h">Voucher na <em>tatuaż.</em></h1>
       <div class="vp-card" data-tilt>{voucher_card(live=True)}</div>
       <div class="vp-alt">
@@ -880,7 +880,7 @@ def faq_page():
              "/faq/", extra=f'<script type="application/ld+json">{json.dumps(ldfaq, ensure_ascii=False)}</script>')
     main = f"""
 <section class="fq-hero wrap-x" aria-labelledby="fq-h">
-  <p class="eyebrow"><span class="dot"></span>nasza / FAQ</p>
+  
   <h1 class="fq-h" id="fq-h">Pytania</h1>
   <div class="fq-search">
     {icon("search")}
