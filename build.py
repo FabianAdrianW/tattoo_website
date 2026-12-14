@@ -86,6 +86,10 @@ def img(path, big=False):
     GENERATED.update(names)
     _IMG[key] = base; return base
 
+_o = load("opinie.json") if (CONTENT / "opinie.json").exists() else {}
+REVIEWS = [r for r in (_o.get("reviews") or []) if (r.get("text") or "").strip()]
+RATING = (_o.get("rating") or "").strip()
+
 _s = load("studio.json")
 STUDIO = dict(_s)
 STUDIO["ig"] = handle(_s.get("ig"))
@@ -403,6 +407,52 @@ def qa(q, a):
     return f'<details class="qa"><summary><span>{q}</span><i class="qa-x" aria-hidden="true">{icon("plus")}</i></summary><div class="qa-a"><p>{a}</p></div></details>'
 
 # ---------------------------------------------------------------- index
+# ---------------------------------------------------------------- opinie (strona główna)
+def rv_rays():
+    """Pięć promieni słońca z logo zamiast gwiazdek; ostatni wypełniony w 90% (ocena 4,9)."""
+    ray = "M100 8l8 34-8-5-8 5z"
+    out = []
+    for k, a in enumerate((-64, -32, 0, 32, 64)):
+        fill = ' fill="url(#rv-part)"' if k == 4 else ""
+        out.append(f'<g transform="rotate({a} 100 104)"><path class="rv-ray" style="--i:{k}" d="{ray}"{fill}/></g>')
+    return ('<svg class="rv-rays" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><defs>'
+            '<linearGradient id="rv-part" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="8">'
+            '<stop offset=".9" stop-color="currentColor"/><stop offset=".9" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'
+            + "".join(out) + "</svg>")
+
+def reviews_home():
+    if not (RATING and REVIEWS): return ""
+    a, _, b = RATING.partition(",")
+    num = E(a) + (f'<span class="rv-comma">,</span>{E(b)}' if b else "")
+    url = (_o.get("url") or "").strip()
+    cap = E((_o.get("count_label") or "opinie").strip()) + " w Google"
+    cap = (f'<a class="rv-cap lnk" href="{E(url)}" target="_blank" rel="noopener">{cap}{icon("arrow-ur","i i-s")}</a>'
+           if url else f'<p class="rv-cap">{cap}</p>')
+    items = "".join(
+        f'<figure class="rv-item{" is-on" if k == 0 else ""}" data-rv-item{"" if k == 0 else " aria-hidden=\"true\""}>'
+        f'<blockquote lang="{E(r.get("lang") or "pl")}"><p class="rv-text">{E(r["text"].strip())}</p></blockquote>'
+        f'<figcaption class="rv-by">{E((r.get("author") or "").strip() or "Opinia z Google")}</figcaption></figure>'
+        for k, r in enumerate(REVIEWS))
+    ctrl = (f'<div class="rv-ctrl"><button class="rv-btn" type="button" data-rv-prev aria-label="Poprzednia opinia">{icon("left")}</button>'
+            f'<span class="rv-bar" aria-hidden="true"><span data-rv-bar></span></span>'
+            f'<button class="rv-btn" type="button" data-rv-next aria-label="Następna opinia">{icon("right")}</button></div>') if len(REVIEWS) > 1 else ""
+    return f"""
+<section class="rv" id="opinie" aria-labelledby="rv-h">
+  <div class="rv-in wrap-x">
+    <div class="rv-score reveal">
+      <div class="rv-mark-num">{rv_rays()}
+      <h2 class="rv-num" id="rv-h"><span class="sr">Ocena w Google: </span>{num}<span class="sr"> na 5</span></h2></div>
+      {cap}
+    </div>
+    <div class="rv-stage" data-rv role="region" aria-roledescription="karuzela" aria-label="Opinie klientów">
+      <span class="rv-mark" aria-hidden="true">&#8220;</span>
+      <div class="rv-items" data-rv-items aria-live="off">{items}</div>
+      {ctrl}
+    </div>
+  </div>
+</section>
+"""
+
 def index():
     slides = "".join(
         f'<div class="hero-slide{" is-on" if i == 0 else ""}" data-slide>{pic(b, c, sizes="100vw", eager=("soft" if i == 0 else False), cls="hero-pic")}</div>'
@@ -568,6 +618,7 @@ def index():
   </div>
 </section>
 
+{reviews_home()}
 <section class="contact" id="kontakt" aria-labelledby="kontakt-h" data-dark>
   <div class="wrap-x contact-grid">
     <div class="contact-side">

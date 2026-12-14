@@ -1173,3 +1173,47 @@ html.has-intro:not(.intro-out) .hero-h .line>*,html.has-intro:not(.intro-out) .h
   .home .f input:not([type=checkbox]),.home .f select{min-height:0;height:2.9rem;padding-block:.5rem}
   .home .f textarea{min-height:5.5rem;height:clamp(5.5rem,14svh,8rem)}
 }
+
+/* ---------- opinie: duma studia. Liczba jako znak, promienie słońca z logo zamiast gwiazdek, cytat jako typografia */
+.rv{background:var(--wapno);color:var(--tusz);padding-block:clamp(5rem,10vw,9rem);overflow:hidden}
+.rv-in{display:grid;gap:clamp(3rem,6vw,5rem);align-items:center}
+.rv-score{display:flex;flex-direction:column;align-items:flex-start;justify-self:start}
+.rv-mark-num{position:relative;display:inline-block;padding-top:clamp(3.5rem,2rem + 5vw,7.5rem)}
+.rv-rays{position:absolute;top:0;left:50%;width:72%;height:auto;transform:translateX(-50%);color:var(--slonce);overflow:visible}
+.rv-ray{fill:currentColor;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
+.js .rv-ray{opacity:0;transform:translateY(14px);transition:opacity 700ms var(--ease),transform 900ms var(--ease);transition-delay:calc(300ms + var(--i) * 140ms)}
+.js .rv-score.in .rv-ray{opacity:1;transform:none}
+.rv-num{font-family:var(--display);font-weight:400;font-size:clamp(9rem,2rem + 22vw,25rem);line-height:.78;letter-spacing:-.055em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;margin-left:-.05em;font-feature-settings:"lnum"}
+.rv-comma{color:var(--slonce);margin-inline:-.04em .02em}
+.rv-cap{display:inline-flex;align-items:center;gap:.4rem;margin-top:clamp(2rem,1rem + 3vw,3.5rem);font-size:1.0625rem;color:var(--kurz)}
+a.rv-cap:hover{color:var(--tusz)}
+.rv-stage{position:relative;padding-top:clamp(4rem,3rem + 4vw,7rem)}
+.rv-mark{position:absolute;top:0;left:-.04em;font-family:var(--display);font-size:clamp(7rem,4rem + 7vw,13rem);line-height:.9;height:.5em;overflow:visible;color:var(--slonce);pointer-events:none;user-select:none}
+.rv-items{display:grid}
+.rv-item{grid-area:1/1;visibility:hidden;align-self:start}
+.rv-item.is-on{visibility:visible}
+.rv-text{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.75rem,1rem + 2.3vw,3.4rem);line-height:1.14;letter-spacing:-.015em;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 96;max-width:24ch;text-wrap:balance}
+.rv-text .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity 600ms var(--ease),transform 800ms var(--ease),filter 600ms var(--ease);transition-delay:calc(var(--wi) * 32ms)}
+.rv-item.is-on .rv-text .w{opacity:1;transform:none;filter:none}
+.rv-item:not(.is-on) .rv-text .w{transition-duration:250ms;transition-delay:0ms}
+.rv-by{margin-top:1.5rem;font-size:.9375rem;color:var(--kurz);opacity:0;transition:opacity 600ms var(--ease) 400ms}
+.rv-item.is-on .rv-by{opacity:1}
+.rv-ctrl{display:flex;align-items:center;gap:1rem;margin-top:clamp(2rem,4vw,3rem);max-width:26rem}
+.rv-btn{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:var(--pill);border:1px solid var(--line);color:var(--tusz);transition:background var(--t2) var(--ease),border-color var(--t2) var(--ease),transform var(--t2) var(--ease)}
+.rv-btn .i{width:1.1rem;height:1.1rem}
+@media (hover:hover){.rv-btn:hover{background:var(--tusz);border-color:var(--tusz);color:var(--wapno)}}
+.rv-btn:active{transform:scale(.94)}
+.rv-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.rv-bar{position:relative;flex:1;height:1px;background:var(--line);overflow:hidden}
+.rv-bar span{position:absolute;inset:0;background:var(--tusz);transform:scaleX(0);transform-origin:left}
+.rv-bar span.run{transform:scaleX(1);transition:transform var(--rv-t,7000ms) linear}
+.rv-stage.is-paused .rv-bar span.run{transition:none}
+@media (min-width:820px){
+  .rv-in{grid-template-columns:minmax(0,6fr) minmax(0,6fr);column-gap:clamp(3rem,6vw,8rem)}
+  .home .rv{min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--hdr) + 1.25rem)}
+  .home .rv-in{width:100%}
+}
+@media (prefers-color-scheme:dark){.rv{background:var(--wapno);color:var(--tusz)}}
+@media (prefers-reduced-motion:reduce){
+  .js .rv-ray,.rv-text .w,.rv-by{opacity:1;transform:none;filter:none;transition:none}
+}

@@ -184,6 +184,32 @@ content:
       required: true
       options: {path: content/media/prace}
     - {name: alt, label: Co jest na zdjęciu, type: string}
+- name: opinie
+  label: Opinie
+  type: file
+  path: content/opinie.json
+  format: json
+  fields:
+  - {name: rating, label: Ocena w Google, type: string, description: 'Np. 4,9 (z przecinkiem).'}
+  - {name: count_label, label: Liczba opinii (podpis), type: string, description: 'Np. ponad 170 opinii. Wystarczy zmieniać co kilka miesięcy.'}
+  - {name: url, label: Link do opinii w Google, type: string}
+  - name: reviews
+    label: Cytaty (4–6 krótkich, najlepiej 1–2 zdania)
+    type: object
+    list:
+      collapsible: {collapsed: true, summary: '{text}'}
+    fields:
+    - {name: text, label: Cytat, type: text, required: true, description: 'Fragment opinii z Google, bez zmieniania sensu. Najlepiej za zgodą autora.'}
+    - {name: author, label: Autor, type: string, description: 'Imię i pierwsza litera nazwiska, np. Ola K. Puste = „Opinia z Google”.'}
+    - name: lang
+      label: Język cytatu
+      type: select
+      default: pl
+      options:
+        values:
+        - {value: pl, label: polski}
+        - {value: en, label: angielski}
+        - {value: de, label: niemiecki}
 - name: strona-glowna
   label: Strona główna
   type: file
