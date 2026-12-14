@@ -425,30 +425,30 @@ def reviews_home():
     a, _, b = RATING.partition(",")
     num = E(a) + (f'<span class="rv-comma">,</span>{E(b)}' if b else "")
     url = (_o.get("url") or "").strip()
-    cap = E((_o.get("count_label") or "opinie").strip()) + " w Google"
-    cap = (f'<a class="rv-cap lnk" href="{E(url)}" target="_blank" rel="noopener">{cap}{icon("arrow-ur","i i-s")}</a>'
-           if url else f'<p class="rv-cap">{cap}</p>')
+    cnt = E((_o.get("count_label") or "opinie").strip()) + " w Google"
+    cap = (f'<a class="rv-cap lnk" href="{E(url)}" target="_blank" rel="noopener">{cnt}{icon("arrow-ur","i i-s")}</a>'
+           if url else f'<p class="rv-cap">{cnt}</p>')
+    def by(r):
+        ctx = (r.get("context") or "").strip()
+        return (f'<span class="rv-name">{E((r.get("author") or "").strip() or "Opinia z Google")}</span>'
+                + (f'<span class="rv-ctx">{E(ctx)}</span>' if ctx else ""))
     items = "".join(
-        f'<figure class="rv-item{" is-on" if k == 0 else ""}" data-rv-item{"" if k == 0 else " aria-hidden=\"true\""}>'
-        f'<blockquote lang="{E(r.get("lang") or "pl")}"><p class="rv-text">{E(r["text"].strip())}</p></blockquote>'
-        f'<figcaption class="rv-by">{E((r.get("author") or "").strip() or "Opinia z Google")}</figcaption></figure>'
+        f'<li class="rv-q" style="--d:{min(k, 3) * 90}ms"><figure><blockquote lang="{E(r.get("lang") or "pl")}"><p class="rv-text">{E(r["text"].strip())}</p></blockquote>'
+        f'<figcaption class="rv-by">{by(r)}</figcaption></figure></li>'
         for k, r in enumerate(REVIEWS))
-    ctrl = (f'<div class="rv-ctrl"><button class="rv-btn" type="button" data-rv-prev aria-label="Poprzednia opinia">{icon("left")}</button>'
-            f'<span class="rv-bar" aria-hidden="true"><span data-rv-bar></span></span>'
-            f'<button class="rv-btn" type="button" data-rv-next aria-label="Następna opinia">{icon("right")}</button></div>') if len(REVIEWS) > 1 else ""
+    nav = (f'<div class="rv-nav" data-rv-nav><button class="rv-btn" type="button" data-rv-prev aria-label="Poprzednie opinie">{icon("left")}</button>'
+           f'<button class="rv-btn" type="button" data-rv-next aria-label="Następne opinie">{icon("right")}</button></div>') if len(REVIEWS) > 3 else ""
     return f"""
 <section class="rv" id="opinie" aria-labelledby="rv-h">
-  <div class="rv-in wrap-x">
-    <div class="rv-score reveal">
-      <div class="rv-mark-num">{rv_rays()}
-      <h2 class="rv-num" id="rv-h"><span class="sr">Ocena w Google: </span>{num}<span class="sr"> na 5</span></h2></div>
-      {cap}
+  <div class="wrap-x">
+    <div class="rv-head">
+      <div class="rv-score reveal">
+        <div class="rv-mark-num">{rv_rays()}<h2 class="rv-num" id="rv-h"><span class="sr">Ocena w Google: </span>{num}<span class="sr"> na 5</span></h2></div>
+        {cap}
+      </div>
+      {nav}
     </div>
-    <div class="rv-stage" data-rv role="region" aria-roledescription="karuzela" aria-label="Opinie klientów">
-      <span class="rv-mark" aria-hidden="true">&#8220;</span>
-      <div class="rv-items" data-rv-items aria-live="off">{items}</div>
-      {ctrl}
-    </div>
+    <ul class="rv-track" data-rv-track aria-label="Wybrane opinie z Google">{items}</ul>
   </div>
 </section>
 """

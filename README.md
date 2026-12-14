@@ -95,4 +95,4 @@ Formularz: honeypot + minimalny czas wypełnienia (3 s), walidacja w przeglądar
 - [ ] Zgody artystów na publikację prac i zgody klientów widocznych na zdjęciach
 - [ ] Polityka prywatności (treść od prawnika, szkielet jest w /polityka-prywatnosci/)
 - [ ] Wideo do hero: plik „NASZA TATTOO SHOP COLOR.MP4” (29 MB) przekracza limit pobierania z Dysku przez to połączenie. Po skróceniu do ok. 8–10 s i kompresji (720p, ~2–3 MB) można podmienić pokaz zdjęć na wideo.
-- [ ] Opinie: sekcja jest (panel → Opinie). Teraz 5 fragmentów po angielsku bez podpisu; podmienić na polskie z imionami, za zgodą autorów. Liczbę opinii aktualizować co kilka miesięcy
+- [x] Opinie: 6 polskich fragmentów z Google (panel → Opinie). Liczbę opinii aktualizować co kilka miesięcy; dobrze mieć zgodę autorów

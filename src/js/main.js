@@ -873,45 +873,22 @@ const outline = () => $$(OL_SEL).forEach(el => {
 });
 outline();
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", outline);
-
-/* ---------- opinie: jeden cytat naraz, słowa wchodzą po kolei, pauza pod kursorem, strzałki, swipe */
-const rv = $("[data-rv]");
-if (rv) {
-  const items = $$("[data-rv-item]", rv), n = items.length, box = $("[data-rv-items]", rv), bar = $("[data-rv-bar]", rv);
-  const T = 7000;
-  items.forEach(it => {
-    const p = $(".rv-text", it), words = p.textContent.trim().split(/\s+/);
-    p.setAttribute("aria-label", p.textContent.trim()); p.textContent = "";
-    words.forEach((w, k) => { const sp = d.createElement("span"); sp.className = "w"; sp.setAttribute("aria-hidden", "true"); sp.style.setProperty("--wi", k); sp.textContent = w; p.append(sp, " "); });
-  });
-  let cur = 0, timer = null, inView = false, hover = false, stopped = reduce || n < 2;
-  const runBar = () => {
-    if (!bar) return;
-    bar.classList.remove("run"); void bar.offsetWidth;
-    if (!stopped && inView && !hover) { rv.style.setProperty("--rv-t", T + "ms"); bar.classList.add("run"); }
+/* ---------- opinie: trzy cytaty naraz, strzałki przesuwają o jeden, na telefonie swipe */
+const rvT = $("[data-rv-track]");
+if (rvT) {
+  const qs = $$(".rv-q", rvT), nav = $("[data-rv-nav]"), prev = $("[data-rv-prev]"), next = $("[data-rv-next]");
+  qs.forEach(q => io.observe(q));
+  const step = () => qs[1] ? qs[1].offsetLeft - qs[0].offsetLeft : rvT.clientWidth;
+  const sync = () => {
+    const max = rvT.scrollWidth - rvT.clientWidth - 2;
+    if (nav) nav.classList.toggle("is-off", max <= 0);
+    if (prev) prev.disabled = rvT.scrollLeft <= 2;
+    if (next) next.disabled = rvT.scrollLeft >= max;
   };
-  const go = (i, say) => {
-    items[cur].classList.remove("is-on"); items[cur].setAttribute("aria-hidden", "true");
-    cur = ((i % n) + n) % n;
-    items[cur].classList.add("is-on"); items[cur].removeAttribute("aria-hidden");
-    box.setAttribute("aria-live", say ? "polite" : "off");
-    runBar();
-  };
-  const tick = () => { clearTimeout(timer); if (!stopped && inView && !hover && !d.hidden) timer = setTimeout(() => { go(cur + 1, false); tick(); }, T); };
-  const user = i => { stopped = true; clearTimeout(timer); go(i, true); };
-  $("[data-rv-prev]", rv)?.addEventListener("click", () => user(cur - 1));
-  $("[data-rv-next]", rv)?.addEventListener("click", () => user(cur + 1));
-  rv.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") { e.preventDefault(); user(cur - 1); }
-    if (e.key === "ArrowRight") { e.preventDefault(); user(cur + 1); }
-  });
-  let sx = null;
-  rv.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") sx = e.clientX; });
-  rv.addEventListener("pointerup", e => { if (sx === null) return; const m = e.clientX - sx; sx = null; if (Math.abs(m) > 40) user(cur - Math.sign(m)); });
-  rv.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hover = true; rv.classList.add("is-paused"); clearTimeout(timer); runBar(); } });
-  rv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hover = false; rv.classList.remove("is-paused"); runBar(); tick(); } });
-  rv.addEventListener("focusin", () => { stopped = true; clearTimeout(timer); runBar(); });
-  new IntersectionObserver(es => { inView = es[0].isIntersecting; runBar(); tick(); }, { threshold: .35 }).observe(rv);
-  d.addEventListener("visibilitychange", tick);
+  prev?.addEventListener("click", () => rvT.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
+  next?.addEventListener("click", () => rvT.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));
+  rvT.addEventListener("scroll", sync, { passive: true });
+  addEventListener("resize", sync);
+  sync();
 }
 }
