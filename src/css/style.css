@@ -1223,3 +1223,5 @@ a.rv-cap:hover{color:var(--tusz)}
   .pmu-page .ph-cap{padding-block:0 1.25rem}
   .pmu-page .ph-name{font-size:clamp(2.75rem,1rem + 9vw,4rem)}
 }
+
+.cp-style-list{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem;max-width:62ch}.cp-style-a p{margin:.4rem 0 0;line-height:1.6}
