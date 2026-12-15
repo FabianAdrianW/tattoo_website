@@ -30,6 +30,7 @@ root.classList.add("js");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const $ = (s, c = d) => c.querySelector(s);
+const track = (ev, data) => { try { window.umami?.track(ev, data); } catch (_) {} };
 const $$ = (s, c = d) => [...c.querySelectorAll(s)];
 
 /* ---------- listy rozwijane w stylu strony (natywny select zostaje ukryty i trzyma wartość) */
@@ -378,7 +379,7 @@ if (gal) {
   $$("[data-g]").forEach(b => b.addEventListener("click", () => {
     const g = b.dataset.g;
     $$(`[data-g="${g}"]`).forEach(x => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b); });
-    st[g] = b.dataset.v; apply();
+    st[g] = b.dataset.v; apply(); track("filtr-galerii", { [g]: b.dataset.v });
   }));
   const qa = new URLSearchParams(location.search).get("artysta");
   const spotSel = $("[data-g-spot]");
@@ -406,6 +407,7 @@ if (chWrap) {
   };
   $$(".cp-filter [data-filter]").forEach(b => b.addEventListener("click", () => {
     $$(".cp-filter [data-filter]").forEach(x => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b); });
+    track("filtr-artystow", { styl: b.dataset.filter });
     const f = b.dataset.filter, has = el => f === "all" || el.dataset.styles.split(" ").includes(f);
     let n = 0;
     chs.forEach(c => { const ok = has(c); c.hidden = !ok; if (ok) n++; });
@@ -545,7 +547,7 @@ if (lb) {
       title.textContent = b.t; title.hidden = !b.t; style.textContent = b.s;
       const u = new URL("/", location.origin); u.searchParams.set("artysta", a);
       u.searchParams.set("wzor", src.replace(/-1200\.webp$/, "-1200.jpg")); u.hash = "kontakt";
-      cta.href = u.pathname + u.search + u.hash; cta.hidden = false;
+      cta.href = u.pathname + u.search + u.hash; cta.hidden = false; cta.dataset.artist = a;
       prof.hidden = location.pathname === `/artysci/${a}/`;
     } else { cta.hidden = true; title.textContent = b.cap; title.hidden = !b.cap; style.textContent = ""; }
     renderMore(b); syncStrip(); preload();
@@ -775,6 +777,7 @@ if (form) {
       const r = await fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" } });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || "Serwer nie przyjął wiadomości.");
+      track("zapytanie-wyslane", { artysta: fd.get("artist") || "dobierz", z_galerii: new URLSearchParams(location.search).has("wzor") ? "tak" : "nie" });
       ok.hidden = false; ok.focus();
     } catch (err) {
       status.classList.add("is-err");
@@ -846,6 +849,7 @@ if (vf) {
       const r = await fetch(vf.action, { method: "POST", body: new FormData(vf), headers: { Accept: "application/json" } });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || "Serwer nie przyjął zamówienia.");
+      track("voucher-zamowiony", { forma: new FormData(vf).get("form") || "" });
       ok.hidden = false; ok.focus();
     } catch (err) {
       status.classList.add("is-err");
@@ -901,3 +905,13 @@ if (rvT) {
   sync();
 }
 }
+
+/* ---------- analityka (Umami): kliknięcia w kontakt i CTA z podglądu pracy */
+d.addEventListener("click", e => {
+  const a = e.target.closest?.("a[href]"); if (!a) return;
+  const h = a.getAttribute("href"), where = { strona: location.pathname };
+  if (h.startsWith("tel:")) track("klik-telefon", where);
+  else if (h.startsWith("mailto:")) track("klik-email", where);
+  else if (/instagram\.com/.test(h)) track("klik-instagram", { ...where, profil: h.replace(/^.*instagram\.com\/|\/$/g, "") });
+  else if (a.matches("[data-lb-cta]")) track("chce-ten-styl", { artysta: a.dataset.artist || "" });
+}, { capture: true });

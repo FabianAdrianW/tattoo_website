@@ -69,6 +69,24 @@ Workers & Pages → `nasza-tattoo-shop` → Settings → Build → **Connect** �
 
 Każdy zapis w panelu to commit na `main`, Cloudflare buduje i wdraża w 1–2 min. Logi: zakładka Deployments Workera (komunikaty `UWAGA:` są w logu buildu). `dist/` nie jest już w repo.
 
+## Analityka (Umami Cloud)
+
+Konto Umami Cloud (plan Hobby, darmowy: 100k zdarzeń/mies., 1 strona, 6 mies. historii) jest założone na mail studia. ID strony: `UMAMI_ID` w `build.py`. Skrypt liczy tylko domeny produkcyjne (`data-domains` z `SITE`), więc podgląd lokalny i adresy `*.workers.dev` nie zaśmiecają statystyk. CSP w `src/static/_headers` dopuszcza `cloud.umami.is` i `api-gateway.umami.dev`.
+
+Zdarzenia (`track()` w `src/js/main.js`):
+
+| Zdarzenie | Kiedy | Dane |
+|---|---|---|
+| `zapytanie-wyslane` | formularz wysłany (odpowiedź OK z `/api/zapytanie`) | `artysta`, `z_galerii` |
+| `voucher-zamowiony` | voucher zamówiony (OK z `/api/voucher`) | `forma` |
+| `chce-ten-styl` | klik „Chcę coś w tym stylu” w podglądzie pracy | `artysta` |
+| `klik-telefon` / `klik-email` | klik w link `tel:` / `mailto:` | `strona` |
+| `klik-instagram` | klik w link do Instagrama | `strona`, `profil` |
+| `filtr-galerii` | filtr w /galeria/ | styl / miejsce / artysta |
+| `filtr-artystow` | filtr stylu w /artysci/ | `styl` |
+
+Podgląd dla managerki: Umami → Settings → Websites → strona → **Share URL** (włącz i wyślij link).
+
 ## Lokalnie
 ```
 npm i -D wrangler
