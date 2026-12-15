@@ -950,10 +950,10 @@ def style_page(sp):
     first = fbase(ws[0][0]) if ws else None
     hero_img = pic(first, ws[0][4], sizes="(min-width: 820px) 50vw, 100vw", eager="soft") if first else ""
     cards = "".join(
-        f'<li class="cp-style-a"><a class="lnk-arrow" href="/artysci/{a["slug"]}/"><b>{E(a["name"])}</b> · {E(a["tags"])} {icon("arrow")}</a>'
-        f'<p>{E(first_s(a["bio"]))}</p></li>' for a in artists)
+        f'<li class="cp-style-a"><a class="lnk-arrow sp-al" href="/artysci/{a["slug"]}/"><span class="sp-an">{E(a["name"])}</span>{icon("arrow")}</a>'
+        f'<p class="sp-at">{E(a["tags"])}</p><p class="sp-ab">{E(first_s(a["bio"]))}</p></li>' for a in artists)
     works_html = "".join(work_card(w) for w in ws)
-    others = "".join(f'<li><a class="lnk" href="{o["path"]}">{E(o["h1"])}</a></li>' for o in STYLE_PAGES if o is not sp)
+    others = "".join(f'<li><a href="{o["path"]}">{E(o["h1"])}</a></li>' for o in STYLE_PAGES if o is not sp)
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "NASZA Tattoo Shop", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": sp["h1"], "item": SITE + sp["path"]}]}
@@ -961,16 +961,15 @@ def style_page(sp):
     main = f"""
 <section class="ap-hero" data-dark>
   <div class="ap-l">
-    <p class="eyebrow eyebrow-light"><a class="lnk lnk-l" href="/artysci/">Artyści</a> / Styl</p>
-    <h1 class="ap-name">{E(sp["h1"])}</h1>
+    <h1 class="ap-name sp-name">{E(sp["h1"])}</h1>
     <p class="ap-bio">{E(sp["intro"])}</p>
     <a class="btn btn-sun" href="/#kontakt" data-magnetic><span>Opisz swój pomysł</span>{icon("arrow")}</a>
   </div>
   <figure class="ap-r">{hero_img}</figure>
 </section>
-<section class="wrap-x" aria-labelledby="sp-a"><h2 id="sp-a" class="h2">Kto to robi w studiu</h2><ul class="cp-style-list">{cards}</ul></section>
+<section class="wrap-x sp-sec" aria-labelledby="sp-a"><h2 id="sp-a" class="h2">Kto to robi w studiu</h2><ul class="cp-style-list">{cards}</ul></section>
 <section class="ap-works" aria-labelledby="sp-w"><h2 id="sp-w" class="h2 wrap-x">Prace</h2><div data-lb-group><ul class="works works-artist">{works_html}</ul></div></section>
-<section class="wrap-x" aria-labelledby="sp-o"><h2 id="sp-o" class="h2">Inne style</h2><ul class="ftr-list">{others}<li><a class="lnk" href="/galeria/">Cała galeria</a></li><li><a class="lnk" href="/vouchery/">Voucher na tatuaż</a></li></ul></section>
+<section class="wrap-x sp-sec sp-more" aria-labelledby="sp-o"><h2 id="sp-o" class="h2">Inne style</h2><ul class="sp-pills">{others}<li><a href="/galeria/">Cała galeria</a></li><li><a href="/vouchery/">Voucher na tatuaż</a></li></ul></section>
 """
     return page("artist-page", h, main, lbdata=("a",))
 
