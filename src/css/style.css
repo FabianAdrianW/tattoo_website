@@ -1214,3 +1214,12 @@ a.rv-cap:hover{color:var(--tusz)}
 }
 @media (prefers-color-scheme:dark){.rv{background:var(--wapno);color:var(--tusz)}}
 @media (prefers-reduced-motion:reduce){.js .rv-ray,.js .rv-q{opacity:1;transform:none;transition:none}}
+
+/* PMU: brwi są tematem, cały kadr ma je pokazać bez przyciemnienia */
+.pmu-page .ph::after{background:linear-gradient(180deg,rgba(10,11,10,.3) 0%,rgba(10,11,10,0) 14%,rgba(10,11,10,0) 55%,rgba(10,11,10,.82) 100%)}
+@media (max-width:819px){
+  .pmu-page .ph{min-height:0;aspect-ratio:1170/1028}
+  .pmu-page .ph-media img{object-position:50% 0}
+  .pmu-page .ph-cap{padding-block:0 1.25rem}
+  .pmu-page .ph-name{font-size:clamp(2.75rem,1rem + 9vw,4rem)}
+}

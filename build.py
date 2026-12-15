@@ -1073,7 +1073,24 @@ def llms_txt():
 
 # ---------------------------------------------------------------- build
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
+# CSP (style-src 'self') blokuje atrybuty style="…", więc zamieniamy je na klasy z regułami w style.css
+INLINE_CSS = {}
+def _destyle(html_):
+    import re, hashlib
+    def tag(m):
+        t = m.group(0)
+        sm = re.search(r'\sstyle="([^"]*)"', t)
+        decl = sm.group(1).strip().rstrip(";")
+        cls = "x-" + hashlib.md5(decl.encode()).hexdigest()[:7]
+        INLINE_CSS[cls] = decl
+        t = t[:sm.start()] + t[sm.end():]
+        cm = re.search(r'\sclass="([^"]*)"', t)
+        if cm: return t[:cm.start(1)] + (cm.group(1) + " " + cls).strip() + t[cm.end(1):]
+        return re.sub(r'^(<[\w-]+)', rf'\1 class="{cls}"', t)
+    return re.sub(r'<[\w-]+\s[^<>]*\sstyle="[^"]*"[^<>]*>', tag, html_)
+
 def write(rel, html_):
+    if rel.endswith(".html"): html_ = _destyle(html_)
     p = DIST / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(html_, encoding="utf-8")
 
 def build():
@@ -1104,6 +1121,8 @@ def build():
         "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>\n")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {SITE}/sitemap.xml\n")
     write("llms.txt", llms_txt())
+    with open(DIST / "css/style.css", "a", encoding="utf-8") as f:  # podwójna klasa = przewaga nad regułami komponentów, jak dawny style=""
+        f.write("\n/* wygenerowane z atrybutów style= (CSP) */\n" + "".join(f".{c}.{c}{{{d}}}" for c, d in sorted(INLINE_CSS.items())) + "\n")
     print("ok:", len(urls), "stron")
 
 def preview():
