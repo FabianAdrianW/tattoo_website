@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).parent
 SRC, DIST = ROOT / "src", ROOT / "dist"
 SITE = "https://naszatattooshop.pl"          # [DO UZUPEŁNIENIA: potwierdzić domenę]
 UMAMI_ID = "984b1098-b7b0-4dff-a9e8-c779251bdf85"   # Umami Cloud (konto studia)
-UMAMI_DOMAINS = ",".join(h for h in (SITE.split("//")[1], "www." + SITE.split("//")[1]))   # liczy tylko produkcję
+# data-domains wyłączone do czasu podpięcia domeny (na *.workers.dev też ma liczyć); po podpięciu można dodać filtr domen
 SIZES = json.loads((SRC / "img/sizes.json").read_text())
 E = html.escape
 
@@ -252,7 +252,7 @@ def head(title, desc, path, og="/img/og.jpg", extra=""):
 <link rel="preload" href="/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css?v={VER}">
 <script src="/js/main.js?v={VER}" defer></script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="{UMAMI_DOMAINS}"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}"></script>
 {extra}
 </head>"""
 
