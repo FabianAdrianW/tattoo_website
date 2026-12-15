@@ -71,7 +71,7 @@ Każdy zapis w panelu to commit na `main`, Cloudflare buduje i wdraża w 1–2 m
 
 ## Analityka (Umami Cloud)
 
-Konto Umami Cloud (plan Hobby, darmowy: 100k zdarzeń/mies., 1 strona, 6 mies. historii) jest założone na mail studia. ID strony: `UMAMI_ID` w `build.py`. Skrypt liczy każdy adres, pod którym działa strona (filtr `data-domains` wyłączony do czasu podpięcia domeny; potem warto dodać). CSP w `src/static/_headers` dopuszcza `cloud.umami.is` i `api-gateway.umami.dev`.
+Konto Umami Cloud (plan Hobby, darmowy: 100k zdarzeń/mies., 1 strona, 6 mies. historii) jest założone na mail studia. ID strony: `UMAMI_ID` w `build.py`. Skrypt liczy każdy adres, pod którym działa strona (filtr `data-domains` wyłączony do czasu podpięcia domeny; potem warto dodać). CSP w `src/static/_headers` dopuszcza `cloud.umami.is` (skrypt) oraz `gateway.umami.is` i `api-gateway.umami.dev` (wysyłka danych).
 
 Zdarzenia (`track()` w `src/js/main.js`):
 
