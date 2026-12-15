@@ -30,7 +30,7 @@ SPOTS = [("reka", "Ręka"), ("noga", "Noga"), ("plecy", "Plecy"), ("klatka", "Kl
          ("tulow", "Tułów i biodro"), ("dlon", "Dłoń")]
 STYLE_L = dict(STYLES); SPOT_L = dict(SPOTS)
 
-FAQ_GROUPS = [("umawianie", "Umawianie"), ("cena", "Cena i płatność"), ("sesja", "Sesja"), ("po-sesji", "Po sesji")]
+FAQ_GROUPS = [("umawianie", "Umawianie"), ("cena", "Cena i płatność"), ("sesja", "Sesja"), ("po-sesji", "Po sesji"), ("style", "Style i artyści")]
 
 # ---------------------------------------------------------------- treści z panelu (content/*.json)
 from PIL import Image as _I, ImageOps as _IO
