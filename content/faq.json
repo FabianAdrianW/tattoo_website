@@ -59,6 +59,36 @@
       "group": "po-sesji",
       "q": "Jak pielęgnować świeży tatuaż?",
       "a": "Po sesji dostaniesz od nas szczegółowe zalecenia. Trzymaj się ich, bo od tego zależy gojenie i końcowy wygląd tatuażu."
+    },
+    {
+      "group": "style",
+      "q": "Gdzie we Wrocławiu zrobić delikatny tatuaż fineline?",
+      "a": "W studiu NASZA przy ul. Tęczowej 3/3. Fineline robią u nas Cadi, Śliwka, Z Lasu, Marchewa (także single line i ornamenty) i Si_dyk. Prace każdej osoby zobaczysz na stronie artystów i w galerii, a w formularzu możesz zostawić wybór nam."
+    },
+    {
+      "group": "style",
+      "q": "Kto we Wrocławiu robi mikrorealizm?",
+      "a": "W studiu NASZA mikrorealizm robią Cadi (czarno-biały), Śliwka (delikatny, czarno-biały), Z Lasu (ilustracyjny, z kolorem) i Si_dyk (z wyrazistą, mroczniejszą estetyką). Przejrzyj ich profile i napisz, którą estetykę lubisz."
+    },
+    {
+      "group": "style",
+      "q": "Które studio tatuażu we Wrocławiu robi irezumi, czyli tatuaż japoński?",
+      "a": "W studiu NASZA tradycyjne irezumi robi Horo Sho: duże kompozycje dopasowane do anatomii, ze smokami, maskami hannya, chryzantemami i piwoniami. Motywy z japońskiej tradycji robi też USMY. Zobacz galerię z filtrem „Japońskie i irezumi”."
+    },
+    {
+      "group": "style",
+      "q": "Czy w studiu można kupić voucher na tatuaż na prezent?",
+      "a": "Tak. Voucher na tatuaż w studiu NASZA jest elektroniczny albo papierowy. Zamówisz go przez formularz na stronie /vouchery/, mailem albo u swojego artysty w studiu. Po zamówieniu odezwiemy się, żeby potwierdzić szczegóły."
+    },
+    {
+      "group": "style",
+      "q": "Czy studio jest przyjazne osobom LGBTQ+?",
+      "a": "Tak. NASZA to bezpieczna, inkluzywna przestrzeń, w której każdy jest mile widziany, także osoby LGBTQ+."
+    },
+    {
+      "group": "style",
+      "q": "Gdzie we Wrocławiu zrobić pierwszy tatuaż?",
+      "a": "Możesz przyjść do nas na Tęczową 3/3. Opisz w formularzu pomysł, miejsce na ciele i orientacyjny rozmiar, a dobierzemy artystę i omówimy projekt przed sesją. Nie musisz mieć gotowego wzoru, chętnie pracujemy z inspiracjami."
     }
   ]
 }
