@@ -319,7 +319,7 @@ def footer():
       <div class="ftr-c"><h2 class="ftr-h">Studio</h2>
         <a class="ftr-addr lnk" href="{S['maps']}" rel="noopener" target="_blank">{icon("pin","i i-s")}<span>{S['street']}, {S['postal']} {S['city']}</span>{icon("arrow-ur","i i-s")}</a>
         <p class="ftr-hours">{icon("clock","i i-s")}<span>{S['hours']}</span></p></div>
-      <div class="ftr-c ftr-nav"><h2 class="ftr-h">Na skróty</h2><ul class="ftr-list"><li><a class="lnk" href="/artysci/">Artyści</a></li><li><a class="lnk" href="/galeria/">Galeria</a></li><li><a class="lnk" href="/goscie/">Goście</a></li><li><a class="lnk" href="/pmu/">PMU</a></li><li><a class="lnk" href="/vouchery/">Vouchery</a></li><li><a class="lnk" href="/faq/">FAQ</a></li><li><a class="lnk" href="/polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
+      <div class="ftr-c ftr-nav"><h2 class="ftr-h">Na skróty</h2><ul class="ftr-list"><li><a class="lnk" href="/artysci/">Artyści</a></li><li><a class="lnk" href="/galeria/">Galeria</a></li><li><a class="lnk" href="/goscie/">Goście</a></li><li><a class="lnk" href="/pmu/">PMU</a></li><li><a class="lnk" href="/vouchery/">Vouchery</a></li><li><a class="lnk" href="/faq/">FAQ</a></li><li><a class="lnk" href="/tatuaz-fineline-wroclaw/">Fineline</a></li><li><a class="lnk" href="/mikrorealizm-wroclaw/">Mikrorealizm</a></li><li><a class="lnk" href="/tatuaz-japonski-irezumi-wroclaw/">Irezumi</a></li><li><a class="lnk" href="/polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
       <ul class="ftr-mini"><li><a class="lnk" href="/faq/">FAQ</a></li><li><a class="lnk" href="/vouchery/">Vouchery</a></li><li><a class="lnk" href="/polityka-prywatnosci/">Polityka prywatności</a></li></ul>
     </div>
   </div>
@@ -921,6 +921,59 @@ def vouchers_page():
 """
     return page("voucher-page", h, main, cur="/vouchery/", lb=False)
 
+# ---------------------------------------------------------------- strony stylów (landingi pod frazy)
+STYLE_PAGES = [
+    dict(path="/tatuaz-fineline-wroclaw/", h1="Tatuaż fineline we Wrocławiu",
+         title="Tatuaż fineline Wrocław | NASZA Tattoo Shop",
+         desc="Fineline we Wrocławiu: delikatne tatuaże cienką linią w studiu NASZA przy ul. Tęczowej. Zobacz artystów i prace, opisz pomysł, dobierzemy osobę.",
+         intro="Fineline to tatuaż cienką, precyzyjną linią: drobne wzory, ornamenty, motywy botaniczne i delikatne ilustracje. W studiu NASZA robi go we Wrocławiu kilka osób, każda z własnym charakterem kreski. Poniżej wybrani artyści i ich prace. Opisz pomysł, a dobierzemy tę osobę, której styl najlepiej pasuje do wzoru.",
+         pick=lambda a: "fineline" in a["styles"] or "fineline" in (a["tags"] + " " + a["spec"]).lower() or "fine line" in a["spec"].lower(),
+         works=lambda w: w[2] == "fineline"),
+    dict(path="/mikrorealizm-wroclaw/", h1="Mikrorealizm we Wrocławiu",
+         title="Mikrorealizm tatuaż Wrocław | NASZA Tattoo Shop",
+         desc="Mikrorealizm we Wrocławiu: drobne, szczegółowe tatuaże czarno-białe i w kolorze. Poznaj artystów studia NASZA, obejrzyj prace i zapytaj o termin.",
+         intro="Mikrorealizm to realistyczny tatuaż w małej skali, w którym liczy się każdy detal. W studiu NASZA we Wrocławiu robią go artyści o różnym charakterze: od czarno-białych, delikatnych prac po ilustracyjne i kolorowe. Poniżej ich opisy i prace. Napisz, co chcesz wytatuować, a wskażemy osobę najbliższą Twojemu pomysłowi.",
+         pick=lambda a: "mikrorealizm" in (a["tags"] + " " + a["spec"]).lower(),
+         works=lambda w: w[2] in ("fineline", "kolor")),
+    dict(path="/tatuaz-japonski-irezumi-wroclaw/", h1="Tatuaż japoński i irezumi we Wrocławiu",
+         title="Irezumi, tatuaż japoński Wrocław | NASZA Tattoo Shop",
+         desc="Irezumi i tatuaż japoński we Wrocławiu: rękawy i duże kompozycje w studiu NASZA. Zobacz prace artystów i zapytaj o termin.",
+         intro="Irezumi to tradycyjny tatuaż japoński, zwykle planowany jako duża kompozycja dopasowana do ciała. W studiu NASZA we Wrocławiu irezumi robi Horo Sho, a motywy z japońskiej tradycji także USMY. Poniżej ich opisy i prace. Opisz pomysł i miejsce na ciele, a wrócimy z propozycją artysty i terminu.",
+         pick=lambda a: "japan" in a["styles"],
+         works=lambda w: w[2] == "japan"),
+]
+
+def style_page(sp):
+    artists = sorted([a for a in ARTISTS if sp["pick"](a)], key=lambda a: "irezumi" not in a["tags"].lower())
+    first_s = lambda t: (re.split(r"(?<=[.!?])\s", t.strip())[0] if t else "")
+    ws = [w for a in artists for w in works_of(a["slug"]) if sp["works"](w)][:12]
+    first = fbase(ws[0][0]) if ws else None
+    hero_img = pic(first, ws[0][4], sizes="(min-width: 820px) 50vw, 100vw", eager="soft") if first else ""
+    cards = "".join(
+        f'<li class="cp-style-a"><a class="lnk-arrow" href="/artysci/{a["slug"]}/"><b>{E(a["name"])}</b> · {E(a["tags"])} {icon("arrow")}</a>'
+        f'<p>{E(first_s(a["bio"]))}</p></li>' for a in artists)
+    works_html = "".join(work_card(w) for w in ws)
+    others = "".join(f'<li><a class="lnk" href="{o["path"]}">{E(o["h1"])}</a></li>' for o in STYLE_PAGES if o is not sp)
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "NASZA Tattoo Shop", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": sp["h1"], "item": SITE + sp["path"]}]}
+    h = head(sp["title"], sp["desc"], sp["path"], extra=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+    main = f"""
+<section class="ap-hero" data-dark>
+  <div class="ap-l">
+    <p class="eyebrow eyebrow-light"><a class="lnk lnk-l" href="/artysci/">Artyści</a> / Styl</p>
+    <h1 class="ap-name">{E(sp["h1"])}</h1>
+    <p class="ap-bio">{E(sp["intro"])}</p>
+    <a class="btn btn-sun" href="/#kontakt" data-magnetic><span>Opisz swój pomysł</span>{icon("arrow")}</a>
+  </div>
+  <figure class="ap-r">{hero_img}</figure>
+</section>
+<section class="wrap-x" aria-labelledby="sp-a"><h2 id="sp-a" class="h2">Kto to robi w studiu</h2><ul class="cp-style-list">{cards}</ul></section>
+<section class="ap-works" aria-labelledby="sp-w"><h2 id="sp-w" class="h2 wrap-x">Prace</h2><div data-lb-group><ul class="works works-artist">{works_html}</ul></div></section>
+<section class="wrap-x" aria-labelledby="sp-o"><h2 id="sp-o" class="h2">Inne style</h2><ul class="ftr-list">{others}<li><a class="lnk" href="/galeria/">Cała galeria</a></li><li><a class="lnk" href="/vouchery/">Voucher na tatuaż</a></li></ul></section>
+"""
+    return page("artist-page", h, main, lbdata=("a",))
+
 # ---------------------------------------------------------------- /faq/
 def faq_page():
     nav = "".join(f'<li><a href="#{k}" data-fq-link="{k}">{t}<span>{sum(1 for g, *_ in FAQ if g == k)}</span></a></li>' for k, t in FAQ_GROUPS)
@@ -1063,6 +1116,7 @@ def llms_txt():
             f"- [Artyści]({SITE}/artysci/): prace i opisy osób tatuujących w studiu",
             f"- [Galeria]({SITE}/galeria/): prace z filtrami po stylu, miejscu na ciele i artyście",
             f'- [Makijaż permanentny]({SITE}/pmu/): {PMU["name"]}, {PMU["tags"].rstrip(".")}',
+            *[f"- [{sp['h1']}]({SITE}{sp['path']}): artyści i prace w tym stylu" for sp in STYLE_PAGES],
             f"- [Vouchery]({SITE}/vouchery/): voucher na tatuaż, elektroniczny albo papierowy",
             f"- [FAQ]({SITE}/faq/): umawianie, cena i płatność, sesja, pielęgnacja"]
     for k, t in FAQ_GROUPS:
@@ -1110,12 +1164,13 @@ def build():
     write("pmu/index.html", pmu_page())
     write("vouchery/index.html", vouchers_page())
     write("faq/index.html", faq_page())
+    for sp in STYLE_PAGES: write(sp["path"].strip("/") + "/index.html", style_page(sp))
     order = ARTISTS + GUESTS + [PMU]
     for i, a in enumerate(order):
         write(f"artysci/{a['slug']}/index.html", artist_page(a, order[(i + 1) % len(order)]))
     write("polityka-prywatnosci/index.html", privacy())
     write("404.html", notfound())
-    urls = ["/", "/artysci/", "/galeria/", "/goscie/", "/pmu/", "/vouchery/", "/faq/", "/polityka-prywatnosci/"] + [f"/artysci/{a['slug']}/" for a in order]
+    urls = ["/", "/artysci/", "/galeria/", "/goscie/", "/pmu/", "/vouchery/", "/faq/", "/polityka-prywatnosci/"] + [sp["path"] for sp in STYLE_PAGES] + [f"/artysci/{a['slug']}/" for a in order]
     today = datetime.date.today().isoformat()
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
         "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>\n")
