@@ -140,11 +140,42 @@ async function handleVoucher(request, env) {
   });
 }
 
+// Wideo z obsługą Range (206). Statyczne assety oddają zawsze cały plik ze statusem 200,
+// a Safari na iOS bez odpowiedzi 206 nie odtwarza <video> wcale.
+async function serveVideo(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
+  const res = await env.ASSETS.fetch(new Request(request.url));
+  if (res.status !== 200) return res;
+  const buf = await res.arrayBuffer();
+  const size = buf.byteLength;
+  const headers = new Headers(res.headers);
+  headers.set("accept-ranges", "bytes");
+  headers.set("cache-control", "public, max-age=604800");
+  headers.delete("content-encoding");
+  const range = request.headers.get("range");
+  const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!m || (m[1] === "" && m[2] === "")) {
+    headers.set("content-length", String(size));
+    return new Response(request.method === "HEAD" ? null : buf, { status: 200, headers });
+  }
+  let start, end;
+  if (m[1] === "") { start = Math.max(0, size - Number(m[2])); end = size - 1; }   // bytes=-N
+  else { start = Number(m[1]); end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1); }
+  if (start >= size || start > end) {
+    headers.set("content-range", `bytes */${size}`); headers.delete("content-length");
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("content-range", `bytes ${start}-${end}/${size}`);
+  headers.set("content-length", String(end - start + 1));
+  return new Response(request.method === "HEAD" ? null : buf.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/zapytanie") return handleInquiry(request, env);
     if (url.pathname === "/api/voucher") return handleVoucher(request, env);
+    if (url.pathname.startsWith("/video/") && url.pathname.endsWith(".mp4")) return serveVideo(request, env);
     return env.ASSETS.fetch(request);
   },
 };

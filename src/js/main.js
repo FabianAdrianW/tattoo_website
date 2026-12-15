@@ -162,10 +162,11 @@ const heroVideo = $(".hero-video");
 const saveData = navigator.connection && navigator.connection.saveData;
 if (heroMedia && heroVideo) {
   const first = $(".hero-first");
+  const hideFirst = () => { if (first && first.isConnected && !first.classList.contains("is-gone")) { first.classList.add("is-gone"); setTimeout(() => first.remove(), 1700); } };
   const fallback = () => {
     if (videoOn) return;
     heroVideo.pause(); heroVideo.removeAttribute("src"); $$("source", heroVideo).forEach(s => s.remove()); heroVideo.load(); heroVideo.remove();
-    if (first) { first.classList.add("is-gone"); setTimeout(() => first.remove(), 1700); }
+    hideFirst();
   };
   if (reduce || saveData) { fallback(); if (window.__introEnd) window.__introEnd(); }
   else {
@@ -179,8 +180,16 @@ if (heroMedia && heroVideo) {
     if (!heroVideo.paused && heroVideo.currentTime > 0) onPlay();
     heroVideo.addEventListener("playing", onPlay, { once: true });
     const p = heroVideo.play();
-    if (p) p.catch(() => { /* autoplay zablokowany (np. oszczędzanie baterii) */ setTimeout(fallback, 0); if (window.__introEnd) window.__introEnd(); });
-    setTimeout(() => { if (!videoOn) fallback(); }, 5000);
+    /* autoplay zablokowany (np. tryb oszczędzania baterii na iPhonie): pokaz zdjęć,
+       a wideo rusza przy pierwszym dotknięciu strony */
+    if (p) p.catch(() => {
+      hideFirst(); if (window.__introEnd) window.__introEnd();
+      const retry = () => heroVideo.play().catch(() => {});
+      ["pointerdown", "touchstart", "scroll"].forEach(ev => addEventListener(ev, retry, { once: true, passive: true }));
+    });
+    /* wolne łącze: po 5 s pokaz zdjęć, wideo dalej się ładuje i wchodzi, gdy ruszy */
+    setTimeout(() => { if (!videoOn) hideFirst(); }, 5000);
+    heroVideo.addEventListener("error", fallback, { once: true });
     d.addEventListener("visibilitychange", () => { if (videoOn && !d.hidden) heroVideo.play().catch(() => {}); });
   }
 }
