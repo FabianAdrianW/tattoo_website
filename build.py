@@ -439,7 +439,7 @@ def reviews_home():
     nav = (f'<div class="rv-nav" data-rv-nav><button class="rv-btn" type="button" data-rv-prev aria-label="Poprzednie opinie">{icon("left")}</button>'
            f'<button class="rv-btn" type="button" data-rv-next aria-label="Następne opinie">{icon("right")}</button></div>') if len(REVIEWS) > 3 else ""
     return f"""
-<section class="rv" id="opinie" data-dark aria-labelledby="rv-h">
+<section class="rv" id="opinie" aria-labelledby="rv-h">
   <div class="wrap-x">
     <div class="rv-head">
       <div class="rv-score reveal">
