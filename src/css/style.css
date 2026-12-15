@@ -1183,8 +1183,8 @@ html.has-intro:not(.intro-out) .hero-h .line>*,html.has-intro:not(.intro-out) .h
 .rv-ray{fill:currentColor;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
 .js .rv-ray{opacity:0;transform:translateY(14px);transition:opacity 700ms var(--ease),transform 900ms var(--ease);transition-delay:calc(250ms + var(--i) * 130ms)}
 .js .rv-score.in .rv-ray{opacity:1;transform:none}
-.rv-num{font-family:var(--display);font-weight:850;font-size:clamp(4.5rem,2.5rem + 6vw,8.5rem);line-height:.8;letter-spacing:-.045em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;margin-left:-.04em;color:var(--tusz);text-shadow:-1px -1px 0 #4a5c50,1px 1px 0 #34453a,2px 2px 0 #34453a,3px 3px 0 #34453a,4px 4px 0 #26332a,5px 5px 0 #222e25,6px 6px 0 #1d2920,7px 7px 0 #1a251d,8px 8px 0 #172019,12px 14px 18px rgba(10,11,10,.28);transition:text-shadow var(--t2) var(--ease),transform var(--t2) var(--ease)}
-.rv-comma{color:var(--slonce);margin-inline:-.03em .02em;text-shadow:-1px -1px 0 #fbe3e7,1px 1px 0 #e7a0ac,2px 2px 0 #de93a0,3px 3px 0 #d58794,4px 4px 0 #cb7b88,5px 5px 0 #c1717e,6px 6px 0 #b66773,7px 7px 0 #ab5d69,8px 8px 0 #a05360,12px 14px 18px rgba(10,11,10,.28)}
+.rv-num{font-family:var(--display);font-weight:620;font-size:clamp(4.5rem,2.5rem + 6vw,8.5rem);line-height:.8;letter-spacing:-.045em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;margin-left:-.04em;color:var(--tusz);text-shadow:1px 1px 0 #2f4035,2px 2px 0 #28372d,3px 3px 0 #212e25,4px 4px 0 #1c2820,8px 10px 14px rgba(10,11,10,.18);transition:text-shadow var(--t2) var(--ease),transform var(--t2) var(--ease)}
+.rv-comma{color:var(--slonce);margin-inline:-.03em .02em;text-shadow:1px 1px 0 #e4a0ab,2px 2px 0 #d98f9c,3px 3px 0 #cd8290,4px 4px 0 #c07585,8px 10px 14px rgba(10,11,10,.18)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.rv-score:hover .rv-num{transform:translate(-2px,-2px)}}
 .rv-cap{display:inline-flex;align-items:center;gap:.35rem;padding-bottom:.35rem;font-size:1rem;color:var(--kurz)}
 a.rv-cap:hover{color:var(--tusz)}
