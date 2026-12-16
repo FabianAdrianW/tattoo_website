@@ -886,7 +886,7 @@ const outline = () => $$(OL_SEL).forEach(el => {
 });
 outline();
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", outline);
-/* ---------- opinie: trzy cytaty naraz, strzałki przesuwają o jeden, na telefonie swipe */
+/* ---------- opinie: trzy cytaty naraz, strzałki przesuwają o jeden, na telefonie wyraźny swipe o jeden */
 const rvT = $("[data-rv-track]");
 if (rvT) {
   const qs = $$(".rv-q", rvT), nav = $("[data-rv-nav]"), prev = $("[data-rv-prev]"), next = $("[data-rv-next]");
@@ -900,6 +900,15 @@ if (rvT) {
   };
   prev?.addEventListener("click", () => rvT.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
   next?.addEventListener("click", () => rvT.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));
+  /* telefon: natywny poziomy pan jest wyłączony (touch-action: pan-y), żeby opinie nie jeździły przy przewijaniu strony.
+     Przesuwamy o jedną opinię tylko przy wyraźnym, poziomym geście. */
+  let tx = 0, ty = 0, tt = 0;
+  rvT.addEventListener("touchstart", e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); }, { passive: true });
+  rvT.addEventListener("touchend", e => {
+    const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - tt > 800) return;
+    rvT.scrollBy({ left: dx < 0 ? step() : -step(), behavior: reduce ? "auto" : "smooth" });
+  }, { passive: true });
   rvT.addEventListener("scroll", sync, { passive: true });
   addEventListener("resize", sync);
   sync();

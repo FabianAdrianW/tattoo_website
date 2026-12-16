@@ -1209,7 +1209,7 @@ a.rv-cap:hover{color:var(--tusz)}
 .rv-ctx{color:var(--kurz)}
 @media (max-width:819px){
   .rv-head{align-items:flex-start;flex-direction:column}
-  .rv-track{grid-auto-columns:84%;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .rv-track{grid-auto-columns:84%;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
   .rv-nav{display:none}
 }
 @media (prefers-color-scheme:dark){.rv{background:var(--wapno);color:var(--tusz)}}
