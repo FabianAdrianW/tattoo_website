@@ -1195,7 +1195,7 @@ a.rv-cap:hover{color:var(--tusz)}
 .rv-btn:disabled{opacity:.35;cursor:default}
 .rv-btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .rv-nav.is-off{visibility:hidden}
-.rv-track{--gap:clamp(1.5rem,3vw,3rem);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--gap)) / 3);gap:var(--gap);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rv-track{--gap:clamp(1.5rem,3vw,3rem);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--gap)) / 3);gap:var(--gap);list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .rv-track::-webkit-scrollbar{display:none}
 .rv-q{scroll-snap-align:start;border-top:1px solid var(--tusz);padding-top:1.5rem}
 .rv-q figure{display:flex;flex-direction:column;justify-content:space-between;gap:1.75rem;height:100%}
