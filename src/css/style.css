@@ -585,6 +585,7 @@ p{text-wrap:pretty}
 .ap-spec b{color:var(--wapno)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
 .chips li{padding:.35rem .85rem;border-radius:var(--pill);background:rgba(14,23,17,.3);color:var(--slonce);font-size:.875rem;font-weight:600}
+.chips a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .ap-l .btn{margin-top:1rem}
 .ap-r{min-height:60vh;background:var(--noc);overflow:hidden}
 .ap-r picture,.ap-r img{width:100%;height:100%}

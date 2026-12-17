@@ -923,19 +923,19 @@ def vouchers_page():
 
 # ---------------------------------------------------------------- strony stylów (landingi pod frazy)
 STYLE_PAGES = [
-    dict(path="/tatuaz-fineline-wroclaw/", h1="Tatuaż fineline we Wrocławiu",
+    dict(path="/tatuaz-fineline-wroclaw/", chip="Fineline", h1="Tatuaż fineline we Wrocławiu",
          title="Tatuaż fineline Wrocław | NASZA Tattoo Shop",
          desc="Fineline we Wrocławiu: delikatne tatuaże cienką linią w studiu NASZA przy ul. Tęczowej. Zobacz artystów i prace, opisz pomysł, dobierzemy osobę.",
          intro="Fineline to tatuaż cienką, precyzyjną linią: drobne wzory, ornamenty, motywy botaniczne i delikatne ilustracje. W studiu NASZA robi go we Wrocławiu kilka osób, każda z własnym charakterem kreski. Poniżej wybrani artyści i ich prace. Opisz pomysł, a dobierzemy tę osobę, której styl najlepiej pasuje do wzoru.",
          pick=lambda a: "fineline" in a["styles"] or "fineline" in (a["tags"] + " " + a["spec"]).lower() or "fine line" in a["spec"].lower(),
          works=lambda w: w[2] == "fineline"),
-    dict(path="/mikrorealizm-wroclaw/", h1="Mikrorealizm we Wrocławiu",
+    dict(path="/mikrorealizm-wroclaw/", chip="Mikrorealizm", h1="Mikrorealizm we Wrocławiu",
          title="Mikrorealizm tatuaż Wrocław | NASZA Tattoo Shop",
          desc="Mikrorealizm we Wrocławiu: drobne, szczegółowe tatuaże czarno-białe i w kolorze. Poznaj artystów studia NASZA, obejrzyj prace i zapytaj o termin.",
          intro="Mikrorealizm to realistyczny tatuaż w małej skali, w którym liczy się każdy detal. W studiu NASZA we Wrocławiu robią go artyści o różnym charakterze: od czarno-białych, delikatnych prac po ilustracyjne i kolorowe. Poniżej ich opisy i prace. Napisz, co chcesz wytatuować, a wskażemy osobę najbliższą Twojemu pomysłowi.",
          pick=lambda a: "mikrorealizm" in (a["tags"] + " " + a["spec"]).lower(),
          works=lambda w: w[2] in ("fineline", "kolor")),
-    dict(path="/tatuaz-japonski-irezumi-wroclaw/", h1="Tatuaż japoński i irezumi we Wrocławiu",
+    dict(path="/tatuaz-japonski-irezumi-wroclaw/", chip="Irezumi", h1="Tatuaż japoński i irezumi we Wrocławiu",
          title="Irezumi, tatuaż japoński Wrocław | NASZA Tattoo Shop",
          desc="Irezumi i tatuaż japoński we Wrocławiu: rękawy i duże kompozycje w studiu NASZA. Zobacz prace artystów i zapytaj o termin.",
          intro="Irezumi to tradycyjny tatuaż japoński, zwykle planowany jako duża kompozycja dopasowana do ciała. W studiu NASZA we Wrocławiu irezumi robi Horo Sho, a motywy z japońskiej tradycji także USMY. Poniżej ich opisy i prace. Opisz pomysł i miejsce na ciele, a wrócimy z propozycją artysty i terminu.",
@@ -943,10 +943,24 @@ STYLE_PAGES = [
          works=lambda w: w[2] == "japan"),
 ]
 
+def style_artists(sp):
+    return sorted([a for a in ARTISTS if sp["pick"](a)], key=lambda a: "irezumi" not in a["tags"].lower())
+
+def style_works(sp):
+    """Do 12 prac na stronę stylu; praca pokazana na wcześniejszej stronie nie powtarza się na następnej."""
+    used = set()
+    for s in STYLE_PAGES:
+        # po jednej pracy od każdego artysty w rundzie, żeby nikt nie zajął całej siatki
+        pools = [[w for w in works_of(a["slug"]) if s["works"](w) and w[0] not in used] for a in style_artists(s)]
+        ws = [p[i] for i in range(max(map(len, pools), default=0)) for p in pools if i < len(p)][:12]
+        if s is sp:
+            return ws
+        used.update(w[0] for w in ws)
+
 def style_page(sp):
-    artists = sorted([a for a in ARTISTS if sp["pick"](a)], key=lambda a: "irezumi" not in a["tags"].lower())
+    artists = style_artists(sp)
     first_s = lambda t: (re.split(r"(?<=[.!?])\s", t.strip())[0] if t else "")
-    ws = [w for a in artists for w in works_of(a["slug"]) if sp["works"](w)][:12]
+    ws = style_works(sp)
     first = fbase(ws[0][0]) if ws else None
     hero_img = pic(first, ws[0][4], sizes="(min-width: 820px) 50vw, 100vw", eager="soft") if first else ""
     cards = "".join(
@@ -1026,7 +1040,14 @@ def artist_page(a, nxt):
           if a["ig"] else '<span class="ig-pill ig-none">Instagram: [DO UZUPEŁNIENIA]</span>')
     kind = "Guest spot" if a.get("guest") else ("Makijaż permanentny" if a.get("pmu") else "Artysta rezydent")
     back = ("/goscie/", "Goście") if a.get("guest") else (("/pmu/", "PMU") if a.get("pmu") else ("/artysci/", "Artyści"))
-    chips = "".join(f'<li>{E(STYLE_L[s])}</li>' for s in a["styles"])
+    pages = {sp["chip"]: sp["path"] for sp in STYLE_PAGES if sp["pick"](a)}  # linki do stron stylów
+    labels = []
+    for st in a["styles"]:
+        split = [k for k in ("Fineline", "Mikrorealizm") if k in pages] if st == "fineline" else []
+        labels += split or [STYLE_L[st]]  # "Fineline i mikrorealizm" rozbite, żeby każda strona miała swój link
+    labels += [k for k in pages if not any(k.lower() in x.lower() for x in labels)]
+    link = lambda x: next((v for k, v in pages.items() if k.lower() in x.lower()), None)
+    chips = "".join(f'<li><a href="{link(x)}">{E(x)}</a></li>' if link(x) else f'<li>{E(x)}</li>' for x in labels)
     hero_img = pic(first, f"Praca: {a['name']}", sizes="(min-width: 820px) 50vw, 100vw", eager="soft") if first else f'<div class="ap-noimg">{SUN}<p>Portfolio wkrótce. Zobacz prace na Instagramie.</p></div>'
     nfirst = next((fbase(w[0]) for w in WORKS if w[1] == nxt["slug"]), None)
     allw = [] if a.get("pmu") else ALLW.get(a["slug"], [])
