@@ -1,5 +1,7 @@
 # NASZA Tattoo Shop: strona (static HTML/CSS/JS + Cloudflare Worker)
 
+**Live:** https://naszatattooshop.pl
+
 ## Struktura
 ```
 build.py            generator: czyta content/, obrabia zdjęcia, szablony stron -> dist/
@@ -103,14 +105,6 @@ npx wrangler dev          # http://127.0.0.1:8787, maile z formularza zapisują 
 
 Formularz: honeypot + minimalny czas wypełnienia (3 s), walidacja w przeglądarce i w Workerze, do 3 zdjęć (zmniejszane w przeglądarce do 1600 px), odpowiedź „Reply-To” ustawiona na adres klienta, więc w Gmailu wystarczy kliknąć „Odpowiedz”.
 
-## Do uzupełnienia przed publikacją
-- [ ] Vouchery: czy telefon i e-mail w formularzu to dane kupującego (tak założono), minimalna kwota, ważność, koszt wysyłki papierowego
-- [ ] Domena: potwierdzić `naszatattooshop.pl` (stała `SITE` w build.py, `MAIL_FROM` w wrangler.toml)
-- [x] Godziny otwarcia: pon.–pt. 10:00–17:00 (z Google; panel → Dane studia)
-- [x] Marchewa: opis, Instagram (z Dysku, PMU/„Opisy PMU”)
-- [x] Kinga OJ: opis, Instagram (z Dysku, PMU/„Opisy PMU”)
-- [ ] Episode_47: daty guest spotu (panel → Goście → Termin)
-- [ ] Zgody artystów na publikację prac i zgody klientów widocznych na zdjęciach
-- [ ] Polityka prywatności (treść od prawnika, szkielet jest w /polityka-prywatnosci/)
-- [ ] Wideo do hero: plik „NASZA TATTOO SHOP COLOR.MP4” (29 MB) przekracza limit pobierania z Dysku przez to połączenie. Po skróceniu do ok. 8–10 s i kompresji (720p, ~2–3 MB) można podmienić pokaz zdjęć na wideo.
-- [x] Opinie: 6 polskich fragmentów z Google (panel → Opinie). Liczbę opinii aktualizować co kilka miesięcy; dobrze mieć zgodę autorów
+## Status
+
+Strona działa produkcyjnie od 14.12.2026 na https://naszatattooshop.pl. Treści aktualizuje studio w panelu Pages CMS.
