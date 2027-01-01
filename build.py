@@ -221,6 +221,14 @@ def pic(base, alt, sizes="(min-width: 820px) 40vw, 92vw", cls="", eager=False, r
             f'<img src="/img/{base}-1200.jpg" width="{W}" height="{H}" alt="{E(alt)}" {load}></picture>')
 
 def igurl(h): return f"https://www.instagram.com/{h}/"
+_DAYS = {"pon": "Monday", "wt": "Tuesday", "śr": "Wednesday", "czw": "Thursday", "pt": "Friday", "sob": "Saturday", "nd": "Sunday"}
+def opening_hours(txt):
+    """„pon.–pt. 10:00–17:00” z content/studio.json -> openingHoursSpecification. Inny zapis = brak pola."""
+    m = re.fullmatch(r"\s*(\w+)\.?(?:\s*[–-]\s*(\w+)\.?)?\s+(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})\s*", txt or "")
+    if not m or m[1] not in _DAYS or (m[2] and m[2] not in _DAYS): return None
+    keys = list(_DAYS); a, b = keys.index(m[1]), keys.index(m[2] or m[1])
+    if b < a: return None
+    return {"@type": "OpeningHoursSpecification", "dayOfWeek": [_DAYS[k] for k in keys[a:b + 1]], "opens": m[3].zfill(5), "closes": m[4].zfill(5)}
 def works_of(slug): return [w for w in WORKS if w[1] == slug]
 WBY = {w[0]: w for w in WORKS}
 
@@ -512,6 +520,7 @@ def index():
         "paymentAccepted": "Karta, gotówka, BLIK, przelew",
         "parentOrganization": {"@type": "Organization", "name": S["company"], "taxID": S["nip"]},
     }
+    if hours := opening_hours(S["hours"]): ld["openingHoursSpecification"] = hours
     hb = HERO[0][0]
     hero_set = ", ".join(f"/img/{hb}-{x}.webp {x}w" for x in (640, 1200, 1920) if ipath(f"{hb}-{x}.webp").exists())
     extra = ('<link rel="preload" as="image" type="image/webp" href="/video/hero-poster.webp" media="(min-width: 1024px)" fetchpriority="high">'
